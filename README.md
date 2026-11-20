@@ -2,11 +2,11 @@
 
 > **BUS4005 | Assessment 1 — Prompt Library Portfolio**  
 > **Prepared by:** Quy Kim Ngan Tran - 22615908
-> **Business field:** Digital Marketing Agency Operations  
+> > **Business field:** Digital Marketing Agency Operations  
 > **Organisation type:** Small-to-medium Australian digital marketing agency  
 > **AI model tested:** To be recorded during testing  
 > **Project started:** 20 November 2026  
-> **Last updated:** 20 November 2026  
+> **Last updated:** 21 November 2026  
 > **Portfolio status:** In development
 ---
 ## 1. What This Library Does
