@@ -42,7 +42,7 @@ BUS4005-Marketing-Agency-Prompt-Library/
 │   └── evidence-matrix.md            ← Industry evidence and references
 │
 ├── workflows/
-│   ├── workflow-overview.md          ← Overall workflow map and relationships
+│   ├── README.md                     ←  Workflow summary & navigation
 │   ├── WF01-client-onboarding.md
 │   ├── WF02-campaign-planning.md
 │   ├── WF03-campaign-monitoring.md
