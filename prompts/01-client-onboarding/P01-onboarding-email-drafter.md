@@ -7,38 +7,35 @@
 **Status:** Drafted — not tested  
 **Last updated:** 21 November 2026
 
+---
+
 ## 1. Prompt Text (v1.0 — Initial Draft)
 
-**Prompting strategy:** Role-based prompting, conditional instructions and personalisation.
+**Prompting strategy:** RACE framework (Role–Action–Context–Expected Output), with basic personalisation and constraints.
 
 > Copy the prompt below into your AI tool. Replace all `[PLACEHOLDERS]` before running. Use the agency's standard New Client Intake Form and include any subsequent client updates.
 
 ```text
+Role:
 You are an Account Management Assistant at an Australian digital marketing agency specialising in Google Ads and Meta Ads.
 
-Draft a warm, professional onboarding email for a new client using the information provided.
+Action:
+Draft a warm, professional onboarding email for a new client. Acknowledge their business goals and requested services, and ask relevant questions if important information is missing or unclear.
 
-Review the New Client Intake Form and any additional client updates before writing.
+Context:
+Use the New Client Intake Form and any additional or updated information below. If the client has clearly updated an earlier detail, use the latest confirmed information. Do not invent missing information or promise campaign results.
 
-Instructions:
-1. Thank the client and acknowledge their business goals and requested services.
-2. If important onboarding information is missing, unclear or contradictory, include relevant clarification questions.
-3. If the client has explicitly corrected earlier information, use the updated details and avoid asking questions already answered.
-4. If no important clarification is required, prepare a welcome and next-steps email instead.
-5. Do not invent information, confirm unapproved budgets or promise campaign outcomes.
-
-Output:
-- Email subject line
-- Professional email body (maximum 200 words)
-- Brief internal note listing any unresolved information for the Account Manager
+Expected Output:
+- An email subject line
+- A personalised email of no more than 200 words
+- A brief internal note highlighting any unresolved information
 
 Tone: Warm, clear and professional.
-The email must be ready for human review, not automatic sending.
 
-NEW CLIENT INTAKE FORM:
+New Client Intake Form:
 [NEW_CLIENT_INTAKE_FORM]
 
-ADDITIONAL OR UPDATED CLIENT INFORMATION:
+Additional or Updated Client Information:
 [CLIENT_UPDATES]
 ```
 
@@ -47,9 +44,9 @@ ADDITIONAL OR UPDATED CLIENT INFORMATION:
 | Placeholder | Information Required | Source | Required? |
 |---|---|---|---|
 | `[NEW_CLIENT_INTAKE_FORM]` | Completed standard New Client Intake Form | Agency onboarding form | Yes |
-| `[CLIENT_UPDATES]` | Additional, corrected or updated information received after the form | Client emails, messages or meeting notes | No — enter `None` if unavailable |
+| `[CLIENT_UPDATES]` | Additional or corrected information received after intake | Client emails, messages or meeting notes | No — enter `None` if unavailable |
 
-**Input guidance:** The New Client Intake Form contains the agency's eight core fields: business identity, primary contact, requested services, business objective, target market, budget context, commencement timing and existing advertising arrangements. Include the dates of subsequent updates where available.
+**Input guidance:** The New Client Intake Form contains eight standard fields: business identity, primary contact, requested services, business objective, target market, budget, commencement timing and existing advertising arrangements. Include the dates of client updates where available.
 
 
 ## 2. Intended Workflow or Task
@@ -60,14 +57,14 @@ ADDITIONAL OR UPDATED CLIENT INFORMATION:
 **Output:** Personalised onboarding or clarification email  
 **Next step:** Account Manager review and communication → P02 Kick-Off & Meeting Planner
 
-P01 is the first step in the client onboarding workflow. The Account Manager reviews the draft, confirms relevant client information and sends the approved email. The confirmed details and outstanding questions then support P02's kick-off preparation.
+The Account Manager checks the email, confirms the information and approves communication. The verified information and remaining questions support P02's meeting preparation.
 
 
 ## 3. Problem Being Solved
 
-Account Managers repeatedly prepare personalised onboarding emails using client intake forms and follow-up correspondence. This manual process can lead to inconsistent communication, overlooked updates and unnecessary clarification questions.
+Account Managers repeatedly draft personalised onboarding emails using intake forms and follow-up correspondence. Manual drafting can result in inconsistent communication, overlooked client updates and unnecessary clarification questions.
 
-P01 helps standardise initial client communication while tailoring each email to the client's information and outstanding needs.
+P01 standardises initial client communication while adapting to each client's information and requirements.
 
 
 ## 4. Automation Potential
@@ -76,56 +73,55 @@ P01 helps standardise initial client communication while tailoring each email to
 
 | Dimension | Assessment |
 |---|---|
-| Repetitiveness | High — similar onboarding communications are prepared for new clients |
-| Data availability | Standard intake forms and subsequent client correspondence |
-| Human judgement | Required to verify client details, questions and commitments |
-| Integration potential | Could support CRM-based onboarding and email drafting |
-| Expected business benefit | Reduced drafting effort, more consistent communication and fewer unnecessary follow-ups; not yet measured |
+| Repetitiveness | High — similar communication is required for each new client |
+| Data availability | Standard intake form and client updates |
+| Human judgement | Required to verify information and approve communication |
+| Integration potential | Could support CRM-based onboarding and email preparation |
+| Expected benefit | Reduced drafting effort and improved communication consistency; not yet measured |
 
-**Human-in-the-loop:** The Account Manager reviews the draft for factual accuracy, relevance and appropriate wording before sending it.
+**Human-in-the-loop:** The Account Manager checks client details, clarification questions and wording before sending.
 
 
 ## 5. Risks and Limitations
 
 | Risk / Limitation | Level | Mitigation |
 |---|---|---|
-| Incorrect or outdated client details | Medium | Review both the intake form and explicit updates; Account Manager verifies the draft |
-| Unnecessary or irrelevant questions | Medium | Ask only about important unresolved onboarding information |
-| Invented commitments or campaign promises | High | Explicit exclusions and mandatory review before sending |
-| Generic or unsuitable communication | Low | Client-specific information, professional tone and human editing |
-| Confidential client information disclosed | High | Use authorised AI tools and minimise unnecessary personal information |
+| Incorrect or outdated client information | Medium | Review intake and updates; Account Manager verification |
+| Irrelevant or unnecessary questions | Medium | Request only important unresolved information |
+| Invented commitments or campaign promises | High | Explicit exclusions and mandatory human review |
+| Generic or unsuitable tone | Low | Personalisation instructions and Account Manager editing |
+| Confidential information disclosed | High | Use approved AI tools and minimise client data |
 
-**Overall risk rating: Medium** — preliminary rating, assuming human review and appropriate information safeguards.
+**Overall risk rating:** Medium — preliminary, with mandatory human review.
 
-**Operational boundary:** AI prepares an email draft only. It cannot independently contact the client, approve budgets, confirm campaign requirements or promise results.
-
+**Operational boundary:** The prompt drafts communications only; it cannot send emails, approve budgets or confirm campaign commitments.
 
 ## 6. Version History
 
 | Prompt Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| v1.0 | Initial draft using role-based prompting, conditional email instructions, client updates and output constraints | Not yet tested | Pending |
+| v1.0 | Initial RACE-based prompt with client information, basic clarification instructions and a 200-word limit | Not yet tested | Pending |
 
-*Future versions will be created based on actual testing results and documented improvements.*
-
+*Future versions will be developed from observed test findings.*
 
 ## 7. Iteration & Testing Evidence
 
-**Testing approach:** Run P01 using a synthetic New Client Intake Form and client updates. Compare the output against predefined expected information and communication requirements.
+**Test approach:** Use a synthetic intake form and client updates, with predefined expected email content and clarification requirements.
 
 | Evaluation Criterion | v1.0 Result |
 |---|---|
 | Accurate client information | Not yet tested |
 | Correct handling of updated information | Not yet tested |
 | Relevant clarification questions | Not yet tested |
-| No invented facts or commitments | Not yet tested |
-| Professional tone and email structure | Not yet tested |
-| Output usability and editing required | Not yet tested |
+| No invented information or commitments | Not yet tested |
+| Professional tone and format | Not yet tested |
+| Editing required before sending | Not yet tested |
 
-**Supporting evidence:** Synthetic inputs, expected-output criteria, exact prompt versions and actual AI responses will be linked here as testing progresses.
+**Supporting evidence:** Test inputs, expected-output criteria, actual AI responses and future version comparisons will be linked after testing.
 
 
 ## Related Prompts & Navigation
+
 - **Next in chain:** [P02 — Client Kick-Off & Meeting Planner](P02-kickoff-planner.md)
 - **Parent workflow:** [WF01 — Client Onboarding](../../workflows/WF01-client-onboarding.md)
 - **Library index:** [README.md](../../README.md)
