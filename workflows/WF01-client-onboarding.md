@@ -9,66 +9,71 @@
 
 ## 1. Section Purpose
 
-This workflow standardises client onboarding by reviewing core client information, identifying missing or inconsistent details, and preparing tailored kick-off materials.
+This workflow streamlines client onboarding by drafting personalised client communications and preparing tailored kick-off meetings.
 
-For the illustrative agency, onboarding **two clients per month** at **30 minutes of manual preparation each** represents approximately **12 hours annually** (scenario assumptions).
+For the illustrative agency, onboarding **two clients monthly** at **30 minutes of manual preparation each** represents approximately **12 hours annually** (scenario assumptions).
 
 The workflow addresses three challenges:
 
-- **Incomplete information:** Missing, contradictory or undecided client details.
-- **Inconsistent preparation:** Important clarification questions may be overlooked.
-- **Repetitive administration:** Manual intake reviews and kick-off planning.
+- **Repetitive communication:** Manually drafting welcome and clarification emails.
+- **Inconsistent follow-up:** Overlooking client updates or requesting information already provided.
+- **Meeting preparation:** Organising client-specific discussion topics and next steps.
 
-**Expected outcome:** A verified onboarding information register, prioritised clarification questions and an approved kick-off agenda.
+**Expected outcome:** An approved onboarding email and a tailored kick-off agenda with relevant questions and follow-up actions.
 
 ## 2. Prompt Chain Diagram
 
 ```text
-       New-client enquiry / intake
-                    │
-                    ▼
-  ┌──────────────────────────────────┐
-  │ P01 — Onboarding Information     │
-  │       & Consistency Checker      │
-  └──────────────────────────────────┘
-                    │
-                    ▼
-          Account Manager Review
-                    │
-                    ▼
-  ┌──────────────────────────────────┐
-  │ P02 — Client Kick-Off            │
-  │       & Clarification Planner    │
-  └──────────────────────────────────┘
-                    │
-                    ▼
-          Approved Kick-Off Plan
+     New Client Intake Form
+         + Client Updates
+                │
+                ▼
+  ┌─────────────────────────────────┐
+  │ P01 — Client Onboarding &       │
+  │       Clarification Email       │
+  │       Drafter                   │
+  └─────────────────────────────────┘
+                │
+                ▼
+      Account Manager Reviews
+          and Sends Email
+                │
+                ▼
+     Confirmed Client Information
+       + Outstanding Questions
+                │
+                ▼
+  ┌─────────────────────────────────┐
+  │ P02 — Client Kick-Off &         │
+  │       Meeting Planner           │
+  └─────────────────────────────────┘
+                │
+                ▼
+     Account Manager Approves
+          Kick-Off Plan
 ```
 
-**Prompt chaining:** P02 uses the original client intake and Account Manager-verified P01 findings to prepare a tailored kick-off agenda and clarification questions.
+**Prompt chaining:** P02 uses confirmed client information and outstanding questions identified during P01 and subsequent client correspondence to prepare a tailored kick-off plan.
 
-**Human checkpoint:** The Account Manager verifies P01 findings, determines whether clarification is needed before the meeting, and approves P02's final materials.
-
+**Conditional handling:** When important details are missing or contradictory, P01 drafts relevant clarification questions. Otherwise, it prepares a welcome and next-steps email. The Account Manager determines whether clarification must be resolved before the meeting.
 
 ## 3. Human-in-the-Loop Points
 
 | Step | Responsible Role | Human Action Required |
 |---|---|---|
-| Client intake received | Account Manager | Confirms authorised inputs and the correct client information |
-| P01 output | Account Manager | Verifies information classifications, genuine contradictions and feasibility concerns |
-| Clarification decision | Account Manager | Determines whether to request information before the meeting |
-| P02 output | Account Manager | Reviews the agenda, prioritised questions and follow-up tasks |
-| Client communication | Account Manager | Approves and sends kick-off materials |
+| Client intake received | Account Manager | Confirms the correct client information and relevant updates |
+| P01 output | Account Manager | Verifies client details, clarification questions and email wording before sending |
+| Client response | Account Manager | Confirms updated information and outstanding questions |
+| P02 output | Account Manager | Reviews meeting agenda, discussion priorities and proposed actions |
+| Kick-off preparation | Account Manager | Approves the final kick-off materials |
 
-**Approval boundary:** AI supports information review and meeting preparation but does not independently contact clients, confirm requirements, approve budgets or initiate campaign activities.
+**Approval boundary:** AI drafts communication and meeting materials but does not independently contact clients, confirm requirements, approve budgets or initiate campaigns.
 
 ## 4. Prompts
 
 | File | Prompt | Main Output | Status |
 |---|---|---|---|
-| [P01-onboarding-consistency-checker.md](../prompts/01-client-onboarding/P01-onboarding-consistency-checker.md) | Client Onboarding Information & Consistency Checker | Onboarding information register, contradictions and clarification needs | Not started |
-| [P02-kickoff-planner.md](../prompts/01-client-onboarding/P02-kickoff-planner.md) | Client Kick-Off & Clarification Planner | Tailored meeting agenda, prioritised questions and follow-up tasks | Not started |
+| [P01-onboarding-email-drafter.md](../prompts/01-client-onboarding/P01-onboarding-email-drafter.md) | Client Onboarding & Clarification Email Drafter | Personalised welcome or clarification email | Not started |
+| [P02-kickoff-planner.md](../prompts/01-client-onboarding/P02-kickoff-planner.md) | Client Kick-Off & Meeting Planner | Tailored agenda, discussion questions and follow-up actions | Not started |
 
-**P01 scope:** Uses an eight-field core intake checklist and classifies information as `PRESENT`, `MISSING`, `UNDECIDED`, `CONTRADICTORY` or `NOT_APPLICABLE`. Feasibility concerns are recorded separately from genuine contradictions.
-
-**Test inputs:** Synthetic client intake examples and predefined answer keys will be maintained in `test-data/`. Actual prompt responses and iteration results will be documented in `evaluations/`.
+**Test inputs:** Synthetic New Client Intake Forms, follow-up correspondence and expected-output criteria will be maintained in `test-data/`. Actual AI responses and iteration results will be recorded in `evaluations/`.
