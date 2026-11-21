@@ -24,42 +24,31 @@ The workflow addresses three challenges:
 ## 2. Prompt Chain Diagram
 
 ```text
-New-client enquiry / intake
-            │
-            ▼
-P01 · Onboarding Information
-    & Consistency Checker
-            │
-            ▼
-Account Manager verifies
-findings and information gaps
-            │
-     ┌──────┴──────────┐
-     │                 │
-Sufficient for     Clarification
-kick-off planning     required
-     │                 │
-     │                 ▼
-     │          Request information
-     │          and recheck P01
-     │                 │
-     ◄─────────────────┘
-     │
-     ▼
-P02 · Client Kick-Off
-    & Clarification Planner
-     │
-     ▼
-Account Manager reviews
-and approves materials
-     │
-     ▼
-Approved kick-off plan
+       New-client enquiry / intake
+                    │
+                    ▼
+  ┌──────────────────────────────────┐
+  │ P01 — Onboarding Information     │
+  │       & Consistency Checker      │
+  └──────────────────────────────────┘
+                    │
+                    ▼
+          Account Manager Review
+                    │
+                    ▼
+  ┌──────────────────────────────────┐
+  │ P02 — Client Kick-Off            │
+  │       & Clarification Planner    │
+  └──────────────────────────────────┘
+                    │
+                    ▼
+          Approved Kick-Off Plan
 ```
 
-**Prompt chaining:** P02 uses the original client intake and Account Manager-verified P01 findings. Information classified as `MISSING`, `UNDECIDED` or `CONTRADICTORY` informs the meeting questions without being treated as confirmed facts.
+**Prompt chaining:** P02 uses the original client intake and Account Manager-verified P01 findings to prepare a tailored kick-off agenda and clarification questions.
 
-Not all unresolved information blocks a kick-off meeting. The Account Manager decides whether clarification is needed beforehand or can be addressed during the meeting.
+**Human checkpoint:** The Account Manager verifies P01 findings, determines whether clarification is needed before the meeting, and approves P02's final materials.
+
 
 ## 3. Human-in-the-Loop Points
 
