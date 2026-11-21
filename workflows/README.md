@@ -1,16 +1,17 @@
 # Workflow Overview — Digital Marketing Agency Operations
-This section documents four AI-assisted workflows supporting client onboarding, campaign planning, campaign monitoring and client reporting.
 
-## Workflow Summary
+This section documents **four AI-assisted workflows and ten reusable prompts** supporting client onboarding, campaign planning, campaign monitoring and client reporting.
+
+## 1. Workflow Summary
 
 | Workflow | Trigger | Prompts | Documentation |
 |---|---|---|---|
-| WF01 — Client Onboarding | New or revised client brief | P01–P02 | [View WF01](WF01-client-onboarding.md) |
-| WF02 — Campaign Planning & Changes | New campaign or change request | P03–P04 | [View WF02](WF02-campaign-planning.md) |
-| WF03 — Campaign Monitoring & Issue Response | Weekly review or identified issue | P05–P07 | [View WF03](WF03-campaign-monitoring.md) |
-| WF04 — Client Reporting & Follow-Up | Reporting deadline or campaign closure | P08–P10 | [View WF04](WF04-client-reporting-followup.md) |
+| WF01 — Client Onboarding | New-client enquiry or intake | P01–P02 | [View WF01](WF01-client-onboarding.md) |
+| WF02 — Campaign Planning & Changes | New campaign proposal or change request | P03–P04 | [View WF02](WF02-campaign-planning.md) |
+| WF03 — Campaign Monitoring & Issue Response | Scheduled performance review or identified issue | P05–P07 | [View WF03](WF03-campaign-monitoring.md) |
+| WF04 — Client Reporting & Follow-Up | Scheduled reporting period or campaign closure | P08–P10 | [View WF04](WF04-client-reporting-followup.md) |
 
-## How the Workflows Connect
+## 2. How the Workflows Connect
 
 ```text
 WF01 — Client Onboarding
@@ -21,9 +22,9 @@ WF03 — Campaign Monitoring & Issue Response
            ↓
 WF04 — Client Reporting & Follow-Up
            ↺
-  Findings inform future planning
+   Findings inform future planning
 ```
 
-Workflows may also run independently when triggered and when their required inputs are available.
+The diagram illustrates a typical client-service lifecycle. **Workflows may also operate independently** when triggered and when their required inputs are available. Prompt outputs are reviewed at defined human checkpoints before being used in subsequent activities.
 
-Each workflow guide provides its business purpose, trigger, prompt sequence, human approval points and links to individual prompts.
+Each workflow guide documents its business purpose, trigger, prompt sequence, human-in-the-loop responsibilities and links to individual prompt files.
