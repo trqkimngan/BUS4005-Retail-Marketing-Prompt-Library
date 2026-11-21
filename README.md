@@ -34,11 +34,8 @@ The illustrative agency manages **12 retainer clients**, with an estimated **339
 ```text
 BUS4005-Marketing-Agency-Prompt-Library/
 │
-├── README.md                         ← Library overview and index (you are here)
-├── main-report-prompt-library.md     ← Main report: 10 final prompts and required evaluations
-│
-├── research/
-│   └── evidence-matrix.md            ← Industry evidence and references
+├── README.md                         ← Main library overview and index (you are here)
+├── main-report-prompt-library.md     ← Main assessment report: 10 final prompts and evaluations
 │
 ├── workflows/
 │   ├── README.md                     ← Workflow summary and navigation
@@ -48,8 +45,9 @@ BUS4005-Marketing-Agency-Prompt-Library/
 │   └── WF04-client-reporting-followup.md
 │
 ├── prompts/
+│   ├── README.md                     ← Prompt index and consolidated audit log
 │   ├── 01-client-onboarding/
-│   │   ├── P01-onboarding-consistency-checker.md
+│   │   ├── P01-onboarding-email-drafter.md
 │   │   └── P02-kickoff-planner.md
 │   ├── 02-campaign-planning/
 │   │   ├── P03-kpi-alignment.md
@@ -63,10 +61,17 @@ BUS4005-Marketing-Agency-Prompt-Library/
 │       ├── P09-client-report-generator.md
 │       └── P10-report-compliance-reviewer.md
 │
-├── test-data/                         ← Synthetic inputs and predefined answer keys
+├── evaluations/                      ← Actual AI outputs and versioned testing evidence
 │
-└── evaluations/                       ← Actual AI outputs and iteration comparisons
+├── test-data/                        ← Synthetic test inputs and predefined answer keys
+│
+└── research/
+    └── evidence-matrix.md           ← Industry research, assumptions and references
 ```
+
+**Documentation:** The [Workflow Index](workflows/README.md) explains the four business processes. The [Prompt Index & Audit Log](prompts/README.md) summarises all ten prompts and their development history. Individual prompt files contain the five required assessment elements, version histories and evaluation summaries. Supporting test inputs, actual AI outputs and research evidence are maintained separately.
+
+
 
 **Documentation:** Individual prompt files contain complete reusable instructions, design details and version audit logs. The [Main Assessment Report](main-report-prompt-library.md) consolidates the selected final prompts and five required assessment fields. Synthetic test inputs and actual evaluation outputs are stored separately.
 
