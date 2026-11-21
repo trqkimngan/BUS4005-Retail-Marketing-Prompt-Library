@@ -7,7 +7,6 @@
 **Status:** Drafted — not tested  
 **Last updated:** 21 November 2026
 
----
 
 ## 1. Prompt Text (v1.0 — Initial Draft)
 
