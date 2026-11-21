@@ -8,7 +8,6 @@
 > **Last updated:** 21 November 2026  
 > **Portfolio status:** In development
 
----
 
 ## 1. What This Library Does
 
@@ -29,7 +28,6 @@ The illustrative agency manages **12 retainer clients**, with an estimated **339
 
 *Workload assumptions and supporting industry research are documented in the [Evidence Matrix](research/evidence-matrix.md).*
 
----
 
 ## 2. Folder Structure
 
@@ -72,7 +70,6 @@ BUS4005-Marketing-Agency-Prompt-Library/
 
 **Documentation:** Individual prompt files contain complete reusable instructions, design details and version audit logs. The [Main Assessment Report](main-report-prompt-library.md) consolidates the selected final prompts and five required assessment fields. Synthetic test inputs and actual evaluation outputs are stored separately.
 
----
 
 ## 3. Library Summary
 
@@ -95,7 +92,6 @@ BUS4005-Marketing-Agency-Prompt-Library/
 
 *Ratings are provisional and will be reviewed during individual prompt evaluations.*
 
----
 
 ## 4. Prompt Chaining Map
 
@@ -163,7 +159,6 @@ Account Manager approval → Client delivery
 
 For detailed triggers, process diagrams and human-in-the-loop responsibilities, see the [Workflow Index](workflows/README.md) and its four workflow guides.
 
----
 
 ## 5. Prompting Strategies Used
 
@@ -181,7 +176,6 @@ For detailed triggers, process diagrams and human-in-the-loop responsibilities, 
 
 *These are proposed design techniques and will be confirmed against the final tested prompts.*
 
----
 
 ## 6. Iteration Evidence
 
@@ -201,8 +195,6 @@ Each prompt will have a version audit log documenting changes, observed effects 
 | P10 | | |
 
 Evidence will be added as testing progresses. Individual prompt files will document the audit trail, while `evaluations/` will contain actual test outputs and comparisons.
-
----
 
 ## 7. Supporting Evidence
 
