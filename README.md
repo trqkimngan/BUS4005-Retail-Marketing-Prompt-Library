@@ -159,7 +159,7 @@ Account Manager approval → Client delivery
 ```
 
 **Workflow boundaries:**
-- WF01 checks core onboarding information; campaign-specific KPI decisions belong to WF02.
+- WF01 drafts onboarding communications and kick-off materials; campaign strategy, KPI selection and budget approval remain outside its scope.
 - P03 can run independently; P04 is used when campaign changes, alternatives or budget impacts need assessment.
 - P05 reviews precomputed validation findings, while calculations and data validation remain external to the AI prompt.
 - P07 is conditional, and P10 provides an additional review rather than replacing final human approval.
