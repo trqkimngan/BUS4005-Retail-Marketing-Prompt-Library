@@ -11,7 +11,6 @@
 Copy **only the contents of the block below** to replace `[NEW_CLIENT_INTAKE_FORM]` in P01.
 
 ```text
-NEW CLIENT INTAKE FORM
 Submitted: 2 November 2026
 
 1. Business name / website:
