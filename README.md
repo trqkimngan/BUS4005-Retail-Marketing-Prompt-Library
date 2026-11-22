@@ -13,7 +13,7 @@
 
 This library contains **10 reusable generative AI prompts across four digital marketing agency workflows**, supporting recurring and event-triggered business tasks:
 
-1. **Client Onboarding:** Review core client information, identify inconsistencies and prepare kick-off activities.
+1. **Client Onboarding:** Review client intake information and updates, identify missing or inconsistent details, draft personalised onboarding emails, and prepare tailored kick-off meetings.
 2. **Campaign Planning & Changes:** Assess objective–KPI alignment and plan campaign changes within approved constraints.
 3. **Campaign Monitoring & Issue Response:** Review data-validation results, interpret verified performance and support issue escalation.
 4. **Client Reporting & Follow-Up:** Track previous actions, draft client reports and review evidence and reporting requirements.
@@ -80,7 +80,7 @@ BUS4005-Marketing-Agency-Prompt-Library/
 
 | ID | Prompt | Workflow | Automation Potential | Risk | Status |
 |---|---|---|---|---|---|
-| P01 | [Client Onboarding Information & Consistency Checker](prompts/01-client-onboarding/P01-onboarding-consistency-checker.md) | WF01 | High | Medium | |
+| P01 | [Client Onboarding & Clarification Email Drafter](prompts/01-client-onboarding/P01-onboarding-email-drafter.md) | WF01 | High for drafting | Medium | Drafted — not tested |
 | P02 | [Client Kick-Off & Clarification Planner](prompts/01-client-onboarding/P02-kickoff-planner.md) | WF01 | High for drafting | Medium | |
 | P03 | [Campaign Objective & KPI Alignment Checker](prompts/02-campaign-planning/P03-kpi-alignment.md) | WF02 | High for initial checking | Medium | |
 | P04 | [Campaign Change & Budget Impact Planner](prompts/02-campaign-planning/P04-budget-impact-planner.md) | WF02 | Medium for planning; Low for execution | High | |
@@ -104,15 +104,17 @@ The four workflows have distinct triggers but can exchange verified information 
 
 ```text
 WF01 — CLIENT ONBOARDING
-New client enquiry / intake
+New Client Intake Form + Client Updates
          ↓
-P01 — Onboarding Information & Consistency Checker
+P01 — Onboarding & Clarification Email Drafter
          ↓
-Account Manager verifies information and clarification needs
+Account Manager reviews and sends email
          ↓
-P02 — Kick-Off & Clarification Planner
+Confirmed information + outstanding questions
          ↓
-Account Manager approves kick-off materials
+P02 — Client Kick-Off & Meeting Planner
+         ↓
+Account Manager approves kick-off plan
 
 
 WF02 — CAMPAIGN PLANNING & CHANGES
