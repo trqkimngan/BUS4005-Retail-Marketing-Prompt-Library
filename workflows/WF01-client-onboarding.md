@@ -9,7 +9,7 @@
 
 ## 1. Section Purpose
 
-This workflow streamlines client onboarding by drafting personalised client communications and preparing tailored kick-off meetings.
+This workflow streamlines client onboarding by reviewing intake information and client updates, identifying missing or inconsistent details, drafting personalised onboarding emails and preparing tailored kick-off meetings.
 
 For the illustrative agency, onboarding **two clients monthly** at **30 minutes of manual preparation each** represents approximately **12 hours annually** (scenario assumptions).
 
@@ -39,7 +39,7 @@ The workflow addresses three challenges:
           and Sends Email
                 │
                 ▼
-     Confirmed Client Information
+Account Manager-Verified Information
        + Outstanding Questions
                 │
                 ▼
