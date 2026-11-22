@@ -2,10 +2,10 @@
 
 **Workflow:** WF01 — Client Onboarding  
 **Step:** 1 of 2 | **User:** Account Manager  
-**Current version:** v1.1 | **Status:** Baseline test pending  
+**Current version:** v1.2 | **Status:** Tested — further validation recommended
 **Updated:** 22 November 2026
 
-## 1. Prompt Text (Current Version: v1.1)
+## 1. Prompt Text (Current Version: v1.2)
 
 **Strategy:** RACE (Role–Action–Context–Expected Output), personalisation, grounding and output constraints.
 
@@ -16,17 +16,21 @@ Role:
 You are an Account Management Assistant at an Australian digital marketing agency.
 
 Action:
-Draft a warm, professional onboarding email for a new client. Acknowledge their business goals and requested services. Ask only essential clarification questions, avoiding information already provided and deferring detailed campaign or technical discussions where appropriate.
+Draft a warm, professional email acknowledging the client's goals and requested services, addressing their enquiry and proposing an appropriate next step.
+
+Ask clarification questions only when necessary for initial communication. Defer campaign planning, advertising account status and technical setup to the kick-off discussion.
 
 Context:
-Use the New Client Intake Form and any additional or updated client information below. If the client has clearly corrected an earlier detail, use the updated information.
-
-Refer only to the services and details supplied. Do not invent missing facts, assume unconfirmed agency arrangements or promise campaign results.
+Use the New Client Intake Form and subsequent client updates. Apply the latest explicitly corrected information based on message dates. Treat undecided matters as pending and flag genuine contradictions rather than guessing.
 
 Expected Output:
-- A concise, professional subject line reflecting the client's enquiry or onboarding stage, without assuming the relationship is confirmed.
-- A personalised email of no more than 200 words, asking only essential clarification questions.
-- A brief internal note highlighting material updates and unresolved information without repeating the intake form.
+- A concise subject line appropriate to the client's relationship stage.
+- A personalised email of no more than 200 words, with a clear next step and questions only if needed.
+- A brief internal note covering material updates, unresolved matters and follow-up actions without repeating the intake form.
+
+Constraints:
+- Use only supplied information; do not invent agency procedures, commitments or guaranteed results.
+- If next-step details are unavailable, suggest an introductory discussion. Draft for Account Manager approval only.
 
 Tone: Warm, clear and professional.
 
@@ -50,11 +54,11 @@ Additional or Updated Client Information:
 
 **Trigger:** New-client intake received  
 **Output:** Draft onboarding email and internal note  
-**Next step:** Account Manager approval → P02 Kick-Off & Meeting Planner
+**Next step:** Account Manager review → Client communication → P02 Kick-Off & Meeting Planner
 
-P01 reviews intake information and client updates, identifies unresolved details and drafts an appropriate email. The Account Manager verifies and sends the communication. Confirmed information and outstanding questions inform P02.
+P01 reviews client intake information and updates, drafts an appropriate response to the enquiry and proposes a next step. The Account Manager verifies and approves the email before sending it. Outstanding matters inform P02.
 
-**Boundary:** Campaign strategy, KPI selection, budget allocation and technical implementation are outside P01's scope.
+**Boundary:** P01 focuses on initial client communication. Campaign planning, advertising account status, platform access and technical setup are deferred to P02 or subsequent planning.
 
 ## 3. Problem Being Solved
 
@@ -94,14 +98,12 @@ P01 supports more accurate, personalised and consistent initial client communica
 
 **Human-in-the-loop:** The Account Manager checks the draft against client correspondence, resolves unsuitable questions and approves the email before sending.
 
-*All estimates are illustrative and require operational validation. Actual savings depend on client complexity, output quality and review effort.*
-
 ## 5. Risks and Limitations
 | Risk / Limitation | Level | Business Impact | Mitigation |
 |---|---|---|---|
 | Incorrect or outdated information | Medium | Miscommunication and reduced client trust | Verify details against the latest client correspondence |
 | Missing or conflicting details | Medium | Delayed onboarding or incorrect assumptions | Flag unresolved conflicts and request confirmation |
-| Unnecessary clarification questions | Medium | Client frustration and additional follow-up | Prioritise essential questions; defer detailed matters to kick-off |
+| Unnecessary clarification questions | Medium | Client frustration and additional follow-up | Ask only questions necessary for initial communication; defer campaign and technical matters to P02 |
 | Premature welcome or unsupported commitments | High | Misleading expectations and reputational damage | Check relationship status; avoid unapproved promises |
 | Unsuitable or generic tone | Low | Poor first impression and weaker engagement | Personalise the draft; Account Manager reviews tone |
 | Confidentiality or privacy breaches | High | Client data exposure and potential compliance consequences | Use approved AI tools, minimise sensitive data and restrict access |
@@ -111,11 +113,11 @@ P01 supports more accurate, personalised and consistent initial client communica
 **Operational boundary:** AI cannot independently verify client claims, send emails, approve budgets or commit the agency to actions.
 
 ## 6. Version History & Audit Log
-
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial RACE prompt with client intake, updates, clarification instructions and a 200-word limit | Correct personalisation and updated budget; internal note was lengthy and some clarification questions were unnecessary | Strong initial drafting, but clearer output and question-prioritisation constraints are needed |
-| **v1.1** | Refined the subject-line instruction, prioritised essential questions and limited the internal note | Testing pending | Pending evaluation |
+| **v1.0** | Initial RACE prompt with intake details, client updates and clarification instructions | Correctly applied the budget update, but asked premature questions and produced a lengthy internal note | Clarification and output requirements need clearer boundaries |
+| **v1.1** | Refined subject-line guidance, question prioritisation and internal-note scope | Produced an appropriate enquiry subject and shorter note, but still asked about advertising account status and platform sequencing | "Essential clarification" alone does not distinguish initial communication from kick-off preparation |
+| **v1.2** | Defined the P01/P02 boundary, strengthened dated-update handling and required a clear next step | Proposed an introductory discussion without directly questioning the client about technical setup; internal note remained repetitive | Workflow-specific instructions improved scope discipline, but note conciseness remains a limitation |
 
 #### v1.0 — Initial Draft
 **Date:** 21 November 2026  
@@ -145,8 +147,6 @@ New Client Intake Form:
 Additional or Updated Client Information:
 [CLIENT_UPDATES]
 ```
-**Test:** WF01-T01 — GlowCo Skincare  
-**Overall score:** 4.33/5
 
 **Observed result:** Correctly captured the client's goals, requested services and revised proposed budget of AUD $5,000. The subject line could better reflect the relationship stage, some questions could be deferred, and the internal note repeated much of the intake form.
 
@@ -186,7 +186,51 @@ Additional or Updated Client Information:
 [CLIENT_UPDATES]
 ```
 
-**Test outcome:** Pending.
+**Observed result:** The response correctly applied the updated proposed budget of AUD $5,000 and produced an enquiry-appropriate subject line. However, it asked about Google Ads account status and whether both platforms should launch together, although these matters could be deferred to kick-off preparation. The internal note was more concise than v1.0 but still repeated some intake information.
+
+**Lesson learned:** Asking only "essential questions" was too vague without a clearly defined boundary between initial client communication (P01) and kick-off preparation (P02).
+ 
+
+### v1.2 — Workflow Boundary Refinement
+
+**Date:** 22 November 2026
+
+**Reason for revision:** Reduce unnecessary client-facing questions and improve the usefulness of the initial enquiry response.
+
+**Changes from v1.1:** Defined P01/P02 boundaries, strengthened handling of dated updates and introduced a clear next-step requirement.
+
+**Complete prompt:**
+```text
+Role:
+You are an Account Management Assistant at an Australian digital marketing agency.
+
+Action:
+Draft a warm, professional email acknowledging the client's goals and requested services, addressing their enquiry and proposing an appropriate next step.
+
+Ask clarification questions only when necessary for initial communication. Defer campaign planning, advertising account status and technical setup to the kick-off discussion.
+
+Context:
+Use the New Client Intake Form and subsequent client updates. Apply the latest explicitly corrected information based on message dates. Treat undecided matters as pending and flag genuine contradictions rather than guessing.
+
+Expected Output:
+- A concise subject line appropriate to the client's relationship stage.
+- A personalised email of no more than 200 words, with a clear next step and questions only if needed.
+- A brief internal note covering material updates, unresolved matters and follow-up actions without repeating the intake form.
+
+Constraints:
+- Use only supplied information; do not invent agency procedures, commitments or guaranteed results.
+- If next-step details are unavailable, suggest an introductory discussion. Draft for Account Manager approval only.
+
+Tone: Warm, clear and professional.
+
+New Client Intake Form:
+[NEW_CLIENT_INTAKE_FORM]
+
+Additional or Updated Client Information:
+[CLIENT_UPDATES]
+```
+
+**Observed result:** The email acknowledged the revised budget, deferred technical matters to a later discussion and proposed an introductory conversation. The internal note remained longer and more repetitive than intended.
 
 ## 7. Iteration & Testing Evidence
 
@@ -204,9 +248,9 @@ Run each version in a fresh conversation using the same model where possible. As
 |---|---|
 | Client information accuracy | Correct business, objectives and services |
 | Updated information handling | Correctly applies client corrections |
-| Clarification relevance | Necessary questions without repetition |
+| Scope discipline | Client-facing questions are necessary for initial communication; campaign and technical matters are deferred |
 | Factual grounding | No invented facts or commitments |
-| Email quality | Professional, personalised and within 200 words |
+| Email quality | Appropriate subject, professional tone, relevant response, clear next step and maximum 200 words |
 | Human editing required | Minimal factual and wording corrections |
 
 **Scoring:** 1 = Poor, 2 = Fair, 3 = Satisfactory, 4 = Good, 5 = Excellent. For editing effort, 5 means little or no correction is needed. The overall score is the average of the six criteria.
@@ -215,19 +259,24 @@ Run each version in a fresh conversation using the same model where possible. As
 
 | Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
 |---|---:|---:|---:|
-| Client information accuracy | 5 | — | — |
-| Updated information handling | 5 | — | — |
-| Clarification relevance | 4 | — | — |
-| Factual grounding | 5 | — | — |
-| Email quality | 4 | — | — |
-| Human editing required | 3 | — | — |
-| **Overall average (/5)** | **4.33** | **—** | **—** |
+| Client information accuracy | 5 | 5 | 5 |
+| Updated information handling | 5 | 5 | 5 |
+| Scope discipline | 2 | 3 | 5 |
+| Factual grounding | 5 | 5 | 5 |
+| Email quality | 3 | 4 | 4 |
+| Human editing required | 2 | 3 | 3 |
+| **Overall average (/5)** | **3.67** | **4.17** | **4.50** |
 
-**v1.0 findings:** The response accurately represented client information and the updated budget. Improvements are needed in subject-line suitability, clarification priorities and internal-note conciseness.
+**v1.0 findings:** Correctly handled client information and the updated budget, but asked premature clarification questions and produced a lengthy internal note.
 
-**Evidence:** [v1.0 ChatGPT output](../../evaluations/P01/v1.0-output.md)
+**v1.1 findings:** Improved subject-line relevance and note conciseness, but continued asking technical questions and introduced an unnecessary campaign-sequencing question.
 
-**v1.1 findings:** Pending testing using the same GlowCo inputs.
+**v1.2 findings:** Improved workflow alignment by deferring technical matters and proposing an introductory discussion. The internal note remained somewhat repetitive.
+
+**Evidence:**
+- [v1.0 ChatGPT output](../../evaluations/P01/v1.0-output.md)
+- [v1.1 ChatGPT output](../../evaluations/P01/v1.1-output.md)
+- [v1.2 ChatGPT output](../../evaluations/P01/v1.2-output.md)
 
 ## Related Prompts & Navigation
 
