@@ -2,12 +2,12 @@
 
 **Workflow:** WF01 — Client Onboarding  
 **Step:** 1 of 2 | **User:** Account Manager  
-**Current version:** v1.0 | **Status:** Baseline test pending  
+**Current version:** v1.1 | **Status:** Baseline test pending  
 **Updated:** 22 November 2026
 
-## 1. Prompt Text (Current Version: v1.0)
+## 1. Prompt Text (Current Version: v1.1)
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), personalisation and grounding constraints.
+**Strategy:** RACE (Role–Action–Context–Expected Output), personalisation, grounding and output constraints.
 
 > Copy the prompt below into an AI tool and replace both [PLACEHOLDERS] with the relevant client information. Enter `None` if no client updates are available.
 
@@ -16,7 +16,7 @@ Role:
 You are an Account Management Assistant at an Australian digital marketing agency.
 
 Action:
-Draft a warm, professional onboarding email for a new client. Acknowledge their business goals and requested services, and ask relevant clarification questions if important information is missing or unclear.
+Draft a warm, professional onboarding email for a new client. Acknowledge their business goals and requested services. Ask only essential clarification questions, avoiding information already provided and deferring detailed campaign or technical discussions where appropriate.
 
 Context:
 Use the New Client Intake Form and any additional or updated client information below. If the client has clearly corrected an earlier detail, use the updated information.
@@ -24,9 +24,9 @@ Use the New Client Intake Form and any additional or updated client information 
 Refer only to the services and details supplied. Do not invent missing facts, assume unconfirmed agency arrangements or promise campaign results.
 
 Expected Output:
-- A professional email subject line
-- A personalised email of no more than 200 words
-- A brief internal note identifying unresolved information for the Account Manager
+- A concise, professional subject line reflecting the client's enquiry or onboarding stage, without assuming the relationship is confirmed.
+- A personalised email of no more than 200 words, asking only essential clarification questions.
+- A brief internal note highlighting material updates and unresolved information without repeating the intake form.
 
 Tone: Warm, clear and professional.
 
@@ -97,29 +97,25 @@ P01 supports more accurate, personalised and consistent initial client communica
 *All estimates are illustrative and require operational validation. Actual savings depend on client complexity, output quality and review effort.*
 
 ## 5. Risks and Limitations
+| Risk / Limitation | Level | Business Impact | Mitigation |
+|---|---|---|---|
+| Incorrect or outdated information | Medium | Miscommunication and reduced client trust | Verify details against the latest client correspondence |
+| Missing or conflicting details | Medium | Delayed onboarding or incorrect assumptions | Flag unresolved conflicts and request confirmation |
+| Unnecessary clarification questions | Medium | Client frustration and additional follow-up | Prioritise essential questions; defer detailed matters to kick-off |
+| Premature welcome or unsupported commitments | High | Misleading expectations and reputational damage | Check relationship status; avoid unapproved promises |
+| Unsuitable or generic tone | Low | Poor first impression and weaker engagement | Personalise the draft; Account Manager reviews tone |
+| Confidentiality or privacy breaches | High | Client data exposure and potential compliance consequences | Use approved AI tools, minimise sensitive data and restrict access |
 
-| Risk | Level | Mitigation |
-|---|---|---|
-| Incorrect or outdated information | Medium | Compare intake and updates; human verification |
-| Missing or conflicting details | Medium | Clarify material uncertainties |
-| Unnecessary questions | Medium | Account Manager reviews relevance |
-| Invented commitments or performance promises | High | Grounding instructions and approval |
-| Unsuitable tone | Low | Personalisation and editing |
-| Confidentiality or privacy breaches | High | Approved AI tools and data minimisation |
-
-**Overall risk:** Medium, assuming appropriate data controls and human review.
+**Overall risk:** Medium, assuming appropriate data controls and mandatory human review.
 
 **Operational boundary:** AI cannot independently verify client claims, send emails, approve budgets or commit the agency to actions.
 
-## 6. Version History
-
-### 6.1 Version Audit Log
+## 6. Version History & Audit Log
 
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial RACE prompt with intake, updates, clarification instructions and 200-word limit | Baseline test pending | Pending |
-
-### 6.2 Complete Prompt Versions
+| **v1.0** | Initial RACE prompt with client intake, updates, clarification instructions and a 200-word limit | Correct personalisation and updated budget; internal note was lengthy and some clarification questions were unnecessary | Strong initial drafting, but clearer output and question-prioritisation constraints are needed |
+| **v1.1** | Refined the subject-line instruction, prioritised essential questions and limited the internal note | Testing pending | Pending evaluation |
 
 #### v1.0 — Initial Draft
 **Date:** 21 November 2026  
@@ -140,6 +136,46 @@ Expected Output:
 - A professional email subject line
 - A personalised email of no more than 200 words
 - A brief internal note identifying unresolved information for the Account Manager
+
+Tone: Warm, clear and professional.
+
+New Client Intake Form:
+[NEW_CLIENT_INTAKE_FORM]
+
+Additional or Updated Client Information:
+[CLIENT_UPDATES]
+```
+**Test:** WF01-T01 — GlowCo Skincare  
+**Overall score:** 4.33/5
+
+**Observed result:** Correctly captured the client's goals, requested services and revised proposed budget of AUD $5,000. The subject line could better reflect the relationship stage, some questions could be deferred, and the internal note repeated much of the intake form.
+
+### v1.1 — Refined Constraints
+
+**Date:** 22 November 2026  
+
+**Reason for revision:** Improve the subject line, prioritise clarification questions and reduce unnecessary internal-note content.
+
+**Changes from v1.0:** Added relationship-stage guidance, restricted questions to essential onboarding matters and shortened the internal-note requirements.
+
+**Complete prompt:**
+
+```text
+Role:
+You are an Account Management Assistant at an Australian digital marketing agency.
+
+Action:
+Draft a warm, professional onboarding email for a new client. Acknowledge their business goals and requested services. Ask only essential clarification questions, avoiding information already provided and deferring detailed campaign or technical discussions where appropriate.
+
+Context:
+Use the New Client Intake Form and any additional or updated client information below. If the client has clearly corrected an earlier detail, use the updated information.
+
+Refer only to the services and details supplied. Do not invent missing facts, assume unconfirmed agency arrangements or promise campaign results.
+
+Expected Output:
+- A concise, professional subject line reflecting the client's enquiry or onboarding stage, without assuming the relationship is confirmed.
+- A personalised email of no more than 200 words, asking only essential clarification questions.
+- A brief internal note highlighting material updates and unresolved information without repeating the intake form.
 
 Tone: Warm, clear and professional.
 
@@ -179,17 +215,19 @@ Run each version in a fresh conversation using the same model where possible. As
 
 | Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
 |---|---:|---:|---:|
-| Client information accuracy | Pending | — | — |
-| Updated information handling | Pending | — | — |
-| Clarification relevance | Pending | — | — |
-| Factual grounding | Pending | — | — |
-| Email quality | Pending | — | — |
-| Human editing required | Pending | — | — |
-| **Overall average (/5)** | **Pending** | **—** | **—** |
+| Client information accuracy | 5 | — | — |
+| Updated information handling | 5 | — | — |
+| Clarification relevance | 4 | — | — |
+| Factual grounding | 5 | — | — |
+| Email quality | 4 | — | — |
+| Human editing required | 3 | — | — |
+| **Overall average (/5)** | **4.33** | **—** | **—** |
 
-**Evidence:** Unedited outputs will be linked from `evaluations/P01/` after testing.
+**v1.0 findings:** The response accurately represented client information and the updated budget. Improvements are needed in subject-line suitability, clarification priorities and internal-note conciseness.
 
-**Findings and refinement decisions:** Pending v1.0 evaluation. Actual weaknesses will determine changes to subsequent versions.
+**Evidence:** [v1.0 ChatGPT output](../../evaluations/P01/v1.0-output.md)
+
+**v1.1 findings:** Pending testing using the same GlowCo inputs.
 
 ## Related Prompts & Navigation
 
