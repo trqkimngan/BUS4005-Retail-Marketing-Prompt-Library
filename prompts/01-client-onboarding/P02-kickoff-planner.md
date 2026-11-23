@@ -354,6 +354,20 @@ Run each version in a fresh conversation using the same model where possible. As
 - [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P02/v1.1-output.md)
 - [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P02/v1.2-output.md)
 
+
+### 7.3 Additional Validation Tests
+
+P02 v1.2 was further tested using two synthetic scenarios to assess performance beyond the standard GlowCo kick-off.
+
+| **Test** | **Input Variation** | **Result** |
+|---|---|---|
+| T02 | Incomplete onboarding information | Pass — identified unknown approval authority without inventing an approver and maintained a 45-minute agenda |
+| T03 | No standard agency agenda | Pass — generated a tailored 30-minute agenda with relevant priorities and clear follow-up actions |
+
+**Overall finding:** Both additional tests passed. The prompt demonstrated reliability with incomplete client information and flexibility when no agency agenda was available, while maintaining decision awareness and appropriate follow-up accountability. Minor wording and coordination checks remained necessary.
+
+**Evidence:** [v1.2 Additional Test Outputs](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P02/v1.2-additional-tests-output.md)
+
 ## Related Prompts & Navigation
 - **Previous:** [P01 — Client Onboarding & Clarification Email Drafter](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/01-client-onboarding/P01-onboarding-email-drafter.md)
 - **Workflow:** [WF01 — Client Onboarding](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/workflows/WF01-client-onboarding.md)
