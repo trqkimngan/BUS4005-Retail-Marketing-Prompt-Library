@@ -26,7 +26,7 @@ Use the New Client Intake Form and subsequent client updates. Apply the latest e
 Expected Output:
 - A personalised email of no more than 200 words, including a clear, concise subject line reflecting the enquiry or relationship stage. Use a welcome subject only for confirmed clients. Respond helpfully to the enquiry and state one actionable next step.
 - A brief internal note covering only material updates, unresolved matters and follow-up actions, without repeating the intake form.
-- End with a separate label: Draft – Review and approval required before sending.
+- End with a separate highlight label: Draft – Review and approval required before sending.
 
 Constraints:
 - Use supplied information for client-specific facts. General explanations of advertising services are permitted, but do not invent agency procedures, timelines, commitments or guaranteed results.
@@ -45,18 +45,18 @@ Additional or Updated Client Information:
 
 | Placeholder | Information Required | Source | Required? |
 |---|---|---|---|
-| `[NEW_CLIENT_INTAKE_FORM]` | Completed standard New Client Intake Form | Agency onboarding form | Yes |
-| `[CLIENT_UPDATES]` | Additional or corrected information received after intake | Client emails, messages or meeting notes | No — enter `None` if unavailable |
+| `[NEW_CLIENT_INTAKE_FORM]` | Completed standard New Client Intake Form (preferred); unstructured client enquiry if the form is unavailable | Agency intake form or client correspondence | Yes |
+| `[CLIENT_UPDATES]` | Additional or corrected information received after initial intake or enquiry | Client emails, messages or meeting notes | No — enter `None` if unavailable |
 
-**Input guidance:** The standard intake form contains eight fields: business identity, primary contact, requested services, business objective, target market, budget, commencement timing, and existing marketing or advertising arrangements. Include dates of client updates where available.
+**Input guidance:** Use the standard eight-field New Client Intake Form wherever possible, covering business identity, primary contact, requested services, business objective, target market, budget, commencement timing and existing advertising arrangements. If the form is unavailable, relevant client correspondence may be used instead. Include dates of subsequent updates where available.
 
 ## 2. Intended Workflow or Task
 
-**Trigger:** New-client intake received  
+**Trigger:** New-client intake received or initial client enquiry requiring a response
 **Output:** Draft onboarding email and internal note  
 **Next step:** Account Manager review → Client communication → P02 Kick-Off & Meeting Planner
 
-P01 reviews client intake information and updates, drafts an appropriate response to the enquiry and proposes a next step. The Account Manager verifies and approves the email before sending it. Outstanding matters inform P02.
+P01 reviews client intake or enquiry information and subsequent updates, drafts an appropriate response and proposes a next step. The Account Manager verifies and approves the email before sending it. Outstanding matters inform P02.
 
 **Boundary:** P01 focuses on initial client communication. Campaign planning, advertising account status, platform access and technical setup are deferred to P02 or subsequent planning.
 
@@ -257,7 +257,7 @@ Use the New Client Intake Form and subsequent client updates. Apply the latest e
 Expected Output:
 - A personalised email of no more than 200 words, including a clear, concise subject line reflecting the enquiry or relationship stage. Use a welcome subject only for confirmed clients. Respond helpfully to the enquiry and state one actionable next step.
 - A brief internal note covering only material updates, unresolved matters and follow-up actions, without repeating the intake form.
-- End with a separate label: Draft – Review and approval required before sending.
+- End with a separate highlight label: Draft – Review and approval required before sending.
 
 Constraints:
 - Use supplied information for client-specific facts. General explanations of advertising services are permitted, but do not invent agency procedures, timelines, commitments or guaranteed results.
@@ -281,10 +281,9 @@ Additional or Updated Client Information:
 ### 7.1 Testing Method & Evaluation Criteria
 
 **Method:** Compare prompt versions using identical synthetic inputs and evaluation criteria.
-
 **Platform:** ChatGPT  
 **Scenario:** WF01-T01 — GlowCo Skincare  
-**Inputs:** [Client Intake Form](../../test-data/WF01-client-onboarding/new-client-intake-sample.md) and [Client Updates](../../test-data/WF01-client-onboarding/client-updates.md)
+**Inputs:** [Client Intake Form](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF01-client-onboarding/new-client-intake-sample.md) and [Client Updates](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF01-client-onboarding/client-updates.md)
 
 Run each version in a fresh conversation using the same model where possible. Assess six criteria on a **1–5 scale**:
 
@@ -299,7 +298,7 @@ Run each version in a fresh conversation using the same model where possible. As
 
 **Scoring:** 1 = Poor, 2 = Fair, 3 = Satisfactory, 4 = Good, 5 = Excellent. For editing effort, 5 means little or no correction is needed. The overall score is the average of the six criteria.
 
-### 7.2 A/B Test Results & Version Comparison
+### 7.2 Test Results & Version Comparison
 
 | Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) | v1.3 (/5) |
 |---|---:|---:|---:|---:|
@@ -320,13 +319,29 @@ Run each version in a fresh conversation using the same model where possible. As
 **v1.3 findings:** Improved enquiry responsiveness by explaining the potential value of the requested advertising services. The output maintained factual accuracy, proposed a clear next step, reduced internal-note repetition and displayed an explicit reminder for review and approval before sending.
 
 **Evidence:**
-- [v1.0 ChatGPT output](../../evaluations/P01/v1.0-output.md)
-- [v1.1 ChatGPT output](../../evaluations/P01/v1.1-output.md)
-- [v1.2 ChatGPT output](../../evaluations/P01/v1.2-output.md)
-- [v1.3 ChatGPT output](../../evaluations/P01/v1.3-output.md)
+- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P01/v1.0-output.md)
+- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P01/v1.1-output.md)
+- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P01/v1.2-output.md)
+- [v1.3 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P01/v1.3-output.md)
+
+### 7.3 Additional Validation Tests
+
+P01 v1.3 was further tested using three synthetic scenarios to assess performance beyond the standard GlowCo intake.
+
+| Test | Input Variation | Result |
+|---|---|---|
+| T02 | Incomplete client information | Pass — handled missing details without unsupported assumptions |
+| T03 | Unstructured client enquiry | Pass — interpreted free-text information and proposed an appropriate next step |
+| T04 | Multiple dated updates | Pass — applied the latest AUD $4,500 proposed budget while preserving unchanged details |
+
+**Overall finding:** All three additional tests passed. The prompt demonstrated flexibility across different input formats and update conditions, with minor internal-note repetition remaining.
+
+**Evidence:** [v1.3 Additional Test Outputs](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P01/v1.3-additional-tests.md)
 
 ## Related Prompts & Navigation
 
-- **Next:** [P02 — Client Kick-Off & Meeting Planner](P02-kickoff-planner.md)
-- **Workflow:** [WF01 — Client Onboarding](../../workflows/WF01-client-onboarding.md)
-- **Library:** [README.md](../../README.md)
+## Related Prompts & Navigation
+
+- **Next:** [P02 — Client Kick-Off & Meeting Planner](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/01-client-onboarding/P02-kickoff-planner.md)
+- **Workflow:** [WF01 — Client Onboarding](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/workflows/WF01-client-onboarding.md)
+- **Library:** [README.md](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/README.md)
