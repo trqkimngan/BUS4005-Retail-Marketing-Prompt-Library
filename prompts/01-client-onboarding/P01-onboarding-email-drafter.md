@@ -279,8 +279,7 @@ Additional or Updated Client Information:
 ## 7. Iteration & Testing Evidence
 
 ### 7.1 Testing Method & Evaluation Criteria
-
-**Method:** Compare prompt versions using identical synthetic inputs and evaluation criteria.
+**Method:** Iterative prompt testing using a controlled version comparison. Versions v1.0–v1.3 were tested using the same synthetic GlowCo intake and client update, with outputs evaluated against six consistent criteria on a 1–5 scale.  
 **Platform:** ChatGPT  
 **Scenario:** WF01-T01 — GlowCo Skincare  
 **Inputs:** [Client Intake Form](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF01-client-onboarding/new-client-intake-sample.md) and [Client Updates](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF01-client-onboarding/client-updates.md)
@@ -325,7 +324,6 @@ Run each version in a fresh conversation using the same model where possible. As
 - [v1.3 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P01/v1.3-output.md)
 
 ### 7.3 Additional Validation Tests
-
 P01 v1.3 was further tested using three synthetic scenarios to assess performance beyond the standard GlowCo intake.
 
 | Test | Input Variation | Result |
@@ -339,9 +337,6 @@ P01 v1.3 was further tested using three synthetic scenarios to assess performanc
 **Evidence:** [v1.3 Additional Test Outputs](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P01/v1.3-additional-tests.md)
 
 ## Related Prompts & Navigation
-
-## Related Prompts & Navigation
-
 - **Next:** [P02 — Client Kick-Off & Meeting Planner](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/01-client-onboarding/P02-kickoff-planner.md)
 - **Workflow:** [WF01 — Client Onboarding](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/workflows/WF01-client-onboarding.md)
 - **Library:** [README.md](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/README.md)
