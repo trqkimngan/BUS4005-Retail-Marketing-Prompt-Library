@@ -9,8 +9,29 @@
 ```text
 GlowCo Skincare
 ```
+## 2. Meeting Details
 
-## 2. Internal Onboarding Note
+**Meeting length:**
+
+```text
+45
+```
+
+**Meeting date:** 25 November 2026
+
+**Attendees:**
+
+```text
+Attending:
+- Sarah Chen — GlowCo Marketing Manager; can discuss marketing priorities but cannot approve the advertising budget.
+- Account Manager — Agency representative responsible for onboarding and meeting coordination.
+- Digital Marketing Specialist — Agency representative responsible for identifying advertising preparation requirements.
+
+Not attending:
+- Michael Wong — GlowCo Managing Director; responsible for final advertising budget approval.
+```
+
+## 3. Internal Onboarding Note
 
 ```text
 Original Internal Note — P01 v1.3
@@ -34,29 +55,6 @@ The campaign launch timeframe remains undecided, and the Google Ads account stat
 
 Sarah would also like to discuss how campaign success will be measured and what information the agency needs before campaign preparation begins.
 ```
-
-## 3. Meeting Details
-
-**Meeting length:**
-
-```text
-45
-```
-
-**Meeting date:** 25 November 2026
-
-**Attendees:**
-
-```text
-Attending:
-- Sarah Chen — GlowCo Marketing Manager; can discuss marketing priorities but cannot approve the advertising budget.
-- Account Manager — Agency representative responsible for onboarding and meeting coordination.
-- Digital Marketing Specialist — Agency representative responsible for identifying advertising preparation requirements.
-
-Not attending:
-- Michael Wong — GlowCo Managing Director; responsible for final advertising budget approval.
-```
-
 
 ## 4. Standard Agency Agenda
 
