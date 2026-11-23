@@ -9,6 +9,7 @@
 ```text
 GlowCo Skincare
 ```
+
 ## 2. Meeting Details
 
 **Meeting length:**
@@ -17,7 +18,11 @@ GlowCo Skincare
 45
 ```
 
-**Meeting date:** 25 November 2026
+**Meeting date:**
+
+```text
+25 November 2026
+```
 
 **Attendees:**
 
@@ -31,29 +36,26 @@ Not attending:
 - Michael Wong — GlowCo Managing Director; responsible for final advertising budget approval.
 ```
 
-## 3. Internal Onboarding Note
+## 3. Updated Internal Onboarding Note
 
 ```text
-Original Internal Note — P01 v1.3
+GlowCo Skincare — Internal Onboarding Note
+Last updated: 23 November 2026
 
-- Budget updated: Proposed monthly advertising budget increased from AUD $3,000 to AUD $5,000 (4 November 2026).
+Original Internal Note (22 November 2026):
+
+- Budget updated: Proposed monthly advertising budget increased from AUD $3,000 to AUD $5,000 (22 November 2026).
 - Launch timeframe: Still undecided; no confirmed start date.
 - Advertising accounts: Existing Meta Ads account confirmed; Google Ads account status remains unknown.
 - Follow-up: Arrange an introductory discussion to explain onboarding, understand business objectives and discuss launch expectations and advertising account arrangements.
 
-Subsequent Client Update — 10 November 2026
+Updates after client confirmation (23 November 2026):
 
-From: Sarah Chen, Marketing Manager, GlowCo Skincare
-
-Following the introductory discussion, GlowCo Skincare has confirmed that it would like to proceed with the agency for Google Ads and Meta Ads support.
-
-The proposed advertising budget remains AUD $5,000 per month, but final approval is still required from Michael Wong, GlowCo's Managing Director.
-
-Michael will not attend the kick-off meeting. Sarah can discuss marketing priorities but cannot approve the advertising budget.
-
-The campaign launch timeframe remains undecided, and the Google Ads account status is still unknown.
-
-Sarah would also like to discuss how campaign success will be measured and what information the agency needs before campaign preparation begins.
+- Engagement: GlowCo confirmed it wishes to proceed with Google Ads and Meta Ads support following the introductory discussion.
+- Budget approval: AUD $5,000 per month remains proposed, pending final approval from Michael Wong, Managing Director.
+- Decision authority: Sarah Chen can discuss marketing priorities but cannot approve the advertising budget. Michael will not attend the kick-off meeting.
+- Outstanding matters: Launch timeframe remains undecided; Google Ads account status remains unknown.
+- Client questions: Sarah wants to discuss how campaign success will be measured and what information is required before campaign preparation.
 ```
 
 ## 4. Standard Agency Agenda
