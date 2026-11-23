@@ -7,48 +7,54 @@
 
 ### New Client Intake Form
 
+```text
 Submitted: 7 November 2026
 
-**1. Business name / website:**  
+1. Business name / website:
 Bloom & Co Florist — www.bloomco-example.com
 
-**2. Primary contact:**  
+2. Primary contact:
 Emily Parker, Owner — emily@bloomco-example.com
 
-**3. Services requested:**  
+3. Services requested:
 Google Ads
 
-**4. High-level business objective:**  
+4. High-level business objective:
 Increase online flower orders and attract more local customers.
 
-**5. Target market:**  
+5. Target market:
 Not provided.
 
-**6. Budget context:**  
+6. Budget context:
 Not yet decided.
 
-**7. Desired start timeframe:**  
+7. Desired start timeframe:
 Not provided.
 
-**8. Existing advertising arrangements:**  
+8. Existing advertising arrangements:
 Not provided.
 
-**Additional client note:**  
+Additional client note:
 We are a small florist looking to grow our online orders. We would like to understand whether Google Ads could be suitable for our business and what the next steps would involve.
+```
 
 ### Additional or Updated Client Information
 
+```text
 None
+```
 
+---
 
 ## T03 — Unstructured Client Enquiry
 
 ### New Client Intake Form
 
-**CLIENT EMAIL**
+```text
+CLIENT EMAIL
 
-Date: 9 November 2026  
-From: Daniel Lee — daniel@harborhome-example.com  
+Date: 9 November 2026
+From: Daniel Lee — daniel@harborhome-example.com
 Subject: Enquiry about digital advertising support
 
 Hi,
@@ -65,13 +71,17 @@ We're still working out how much we'd like to spend and when we'd want to get st
 
 Could you let me know how your agency might be able to help and what the next steps would be?
 
-Thanks,  
+Thanks,
 Daniel
+```
 
 ### Additional or Updated Client Information
 
+```text
 None
+```
 
+---
 
 ## T04 — Multiple Client Updates
 
@@ -83,10 +93,11 @@ Use the existing GlowCo Skincare intake form:
 
 ### Additional or Updated Client Information
 
-**FOLLOW-UP EMAIL 1**
+```text
+FOLLOW-UP EMAIL 1
 
-Date: 4 November 2026  
-From: Sarah Chen, Marketing Manager  
+Date: 4 November 2026
+From: Sarah Chen, Marketing Manager
 Subject: Updated advertising budget and onboarding details
 
 Hi,
@@ -97,39 +108,22 @@ We're still discussing when we'd like to launch, so we haven't confirmed a start
 
 We're looking forward to learning more about your onboarding process.
 
-Kind regards,  
+Kind regards,
 Sarah
 
 
-**FOLLOW-UP EMAIL 2**
+FOLLOW-UP EMAIL 2
 
-Date: 6 November 2026  
-From: Sarah Chen, Marketing Manager  
+Date: 6 November 2026
+From: Sarah Chen, Marketing Manager
 Subject: Further budget update
 
 Hi,
 
-After another internal discussion, we'd like to revise our proposed monthly advertising budget to **AUD $4,500**, replacing the $5,000 amount mentioned in my previous email.
+After another internal discussion, we'd like to revise our proposed monthly advertising budget to AUD $4,500, replacing the $5,000 amount mentioned in my previous email.
 
 Our advertising goals and requested services remain unchanged.
 
-Kind regards,  
+Kind regards,
 Sarah
-
-
-**FOLLOW-UP EMAIL 3**
-
-Date: 8 November 2026  
-From: Sarah Chen, Marketing Manager  
-Subject: Launch timing and next steps
-
-Hi,
-
-Just a quick update — we are still considering our preferred campaign launch timeframe, so we don't have a confirmed start date yet.
-
-We'd still like to explore Google Ads and Meta Ads to support our online sales growth.
-
-Could you please let us know what the next step would be?
-
-Kind regards,  
-Sarah
+```
