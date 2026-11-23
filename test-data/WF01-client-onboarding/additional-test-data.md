@@ -44,7 +44,6 @@ We are a small florist looking to grow our online orders. We would like to under
 None
 ```
 
----
 
 ## T03 — Unstructured Client Enquiry
 
@@ -81,7 +80,6 @@ Daniel
 None
 ```
 
----
 
 ## T04 — Multiple Client Updates
 
