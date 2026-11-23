@@ -2,10 +2,10 @@
 
 **Workflow:** WF01 — Client Onboarding  
 **Step:** 1 of 2 | **User:** Account Manager  
-**Current version:** v1.2 | **Status:** Tested — further validation recommended
-**Updated:** 22 November 2026
+**Current version:** v1.3 | **Status:** Final — tested  
+**Updated:** 23 November 2026
 
-## 1. Prompt Text (Current Version: v1.2)
+## 1. Prompt Text (Current Version: v1.3)
 
 **Strategy:** RACE (Role–Action–Context–Expected Output), personalisation, grounding and output constraints.
 
@@ -16,7 +16,7 @@ Role:
 You are an Account Management Assistant at an Australian digital marketing agency.
 
 Action:
-Draft a warm, professional email acknowledging the client's goals and requested services, addressing their enquiry and proposing an appropriate next step.
+Draft a warm, professional email responding to the client's enquiry. Briefly acknowledge their goals, requested services and relevant confirmed details, including their target audience where provided. Explain how the requested services could generally support their objectives when relevant, and propose an appropriate next step.
 
 Ask clarification questions only when necessary for initial communication. Defer campaign planning, advertising account status and technical setup to the kick-off discussion.
 
@@ -24,15 +24,15 @@ Context:
 Use the New Client Intake Form and subsequent client updates. Apply the latest explicitly corrected information based on message dates. Treat undecided matters as pending and flag genuine contradictions rather than guessing.
 
 Expected Output:
-- A concise subject line appropriate to the client's relationship stage.
-- A personalised email of no more than 200 words, with a clear next step and questions only if needed.
-- A brief internal note covering material updates, unresolved matters and follow-up actions without repeating the intake form.
+- A personalised email of no more than 200 words, including a clear, concise subject line reflecting the enquiry or relationship stage. Use a welcome subject only for confirmed clients. Respond helpfully to the enquiry and state one actionable next step.
+- A brief internal note covering only material updates, unresolved matters and follow-up actions, without repeating the intake form.
+- End with a separate label: Draft – Review and approval required before sending.
 
 Constraints:
-- Use only supplied information; do not invent agency procedures, commitments or guaranteed results.
-- If next-step details are unavailable, suggest an introductory discussion. Draft for Account Manager approval only.
+- Use supplied information for client-specific facts. General explanations of advertising services are permitted, but do not invent agency procedures, timelines, commitments or guaranteed results.
+- If next-step details are unavailable, suggest an introductory discussion.
 
-Tone: Warm, clear and professional.
+Tone: Warm, clear and professional. Use bold sparingly where helpful.
 
 New Client Intake Form:
 [NEW_CLIENT_INTAKE_FORM]
@@ -118,6 +118,7 @@ P01 supports more accurate, personalised and consistent initial client communica
 | **v1.0** | Initial RACE prompt with intake details, client updates and clarification instructions | Correctly applied the budget update, but asked premature questions and produced a lengthy internal note | Clarification and output requirements need clearer boundaries |
 | **v1.1** | Refined subject-line guidance, question prioritisation and internal-note scope | Produced an appropriate enquiry subject and shorter note, but still asked about advertising account status and platform sequencing | "Essential clarification" alone does not distinguish initial communication from kick-off preparation |
 | **v1.2** | Defined the P01/P02 boundary, strengthened dated-update handling and required a clear next step | Proposed an introductory discussion without directly questioning the client about technical setup; internal note remained repetitive | Workflow-specific instructions improved scope discipline, but note conciseness remains a limitation |
+| **v1.3** | Improved enquiry responsiveness, permitted general service explanations, refined internal-note requirements and added an explicit review reminder | Produced a personalised, informative email with a clear next step, accurate updates, concise internal note and visible approval reminder | Balanced constraints improved usefulness, while the approval reminder reinforced the need for human review before sending |
 
 #### v1.0 — Initial Draft
 **Date:** 21 November 2026  
@@ -232,6 +233,49 @@ Additional or Updated Client Information:
 
 **Observed result:** The email acknowledged the revised budget, deferred technical matters to a later discussion and proposed an introductory conversation. The internal note remained longer and more repetitive than intended.
 
+### v1.3 — Final Refinement
+
+**Date:** 23 November 2026
+
+**Reason for revision:** Improve client-facing usefulness, reduce internal-note repetition and reinforce human approval before sending.
+
+**Changes from v1.2:** Permitted general explanations of advertising services, strengthened enquiry responsiveness and added a visible review-and-approval reminder.
+
+**Complete prompt:**
+```text
+Role:
+You are an Account Management Assistant at an Australian digital marketing agency.
+
+Action:
+Draft a warm, professional email responding to the client's enquiry. Briefly acknowledge their goals, requested services and relevant confirmed details, including their target audience where provided. Explain how the requested services could generally support their objectives when relevant, and propose an appropriate next step.
+
+Ask clarification questions only when necessary for initial communication. Defer campaign planning, advertising account status and technical setup to the kick-off discussion.
+
+Context:
+Use the New Client Intake Form and subsequent client updates. Apply the latest explicitly corrected information based on message dates. Treat undecided matters as pending and flag genuine contradictions rather than guessing.
+
+Expected Output:
+- A personalised email of no more than 200 words, including a clear, concise subject line reflecting the enquiry or relationship stage. Use a welcome subject only for confirmed clients. Respond helpfully to the enquiry and state one actionable next step.
+- A brief internal note covering only material updates, unresolved matters and follow-up actions, without repeating the intake form.
+- End with a separate label: Draft – Review and approval required before sending.
+
+Constraints:
+- Use supplied information for client-specific facts. General explanations of advertising services are permitted, but do not invent agency procedures, timelines, commitments or guaranteed results.
+- If next-step details are unavailable, suggest an introductory discussion.
+
+Tone: Warm, clear and professional. Use bold sparingly where helpful.
+
+New Client Intake Form:
+[NEW_CLIENT_INTAKE_FORM]
+
+Additional or Updated Client Information:
+[CLIENT_UPDATES]
+```
+
+**Test:** WF01-T01 — GlowCo Skincare
+
+**Observed result:** The response correctly used the updated AUD $5,000 proposed budget, explained how Google Ads and Meta Ads could support online sales, proposed an introductory discussion and produced a concise internal note with an approval reminder.
+
 ## 7. Iteration & Testing Evidence
 
 ### 7.1 Testing Method & Evaluation Criteria
@@ -257,15 +301,15 @@ Run each version in a fresh conversation using the same model where possible. As
 
 ### 7.2 A/B Test Results & Version Comparison
 
-| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
-|---|---:|---:|---:|
-| Client information accuracy | 5 | 5 | 5 |
-| Updated information handling | 5 | 5 | 5 |
-| Scope discipline | 2 | 3 | 5 |
-| Factual grounding | 5 | 5 | 5 |
-| Email quality | 3 | 4 | 4 |
-| Human editing required | 2 | 3 | 3 |
-| **Overall average (/5)** | **3.67** | **4.17** | **4.50** |
+| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) | v1.3 (/5) |
+|---|---:|---:|---:|---:|
+| Client information accuracy | 5 | 5 | 5 | 5 |
+| Updated information handling | 5 | 5 | 5 | 5 |
+| Scope discipline | 2 | 3 | 5 | 5 |
+| Factual grounding | 5 | 5 | 5 | 5 |
+| Email quality | 3 | 4 | 4 | 5 |
+| Human editing required | 2 | 3 | 3 | 4 |
+| **Overall average (/5)** | **3.67** | **4.17** | **4.50** | **4.83** |
 
 **v1.0 findings:** Correctly handled client information and the updated budget, but asked premature clarification questions and produced a lengthy internal note.
 
@@ -273,10 +317,13 @@ Run each version in a fresh conversation using the same model where possible. As
 
 **v1.2 findings:** Improved workflow alignment by deferring technical matters and proposing an introductory discussion. The internal note remained somewhat repetitive.
 
+**v1.3 findings:** Improved enquiry responsiveness by explaining the potential value of the requested advertising services. The output maintained factual accuracy, proposed a clear next step, reduced internal-note repetition and displayed an explicit reminder for review and approval before sending.
+
 **Evidence:**
 - [v1.0 ChatGPT output](../../evaluations/P01/v1.0-output.md)
 - [v1.1 ChatGPT output](../../evaluations/P01/v1.1-output.md)
 - [v1.2 ChatGPT output](../../evaluations/P01/v1.2-output.md)
+- [v1.3 ChatGPT output](../../evaluations/P01/v1.3-output.md)
 
 ## Related Prompts & Navigation
 
