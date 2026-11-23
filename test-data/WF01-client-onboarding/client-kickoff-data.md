@@ -37,25 +37,22 @@ Not attending:
 ```
 
 ## 3. Updated Internal Onboarding Note
-
 ```text
 GlowCo Skincare — Internal Onboarding Note
 Last updated: 23 November 2026
 
-Original Internal Note (22 November 2026):
+Initial onboarding (22 November 2026):
+- Proposed monthly advertising budget increased from AUD $3,000 to AUD $5,000.
+- Launch timeframe remains undecided.
+- Existing Meta Ads account confirmed; Google Ads account status unknown.
+- Follow-up required: Discuss onboarding, business objectives, launch expectations and advertising account arrangements.
 
-- Budget updated: Proposed monthly advertising budget increased from AUD $3,000 to AUD $5,000 (22 November 2026).
-- Launch timeframe: Still undecided; no confirmed start date.
-- Advertising accounts: Existing Meta Ads account confirmed; Google Ads account status remains unknown.
-- Follow-up: Arrange an introductory discussion to explain onboarding, understand business objectives and discuss launch expectations and advertising account arrangements.
-
-Updates after client confirmation (23 November 2026):
-
-- Engagement: GlowCo confirmed it wishes to proceed with Google Ads and Meta Ads support following the introductory discussion.
-- Budget approval: AUD $5,000 per month remains proposed, pending final approval from Michael Wong, Managing Director.
-- Decision authority: Sarah Chen can discuss marketing priorities but cannot approve the advertising budget. Michael will not attend the kick-off meeting.
-- Outstanding matters: Launch timeframe remains undecided; Google Ads account status remains unknown.
-- Client questions: Sarah wants to discuss how campaign success will be measured and what information is required before campaign preparation.
+Client confirmation and updates (23 November 2026):
+- Engagement confirmed for Google Ads and Meta Ads support.
+- Proposed AUD $5,000 monthly advertising budget remains pending Michael Wong's final approval.
+- Sarah Chen can discuss marketing priorities but cannot approve the budget; Michael will not attend the kick-off.
+- Launch timeframe remains undecided; Google Ads account status remains unknown.
+- Sarah requested discussion of campaign success measurement and information needed before campaign preparation.
 ```
 
 ## 4. Standard Agency Agenda
