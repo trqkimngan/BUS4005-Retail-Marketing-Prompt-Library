@@ -1,19 +1,19 @@
 # P05 — Campaign Data Quality & Readiness Reviewer
 
 **Workflow:** WF03 — Campaign Monitoring & Issue Response  
-**Step:** 1 of 3 | **User:** Marketing Analyst  
-**Current version:** v1.0 | **Status:** Initial draft — testing pending  
+**Step:** 1 of 3 | **User:** Marketing Analyst
+**Current version:** v1.1 | **Status:** Refinement — testing pending  
 **Updated:** 24 November 2026
 
 
-## 1. Prompt Text (Current Version: v1.0)
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based data-readiness review, issue identification and human verification.
+## 1. Prompt Text (Current Version: v1.1)
+
+**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based data-readiness assessment, issue consolidation and human verification.
 
 > Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the relevant campaign information and prepared validation results.
 
 ```text
-
 Role:
 You are a Campaign Data Quality Assistant at an Australian digital marketing agency.
 
@@ -25,22 +25,23 @@ Use the supplied reporting requirements, validation results and known data limit
 
 Expected Output:
 1. Data Readiness Review
-- Provide a table showing each metric, its readiness status (Ready, Not Ready or Unverified) and a brief explanation.
+- Provide one table showing each metric, its readiness status (Ready, Not Ready or Unverified) and a brief explanation.
 
 2. Outstanding Data Issues
-- Identify data-quality problems, missing information and affected metrics.
+- Identify each distinct unresolved data-quality issue once, including the affected metrics.
+- Avoid repeating findings from the readiness table.
 
 3. Recommended Follow-Up
-- Suggest practical next steps for the Marketing Analyst.
+- Provide one practical action per distinct unresolved issue.
+- Keep follow-ups focused on verification or correction before performance analysis.
 
 Constraints:
 - Use only supplied information; do not invent data or validation findings.
 - Do not calculate KPIs or interpret campaign performance.
 - Do not assume missing validation information means the data is ready.
-- Keep the response concise and practical.
+- Use only the three requested sections; avoid duplicate findings and unnecessary actions.
 
-Tone:
-Professional, clear and evidence-based.
+Tone: Professional, clear and evidence-based.
 
 Campaign Information:
 Reporting Scope: [REPORTING_SCOPE]
@@ -71,7 +72,7 @@ P05 is **Step 1 of 3** in WF03 — Campaign Monitoring & Issue Response.
 - **Trigger:** A scheduled campaign review or identification of a potential reporting-data issue.
 - **Actor:** Marketing Analyst.
 - **Timing:** After external data validation and KPI calculation, but before performance interpretation.
-- **Output:** Data-readiness review, outstanding issues, recommended follow-ups and a handover summary.
+- **Output:** Metric-readiness table, outstanding data issues and recommended follow-up actions.
 - **Next step:** Analyst verification → Resolve affected issues or confirm readiness → Provide verified metrics to P06.
 
 P05 reviews prepared validation findings to identify whether the required campaign metrics have sufficient supporting evidence for performance interpretation.
@@ -82,7 +83,6 @@ P05 reviews prepared validation findings to identify whether the required campai
 
 **Boundary:** P05 does not independently inspect raw data, calculate KPI values, approve reporting accuracy or interpret campaign performance.
 
----
 
 ## 3. Problem Being Solved
 
@@ -136,21 +136,113 @@ These estimates are illustrative assumptions, not measured results. They relate 
 **Operational boundary:** AI cannot independently validate reporting datasets, certify KPI accuracy or authorise their use. The Marketing Analyst remains responsible for verifying evidence and confirming readiness.
 
 
+
 ## 6. Version History & Audit Log
 
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial RACE prompt for reviewing prepared validation findings, classifying metric readiness and identifying follow-up actions | Testing pending | To be documented after testing |
+| **v1.0** | Initial RACE prompt for reviewing validation findings, classifying metric readiness and suggesting follow-ups | Correctly classified all four metrics, but repeated issues and generated overlapping actions (4.50/5) | Accurate classifications require more concise issue reporting and action prioritisation |
+| **v1.1** | Consolidated unresolved issues, limited follow-ups and removed duplicate sections | Testing pending | To be evaluated after testing |
 
 ### v1.0 — Initial Draft
 
 **Date:** 24 November 2026
 
-**Purpose:** Establish a reusable prompt that helps Marketing Analysts review externally prepared validation results, identify data-quality limitations and determine which metrics require verification before performance interpretation.
+**Purpose:** Establish a reusable prompt for reviewing externally prepared validation results and determining which metrics require verification before performance interpretation.
 
-**Complete prompt:** See Section 1 — Prompt Text (Current Version: v1.0).
+**Complete prompt:**
 
-**Test:** T01 — Synthetic Campaign Data Readiness Review (planned).
+```text
+Role:
+You are a Campaign Data Quality Assistant at an Australian digital marketing agency.
+
+Action:
+Review the data-validation findings for [CAMPAIGN_NAME] for client [CLIENT_NAME]. Identify which campaign metrics are ready for performance analysis and which require further verification or correction.
+
+Context:
+Use the supplied reporting requirements, validation results and known data limitations. Data validation and KPI calculations have already been performed using external tools.
+
+Expected Output:
+1. Data Readiness Review
+- Provide a table showing each metric, its readiness status (Ready, Not Ready or Unverified) and a brief explanation.
+2. Outstanding Data Issues
+- Identify data-quality problems, missing information and affected metrics.
+3. Recommended Follow-Up
+- Suggest practical next steps for the Marketing Analyst.
+
+Constraints:
+- Use only supplied information; do not invent data or validation findings.
+- Do not calculate KPIs or interpret campaign performance.
+- Do not assume missing validation information means the data is ready.
+- Keep the response concise and practical.
+
+Tone: Professional, clear and evidence-based.
+
+Campaign Information:
+Reporting Scope: [REPORTING_SCOPE]
+Required Metrics: [REQUIRED_METRICS]
+
+Data Quality Reference:
+Validation Results: [VALIDATION_RESULTS]
+Known Data Limitations: [DATA_LIMITATIONS]
+```
+
+**Test:** T01 — GlowCo Skincare Campaign Data Readiness Review.
+
+**Observed result:** Correctly classified Ad Spend and Clicks as Ready, Purchases as Not Ready and ROAS as Unverified. However, the output repeated data limitations, generated five follow-up actions for two underlying issues and added an unrequested overall assessment.
+
+**Lesson learned:** Issue consolidation and more focused follow-up instructions were needed to improve usability without weakening readiness classification.
+
+### v1.1 — Issue Consolidation Refinement
+
+**Date:** 24 November 2026
+
+**Reason for revision:** The v1.0 output was factually accurate but repetitive, with overlapping follow-up actions and additional sections.
+
+**Changes from v1.0:** Required one readiness table, one entry per distinct unresolved issue and one follow-up per issue, while restricting the response to three sections.
+
+**Complete prompt:**
+
+```text
+Role:
+You are a Campaign Data Quality Assistant at an Australian digital marketing agency.
+
+Action:
+Review the data-validation findings for [CAMPAIGN_NAME] for client [CLIENT_NAME]. Identify which campaign metrics are ready for performance analysis and which require further verification or correction.
+
+Context:
+Use the supplied reporting requirements, validation results and known data limitations. Data validation and KPI calculations have already been performed using external tools.
+
+Expected Output:
+1. Data Readiness Review
+- Provide one table showing each metric, its readiness status (Ready, Not Ready or Unverified) and a brief explanation.
+
+2. Outstanding Data Issues
+- Identify each distinct unresolved data-quality issue once, including the affected metrics.
+- Avoid repeating findings from the readiness table.
+
+3. Recommended Follow-Up
+- Provide one practical action per distinct unresolved issue.
+- Keep follow-ups focused on verification or correction before performance analysis.
+
+Constraints:
+- Use only supplied information; do not invent data or validation findings.
+- Do not calculate KPIs or interpret campaign performance.
+- Do not assume missing validation information means the data is ready.
+- Use only the three requested sections; avoid duplicate findings and unnecessary actions.
+
+Tone: Professional, clear and evidence-based.
+
+Campaign Information:
+Reporting Scope: [REPORTING_SCOPE]
+Required Metrics: [REQUIRED_METRICS]
+
+Data Quality Reference:
+Validation Results: [VALIDATION_RESULTS]
+Known Data Limitations: [DATA_LIMITATIONS]
+```
+
+**Test:** T01 — GlowCo Skincare Campaign Data Readiness Review, using the same inputs as v1.0.
 
 **Observed result:** Testing pending.
 
@@ -161,11 +253,13 @@ These estimates are illustrative assumptions, not measured results. They relate 
 
 ### 7.1 Testing Method & Evaluation Criteria
 
-**Method:** Test P05 using synthetic campaign reporting requirements, prepared validation results and documented data limitations. Compare the generated assessment against expected metric-readiness classifications, affected reporting scope and appropriate follow-up actions. Revise the prompt based on observed weaknesses.
+
+**Method:** Test P05 v1.0 and v1.1 using the same synthetic GlowCo Skincare validation findings. Compare metric-readiness classifications, issue identification, follow-up actions and adherence to reporting boundaries. Record improvements and remaining weaknesses.
 
 **Platform:** ChatGPT  
-**Scenario:** WF03 — Campaign Data Readiness Review (planned)  
-**Inputs:** Synthetic validation register and campaign reporting requirements, to be created in `test-data/WF03-campaign-monitoring/`.
+**Scenario:** T01 — GlowCo Skincare Campaign Data Readiness Review  
+**Inputs:** [P05 Campaign Data Quality & Readiness Test Data](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF03-campaign-monitoring/data-readiness-data.md)
+
 
 Assess six criteria on a **1–5 scale**:
 
@@ -180,27 +274,31 @@ Assess six criteria on a **1–5 scale**:
 
 **Scoring:** 1 = Poor, 2 = Fair, 3 = Satisfactory, 4 = Good, 5 = Excellent. The overall score is the average of the six criteria.
 
+
 ### 7.2 Test Results & Version Comparison
 
-| Criterion | v1.0 (/5) |
-|---|---:|
-| Campaign and reporting accuracy | Pending |
-| Validation evidence accuracy | Pending |
-| Readiness classification | Pending |
-| Issue identification | Pending |
-| Risk and boundary handling | Pending |
-| Actionability and usability | Pending |
-| **Overall average (/5)** | **Pending** |
+| Criterion | v1.0 (/5) | v1.1 (/5) |
+|---|---:|---:|
+| Campaign and reporting accuracy | 5 | Pending |
+| Validation evidence accuracy | 5 | Pending |
+| Readiness classification | 5 | Pending |
+| Issue identification | 4 | Pending |
+| Risk and boundary handling | 5 | Pending |
+| Actionability and usability | 3 | Pending |
+| **Overall average (/5)** | **4.50** | **Pending** |
 
-**v1.0 evaluation focus:** Assess whether the initial prompt accurately distinguishes reliable metrics from affected or unverified metrics, identifies genuine data-quality problems and produces appropriate follow-up actions without exceeding its decision-making authority.
+**v1.0 findings:** The initial prompt correctly classified all four metrics and respected the performance-analysis boundary. However, it repeated data limitations, included overlapping follow-ups and generated an unnecessary overall assessment.
 
-**Overall finding:** Testing pending.
+**v1.1 evaluation focus:** Assess whether the revised prompt consolidates issues and follow-up actions while maintaining accurate readiness classifications and reporting safeguards.
 
-**Evidence:** Original test outputs will be recorded after testing.
+**Overall finding:** P05 v1.0 achieved **4.50/5**, demonstrating strong evidence-based readiness classification with opportunities to improve conciseness and usability. The effectiveness of v1.1 remains to be tested.
+
+**Evidence:**
+- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P05/v1.0-output.md)
+
 
 
 ## Related Prompts & Navigation
-
 - **Next:** [P06 — Campaign Performance & Anomaly Interpreter](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/03-campaign-monitoring/P06-performance-interpreter.md)
 - **Workflow:** [WF03 — Campaign Monitoring & Issue Response](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/workflows/WF03-campaign-monitoring.md)
 - **Library:** [README.md](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/README.md)
