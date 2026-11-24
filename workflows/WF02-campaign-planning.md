@@ -6,68 +6,80 @@
 **Workflow type:** Event-triggered  
 **Prompts in this workflow:** P03, P04
 
----
-
 ## 1. Section Purpose
-
-This workflow supports campaign planning by checking whether proposed KPIs align with business objectives and assessing the implications of campaign changes.
-
-For the illustrative agency, **three campaign planning or change requests per month**, requiring **45 minutes each**, represent approximately **27 hours annually** (scenario assumptions).
+This workflow supports campaign planning by assessing KPI alignment, measurement readiness and the potential impacts of proposed campaign changes.
 
 The workflow addresses three challenges:
+- **KPI and measurement gaps:** Proposed indicators may not directly measure client objectives or may lack required tracking data.
+- **Unclear change impacts:** Budget, performance, timing and operational implications may be overlooked.
+- **Inconsistent planning and approvals:** Campaign changes may lack structured documentation or confirmed authorisation.
 
-- **Misaligned KPIs:** Campaign measures may not reflect the client's business objectives.
-- **Unclear change impacts:** Budget, timing and performance trade-offs may be overlooked.
-- **Inconsistent planning:** Campaign recommendations and approvals may lack standard documentation.
+**Automation potential:** AI supports initial assessments and documentation, reducing repetitive work while Digital Marketing Specialists retain responsibility for verification and decisions.
 
-**Expected outcome:** Reviewed objective–KPI alignment findings and actionable campaign-change recommendations for human approval.
+**Expected outcome:** Specialist-reviewed KPI findings, structured campaign impact assessments and clearly identified follow-up or approval requirements.
+
+
 
 ## 2. Prompt Chain Diagram
 
 ```text
       Campaign proposal / change request
-                    │
-                    ▼
-  ┌──────────────────────────────────┐
-  │ P03 — Campaign Objective         │
-  │       & KPI Alignment Checker    │
-  └──────────────────────────────────┘
-                    │
-                    ▼
-      Digital Marketing Specialist
-                 Review
-                    │
-                    ▼
-  ┌──────────────────────────────────┐
-  │ P04 — Campaign Change            │
-  │       & Budget Impact Planner    │
-  │       (when required)            │
-  └──────────────────────────────────┘
-                    │
-                    ▼
-        Human Review & Approval
+                       |
+                       v
+    +-------------------------------------+
+    | P03 — Campaign KPI & Measurement    |
+    |       Readiness Checker             |
+    +-------------------------------------+
+                       |
+                       v
+          Digital Marketing Specialist
+             Reviews KPI findings
+                       |
+                       v
+         Campaign or budget change
+               proposed?
+                  /        \
+                No          Yes
+                |            |
+                v            v
+         Resolve or     +---------------------------+
+         confirm KPI    | P04 — Campaign Change &   |
+         readiness      | Budget Impact Reviewer    |
+                        +---------------------------+
+                                    |
+                                    v
+                          Specialist verification
+                                    |
+                                    v
+                          Required human approval
+                                    |
+                                    v
+                         Approved change implemented
+                         or proposal revised
 ```
 
-**Prompt chaining:** When campaign changes or alternative plans require assessment, P04 uses the approved campaign context and relevant Specialist-verified P03 findings.
+**Prompt chaining:** When a campaign or budget change requires impact assessment, P04 can use the specialist-reviewed Section 4 — Handover Summary from P03 as supporting information.
 
-**Conditional use:** P03 can operate independently for new campaign proposals. P04 is used when changes, alternatives or budget implications need to be evaluated.
+**Conditional use:** P03 can operate independently. P04 is used only when a genuine campaign or budget change is proposed and can also operate independently when no previous KPI review is relevant.
+
 
 ## 3. Human-in-the-Loop Points
-
 | Step | Responsible Role | Human Action Required |
 |---|---|---|
-| Campaign proposal received | Account Manager | Confirms client objectives and authorised inputs |
-| P03 output | Digital Marketing Specialist | Reviews KPI alignment, measurement definitions and unresolved requirements |
-| P04 output | Digital Marketing Specialist | Validates recommendations, constraints and proposed changes |
-| Campaign or budget approval | Agency Director / authorised approver | Confirms required internal and client approvals before implementation |
+| Campaign information received | Account Manager | Confirms client objectives, proposed changes and supplied information |
+| P03 output | Digital Marketing Specialist | Verifies KPI alignment, data availability and measurement gaps |
+| Change assessment required | Digital Marketing Specialist | Confirms whether a proposed campaign or budget change requires P04 |
+| P04 output | Digital Marketing Specialist | Verifies budget figures, impact classifications and recommended actions |
+| Campaign or budget approval | Authorised approver under agency rules | Confirms required approvals before implementation |
 
-**Approval boundary:** AI evaluates proposed plans and changes but does not establish unapproved KPI targets, authorise budgets or modify live campaigns.
+**Approval boundary:** AI provides draft assessments only. It cannot approve KPIs, authorise budgets, confirm missing approval rules or modify live campaigns.
+
 
 ## 4. Prompts
-
 | File | Prompt | Main Output | Status |
 |---|---|---|---|
-| [P03-kpi-alignment.md](../prompts/02-campaign-planning/P03-kpi-alignment.md) | Campaign Objective & KPI Alignment Checker | KPI alignment findings and measurement clarification needs | Not started |
-| [P04-budget-impact-planner.md](../prompts/02-campaign-planning/P04-budget-impact-planner.md) | Campaign Change & Budget Impact Planner | Proposed options, trade-offs and approval requirements | Not started |
+| [P03-kpi-alignment.md](../prompts/02-campaign-planning/P03-kpi-alignment.md) | Campaign KPI & Measurement Readiness Checker | KPI review, measurement gaps, specialist actions and four-category handover | v1.3 — Final, baseline tested |
+| [P04-budget-impact-planner.md](../prompts/02-campaign-planning/P04-budget-impact-planner.md) | Campaign Change & Budget Impact Reviewer | Change summary, impact review, prioritised actions and approval requirements | v1.2 — Final, additional tests completed |
 
-**Test inputs:** Synthetic campaign proposals, approved campaign constraints and change requests, with predefined expected findings maintained in `test-data/`.
+**Test inputs:** Synthetic campaign objectives, proposed KPIs, budget changes, impact information and approval rules maintained in `test-data/WF02-campaign-planning/`.
+
