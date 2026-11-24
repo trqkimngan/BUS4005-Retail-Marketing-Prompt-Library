@@ -110,8 +110,7 @@ For example, a purchase KPI may directly measure an online-sales objective but c
 P03 addresses these challenges through a consistent KPI review that identifies alignment and data gaps, assesses measurement coverage for each objective and recommends specialist follow-up, subject to human verification.
 
 ## 4. Automation Potential
-
-**Level: High for initial KPI checking; human review required.**
+**Level: High for initial KPI checking and documentation; human review required.**
 
 | Dimension | Assessment |
 |---|---|
@@ -119,15 +118,15 @@ P03 addresses these challenges through a consistent KPI review that identifies a
 | Data availability | Campaign briefs, approved KPI definitions and reporting-data inventories |
 | Human judgement needed | Medium — KPI alignment and tracking feasibility require specialist validation |
 | Integration possibility | Could integrate with campaign briefs, KPI reference lists and reporting metadata |
-| Estimated time saving | Potential 50% reduction (20 min manual → 5 min AI-assisted drafting + 5 min human verification) |
+| Efficiency potential | AI-assisted preparation could reduce review time by approximately 50% |
 
-**Human-in-the-loop role:** The Digital Marketing Specialist checks KPI alignment, verifies data availability, confirms measurement requirements and determines which issues require follow-up.
+**Human-in-the-loop role:** AI prepares the initial KPI assessment, identifies measurement gaps and structures follow-up actions. The Digital Marketing Specialist focuses on verifying findings, confirming data availability and making final decisions rather than preparing the entire review manually.
 
-**Scaling note:** For an illustrative agency completing **24 KPI reviews annually**, manual preparation at 20 minutes per review would require approximately **8 hours per year**. Based on an assumed reduction to 10 minutes per review, AI-assisted checking could reduce this to **4 hours**, potentially saving **4 hours annually**.
+**Illustrative time saving:** If a specialist normally spends **40 minutes** reviewing and documenting a campaign's KPIs, AI-assisted preparation could potentially reduce this to **20 minutes**, including human verification. This would save approximately **20 minutes per review**, allowing more time for campaign analysis and client planning.
 
-These estimates are scenario assumptions, not measured operational results. Actual savings depend on review frequency, input quality and campaign complexity.
+These figures are illustrative assumptions, not measured results. Actual savings depend on campaign complexity, input quality and verification requirements.
 
-**Business value:** Faster initial KPI checking, more consistent measurement assessments and earlier detection of reporting limitations.
+**Business value:** Faster KPI reviews, more consistent documentation, earlier identification of measurement gaps and more specialist time for higher-value activities.
 
 
 ## 5. Risks and Limitations
