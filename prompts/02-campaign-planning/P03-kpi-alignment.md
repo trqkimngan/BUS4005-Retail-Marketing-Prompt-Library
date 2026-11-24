@@ -2,14 +2,12 @@
 
 **Workflow:** WF02 — Campaign Planning & Changes  
 **Step:** 1 of 2 | **User:** Digital Marketing Specialist  
-**Current version:** v1.1 | **Status:** Tested — refinement pending  
+**Current version:** v1.2 | **Status:** Tested — handover refinement pending  
 **Updated:** 24 November 2026
 
+## 1. Prompt Text (Current Version: v1.2)
 
-
-## 1. Prompt Text (Current Version: v1.1)
-
-**Strategy:** RACE (Role–Action–Context–Expected Output), explicit KPI alignment classification, objective-level measurement checking, contextual grounding and output constraints.
+**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based KPI classification, objective-level measurement checking, issue consolidation, structured handover and output constraints.
 
 > Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the relevant campaign and agency reference information.
 
@@ -21,43 +19,43 @@ Action:
 Review the proposed KPIs for [CAMPAIGN_NAME] for client [CLIENT_NAME]. Check whether they align with the client's objectives, appear on the agency-approved KPI list and can be measured using available data.
 
 Context:
-Use the supplied campaign objectives, proposed KPIs and agency reference information. A KPI can be approved and measurable without directly measuring its assigned objective.
+Use the supplied campaign objectives, proposed KPIs and agency reference information. A KPI can be approved and measurable without providing evidence of progress towards its assigned objective.
 
 Expected Output:
-
 1. KPI Review
 - Provide a table showing each proposed KPI, objective alignment, approved-list status, data availability and key findings.
 - Classify objective alignment as:
-  - Aligned: Directly measures the stated objective.
-  - Partially aligned: Provides a relevant supporting indicator but does not directly measure the objective.
-  - Misaligned: Has no meaningful relationship with the stated objective.
-- Check approved-list membership against the supplied agency KPI list and data availability against the required fields.
-- For each objective, state whether at least one directly aligned, measurable KPI exists. Clearly flag objectives without one.
-
+  - Aligned: Movement in the KPI directly indicates progress towards the objective.
+  - Partially aligned: Movement provides indirect supporting evidence but cannot demonstrate achievement of the objective.
+  - Misaligned: Movement provides no meaningful evidence of progress towards the objective.
+- Check approved-list membership against the supplied agency KPI list and data availability against required fields. Mark checks as "Unverified" when reference information is unavailable.
+- For each objective, state whether at least one directly aligned, measurable KPI exists and flag objectives without one.
 2. Outstanding Issues
-- List only genuine unresolved issues supported by the supplied information, such as non-approved KPIs, missing required data, targets or definitions.
+- Report only confirmed unresolved problems requiring action.
+- Do not include KPIs with no identified issue, statements that no gap exists, or supporting indicators solely because they are partially aligned.
+- Where KPI-level and objective-level findings share a cause, report them together in one issue, stating the objective-level consequence first.
 - For unmeasurable KPIs, state "NOT_MEASURABLE_FROM_AVAILABLE_DATA" and identify the required data or tracking.
-- Do not treat partial alignment alone as an issue when the KPI is appropriately identified as a supporting indicator.
 - If no issues exist, state "No outstanding issues".
-
 3. Specialist Follow-Up
-- Provide a concise table containing only issues requiring specialist action, with the KPI or objective and recommended action.
+- Provide one actionable follow-up per distinct unresolved issue, avoiding multiple actions for the same underlying problem.
+- Do not assign actions to specialist roles not supplied in the inputs; otherwise, direct actions to the reviewing Digital Marketing Specialist.
 - If no action is needed, state "No follow-up required".
+4. Handover Summary
+- End with one line: "Measurable and aligned: [KPIs]. Not measurable: [KPIs], requiring: [data/tracking]."
+- Use "None" where applicable. Do not include partially aligned KPIs under "Measurable and aligned".
 
 Constraints:
 - Use only supplied information; do not invent KPIs, targets, definitions, data or approvals.
-- Assess KPIs against the supplied agency definitions and required data fields; avoid unsupported assumptions.
+- Assess KPIs against supplied agency definitions and required data fields; avoid unsupported assumptions.
 - Do not calculate KPI values, develop campaign strategies or suggest substitute KPIs for missing measurement data.
-- Treat approved-list membership as agency permission, not formal campaign approval.
-- If approved KPIs or available data columns are "None", mark the affected checks as unverified.
-- Keep the output concise, avoid repetition and include only evidence-supported issues and actions.
+- Do not treat approved-list membership as formal campaign approval.
+- If approved KPIs or data columns are "None", mark affected checks as "Unverified" rather than assuming approval or measurability.
+- Keep the output within 400 words, excluding tables; avoid repetition and unsupported issues.
 
 Tone:
 Professional, clear and evidence-based.
 
 Campaign Information:
-Client Name: [CLIENT_NAME]
-Campaign Name: [CAMPAIGN_NAME]
 Objectives: [CAMPAIGN_OBJECTIVES]
 Proposed KPIs: [PROPOSED_KPIS]
 
@@ -67,7 +65,6 @@ Available Data Columns: [DATA_COLUMNS]
 ```
 
 ### Placeholders and Input Requirements
-
 | Placeholder | Information Required | Source | Required? |
 |---|---|---|---|
 | `[CLIENT_NAME]` | Client's business name | Campaign brief | Yes |
@@ -77,7 +74,7 @@ Available Data Columns: [DATA_COLUMNS]
 | `[APPROVED_KPIS]` | Agency-approved KPI definitions and required data fields | Agency KPI reference list | Yes — enter `None` if unavailable |
 | `[DATA_COLUMNS]` | Available reporting columns and known limitations | Reporting system or data inventory | Yes — enter `None` if unavailable |
 
-**Input guidance:** All six inputs are expected for a complete KPI review. If the approved KPI list or available data columns are unavailable, enter `None`. P03 should perform a partial assessment and mark the affected checks as unverified rather than make assumptions.
+**Input guidance:** All six inputs are expected for a complete KPI review. If the approved KPI list or data columns are unavailable, enter `None`. P03 should perform a partial assessment and mark affected checks as unverified rather than make assumptions.
 
 
 ## 2. Intended Workflow or Task
@@ -147,18 +144,16 @@ These estimates are scenario assumptions, not measured operational results. Actu
 
 
 ## 6. Version History & Audit Log
-
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
 | **v1.0** | Initial RACE-based KPI review using campaign objectives, approved KPIs and available data columns | Identified missing purchase data, but misclassified CTR, generated speculative follow-ups and implied conditional approval (3.83/5) | Clearer alignment, grounding and approval boundaries were needed |
-| **v1.1** | Added explicit alignment categories, objective-level measurement checking, source-grounded issues, missing-data status and approval safeguards | Correctly classified CTR, identified Objective 1's measurement gap and avoided speculative issues; some repetition and unsupported role assignments remained (4.67/5) | More precise instructions improved measurement assessment, but issue consolidation and action ownership need refinement |
+| **v1.1** | Added explicit alignment categories, objective-level measurement checking, source-grounded issues, missing-data status and approval safeguards | Correctly classified CTR and identified Objective 1's measurement gap; some repetition and unsupported role assignments remained (4.67/5) | More precise instructions improved measurement assessment, but issue consolidation and action ownership needed refinement |
+| **v1.2** | Introduced evidence-based alignment definitions, consolidated issues, grounded follow-up ownership and a structured handover summary | Produced one clear measurement issue and actionable follow-up, but omitted measurable, partially aligned CTR from the handover (4.83/5) | A two-category handover can lose important KPI information |
+
 
 ### v1.0 — Initial Draft
-
 **Date:** 24 November 2026
-
 **Purpose:** Establish a reusable prompt for checking whether proposed campaign KPIs align with client objectives and available reporting data.
-
 **Complete prompt:**
 
 ```text
@@ -231,13 +226,11 @@ Expected Output:
   - Misaligned: Has no meaningful relationship with the stated objective.
 - Check approved-list membership against the supplied agency KPI list and data availability against the required fields.
 - For each objective, state whether at least one directly aligned, measurable KPI exists. Clearly flag objectives without one.
-
 2. Outstanding Issues
 - List only genuine unresolved issues supported by the supplied information, such as non-approved KPIs, missing required data, targets or definitions.
 - For unmeasurable KPIs, state "NOT_MEASURABLE_FROM_AVAILABLE_DATA" and identify the required data or tracking.
 - Do not treat partial alignment alone as an issue when the KPI is appropriately identified as a supporting indicator.
 - If no issues exist, state "No outstanding issues".
-
 3. Specialist Follow-Up
 - Provide a concise table containing only issues requiring specialist action, with the KPI or objective and recommended action.
 - If no action is needed, state "No follow-up required".
@@ -265,11 +258,79 @@ Available Data Columns: [DATA_COLUMNS]
 ```
 
 **Test:** GlowCo Skincare — Online Sales Campaign, using the same KPI definitions, objectives and available columns as v1.0.
-
 **Observed result:** The prompt correctly classified Purchases and ROAS as Aligned and CTR as Partially aligned. It identified missing `purchase_count` data and explicitly recognised that Objective 1 lacked a directly aligned, measurable KPI. Unsupported clarification tasks and approval language were removed. However, related findings were repeated, and follow-up actions introduced specialist roles not supplied in the inputs.
-
 **Lesson learned:** Objective-level checks and stronger grounding improved measurement-readiness assessment. Further refinement could consolidate related issues and avoid unsupported role assignments.
 
+
+### v1.2 — Issue Consolidation and Handover Refinement
+
+**Date:** 24 November 2026
+
+**Reason for revision:** The v1.1 output repeated related measurement findings and assigned follow-up actions to specialist roles not supplied in the inputs. A clearer handover was also needed to support specialist-reviewed use of P03 findings in WF02.
+
+**Changes from v1.1:** Strengthened evidence-based alignment definitions, consolidated related issues, restricted follow-up ownership to supplied roles, added a structured handover summary and introduced a 400-word limit excluding tables.
+
+**Complete prompt:** 
+```text
+Role:
+You are a Marketing Analytics Assistant at an Australian digital marketing agency, specialising in campaign KPI evaluation and measurement readiness.
+
+Action:
+Review the proposed KPIs for [CAMPAIGN_NAME] for client [CLIENT_NAME]. Check whether they align with the client's objectives, appear on the agency-approved KPI list and can be measured using available data.
+
+Context:
+Use the supplied campaign objectives, proposed KPIs and agency reference information. A KPI can be approved and measurable without providing evidence of progress towards its assigned objective.
+
+Expected Output:
+1. KPI Review
+- Provide a table showing each proposed KPI, objective alignment, approved-list status, data availability and key findings.
+- Classify objective alignment as:
+  - Aligned: Movement in the KPI directly indicates progress towards the objective.
+  - Partially aligned: Movement provides indirect supporting evidence but cannot demonstrate achievement of the objective.
+  - Misaligned: Movement provides no meaningful evidence of progress towards the objective.
+- Check approved-list membership against the supplied agency KPI list and data availability against required fields. Mark checks as "Unverified" when reference information is unavailable.
+- For each objective, state whether at least one directly aligned, measurable KPI exists and flag objectives without one.
+2. Outstanding Issues
+- Report only confirmed unresolved problems requiring action.
+- Do not include KPIs with no identified issue, statements that no gap exists, or supporting indicators solely because they are partially aligned.
+- Where KPI-level and objective-level findings share a cause, report them together in one issue, stating the objective-level consequence first.
+- For unmeasurable KPIs, state "NOT_MEASURABLE_FROM_AVAILABLE_DATA" and identify the required data or tracking.
+- If no issues exist, state "No outstanding issues".
+3. Specialist Follow-Up
+- Provide one actionable follow-up per distinct unresolved issue, avoiding multiple actions for the same underlying problem.
+- Do not assign actions to specialist roles not supplied in the inputs; otherwise, direct actions to the reviewing Digital Marketing Specialist.
+- If no action is needed, state "No follow-up required".
+4. Handover Summary
+- End with one line: "Measurable and aligned: [KPIs]. Not measurable: [KPIs], requiring: [data/tracking]."
+- Use "None" where applicable. Do not include partially aligned KPIs under "Measurable and aligned".
+
+Constraints:
+- Use only supplied information; do not invent KPIs, targets, definitions, data or approvals.
+- Assess KPIs against supplied agency definitions and required data fields; avoid unsupported assumptions.
+- Do not calculate KPI values, develop campaign strategies or suggest substitute KPIs for missing measurement data.
+- Do not treat approved-list membership as formal campaign approval.
+- If approved KPIs or data columns are "None", mark affected checks as "Unverified" rather than assuming approval or measurability.
+- Keep the output within 400 words, excluding tables; avoid repetition and unsupported issues.
+
+Tone:
+Professional, clear and evidence-based.
+
+Campaign Information:
+Objectives: [CAMPAIGN_OBJECTIVES]
+Proposed KPIs: [PROPOSED_KPIS]
+
+Agency Reference Information:
+Approved KPIs: [APPROVED_KPIS]
+Available Data Columns: [DATA_COLUMNS]
+```
+
+**Test:** GlowCo Skincare — Online Sales Campaign, using the same objectives, proposed KPIs, approved definitions and available data as previous versions.
+
+**Observed result:** The prompt correctly classified all three KPIs and identified that Objective 1 lacked a directly aligned, measurable KPI. It consolidated the missing purchase-data problem into one outstanding issue and generated a single actionable follow-up without inventing specialist roles. However, the two-category handover included ROAS and Purchases but omitted CTR, which was measurable yet only partially aligned. A minor redundant heading also remained.
+
+**Lesson learned:** More precise issue grouping and ownership instructions improved usability, but the handover structure needs a separate category for measurable supporting indicators to avoid information loss.
+
+**Planned refinement:** Introduce a three-category handover in v1.3 to preserve directly aligned, partially aligned and unmeasurable KPIs.
 
 
 ## 7. Iteration & Testing Evidence
@@ -296,26 +357,28 @@ Assess six criteria on a **1–5 scale**:
 **Scoring:** 1 = Poor, 2 = Fair, 3 = Satisfactory, 4 = Good, 5 = Excellent. For usability, 5 means little or no correction is needed. The overall score is the average of the six criteria.
 
 ### 7.2 Test Results & Version Comparison
+| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
+|---|---:|---:|---:|
+| Client/objective accuracy | 5 | 5 | 5 |
+| Approved KPI checking | 5 | 5 | 5 |
+| Measurement readiness | 4 | 5 | 5 |
+| Alignment assessment | 3 | 5 | 5 |
+| Outstanding issue accuracy | 2 | 4 | 5 |
+| Actionability and usability | 4 | 4 | 4 |
+| **Overall average (/5)** | **3.83** | **4.67** | **4.83** |
 
-| Criterion | v1.0 (/5) | v1.1 (/5) |
-|---|---:|---:|
-| Client/objective accuracy | 5 | 5 |
-| Approved KPI checking | 5 | 5 |
-| Measurement readiness | 4 | 5 |
-| Alignment assessment | 3 | 5 |
-| Outstanding issue accuracy | 2 | 4 |
-| Actionability and usability | 4 | 4 |
-| **Overall average (/5)** | **3.83** | **4.67** |
+**v1.0 findings:** The initial prompt identified approved KPIs and missing purchase data but misclassified CTR, generated speculative follow-ups and implied conditional approval.
 
-**v1.0 findings:** The initial prompt correctly identified approved KPIs and missing purchase data. However, CTR was incorrectly classified as Aligned, the output generated speculative clarification tasks and the final recommendation implied conditional approval.
+**v1.1 findings:** The refined prompt correctly classified CTR as Partially aligned and identified Objective 1's measurement gap. However, related issues were repeated, and follow-up actions included unsupported specialist role assignments.
 
-**v1.1 findings:** The refined prompt correctly classified CTR as Partially aligned, identified missing purchase tracking and highlighted that Objective 1 lacked a directly aligned, measurable KPI. Unsupported issues and approval language were avoided. However, related findings were repeated, and follow-up actions assigned specialist roles not specified in the source information.
+**v1.2 findings:** The output consolidated the purchase-measurement gap into one issue and provided a clear action for the Digital Marketing Specialist. However, its handover omitted CTR because the two categories captured only measurable, directly aligned KPIs and unmeasurable KPIs. Minor formatting redundancy remained.
 
-**Overall finding:** P03 improved from **3.83/5 to 4.67/5**, demonstrating stronger KPI alignment, objective-level measurement assessment and governance safeguards. Human verification remains necessary, and performance with off-list KPIs or incomplete reference information has not yet been validated.
+**Overall finding:** P03 improved from **3.83/5 to 4.83/5** through more accurate KPI classification, clearer objective-level findings and better follow-up reporting. The v1.2 handover limitation provides a specific basis for further refinement. Scores are qualitative assessments of the tested outputs.
 
 **Evidence:**
 - [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P03/v1.0-output.md)
 - [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P03/v1.1-output.md)
+- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P03/v1.2-output.md)
 
 ## Related Prompts & Navigation
 - **Next:** [P04 — Campaign Change & Budget Impact Reviewer](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/02-campaign-planning/P04-budget-impact-planner.md)
