@@ -24,16 +24,15 @@ Context:
 Use the supplied reporting requirements, validation results and known data limitations. Data validation and KPI calculations have already been performed using external tools.
 
 Expected Output:
+
 1. Data Readiness Review
-- Provide one table showing each metric, its readiness status (Ready, Not Ready or Unverified) and a brief explanation.
+- Summarise each metric's readiness (Ready, Not Ready or Unverified) in a table with brief explanations.
 
 2. Outstanding Data Issues
-- Identify each distinct unresolved data-quality issue once, including the affected metrics.
-- Avoid repeating findings from the readiness table.
+- List unresolved issues and affected metrics without repeating information.
 
 3. Recommended Follow-Up
-- Provide one practical action per distinct unresolved issue.
-- Keep follow-ups focused on verification or correction before performance analysis.
+- Suggest one practical follow-up per issue.
 
 Constraints:
 - Use only supplied information; do not invent data or validation findings.
@@ -213,17 +212,14 @@ Review the data-validation findings for [CAMPAIGN_NAME] for client [CLIENT_NAME]
 Context:
 Use the supplied reporting requirements, validation results and known data limitations. Data validation and KPI calculations have already been performed using external tools.
 
+
 Expected Output:
 1. Data Readiness Review
-- Provide one table showing each metric, its readiness status (Ready, Not Ready or Unverified) and a brief explanation.
-
+- Summarise each metric's readiness (Ready, Not Ready or Unverified) in a table with brief explanations.
 2. Outstanding Data Issues
-- Identify each distinct unresolved data-quality issue once, including the affected metrics.
-- Avoid repeating findings from the readiness table.
-
+- List unresolved issues and affected metrics without repeating information.
 3. Recommended Follow-Up
-- Provide one practical action per distinct unresolved issue.
-- Keep follow-ups focused on verification or correction before performance analysis.
+- Suggest one practical follow-up per issue.
 
 Constraints:
 - Use only supplied information; do not invent data or validation findings.
