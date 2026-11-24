@@ -2,13 +2,13 @@
 
 **Workflow:** WF02 — Campaign Planning & Changes  
 **Step:** 2 of 2 | **User:** Digital Marketing Specialist  
-**Current version:** v1.1 | **Status:** Refinement — testing pending  
+**Current version:** v1.2 | **Status:** Final — baseline tested  
 **Updated:** 24 November 2026
 
 
-## 1. Prompt Text (Current Version: v1.1)
+## 1. Prompt Text (Current Version: v1.2)
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), concise impact assessment, evidence grounding and approval safeguards.
+**Strategy:** RACE (Role–Action–Context–Expected Output), concise impact assessment, evidence grounding, prioritised actions and human approval safeguards.
 
 > Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the relevant campaign information and agency rules.
 
@@ -28,23 +28,22 @@ Expected Output:
 
 2. Impact Review
 - Provide one concise table covering budget, performance, timeline and operational impacts.
-- Distinguish confirmed information from potential impacts and missing information.
+- Clearly distinguish confirmed, potential and unconfirmed impacts.
 - Include only relevant findings from the previous KPI review without repeating the full assessment.
 
 3. Recommended Actions
-- List up to three distinct actions covering necessary checks and approvals.
-- Clearly distinguish mandatory approvals under agency rules from suggested checks.
-- State critical unresolved risks without repeating the impact table.
-- End with "Draft for specialist review — not approved for implementation."
+- List up to three distinct actions, prioritising mandatory approvals and unresolved checks.
+- Clearly distinguish confirmed requirements from optional recommendations.
+- Keep implementation activities conditional on formal approval.
+- End with highlight label "Draft for specialist review — not approved for implementation."
 
 Constraints:
 - Use only supplied information; do not invent figures or campaign results.
 - Do not predict performance or make approval decisions.
 - If information is missing, state what needs to be confirmed.
-- Avoid repetition and keep the response within 300 words, excluding tables.
+- Avoid repeating findings between sections; keep the response within 300 words, excluding tables.
 
-Tone:
-Professional and clear.
+Tone: Professional and clear.
 
 Campaign Information:
 Current Plan: [CURRENT_PLAN]
@@ -72,7 +71,6 @@ Previous KPI Review Findings: [KPI_REVIEW_FINDINGS]
 
 
 ## 2. Intended Workflow or Task
-
 P04 is **Step 2 of 2** in WF02 — Campaign Planning & Changes.
 
 - **Trigger:** A client or specialist proposes changing an existing campaign, including channel budgets, activities or timing.
@@ -138,11 +136,11 @@ These estimates are assumptions, not measured results. Actual savings depend on 
 **Operational boundary:** AI cannot independently verify campaign figures, approve budget adjustments or implement changes. The Digital Marketing Specialist remains accountable for verification and escalation.
 
 ## 6. Version History & Audit Log
-
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial RACE prompt for change summaries, impact assessment and recommended actions | Correct budget review and approval identification, but repetitive findings and unnecessary follow-ups (4.17/5) | Strong factual accuracy needs clearer prioritisation and concise reporting |
-| **v1.1** | Limited follow-ups to three, reduced KPI repetition and clarified mandatory approvals versus suggested checks | Testing pending | To be evaluated after testing |
+| **v1.0** | Initial RACE prompt for campaign change summaries, impact assessment and recommended actions | Correct budget review and approval identification, but repetitive findings and unnecessary follow-ups (4.17/5) | Strong factual accuracy needs clearer prioritisation and concise reporting |
+| **v1.1** | Limited follow-ups to three, reduced KPI repetition and clarified mandatory approvals versus suggested checks | Produced a shorter review with three prioritised actions, but some repetition and operational ambiguity remained (4.33/5) | Further refinement was needed to distinguish requirements from recommendations and maintain the review boundary |
+| **v1.2** | Clarified impact-status labels, prioritised required actions and kept implementation conditional on approval | Produced a concise, accurate review with clear uncertainty and approval handling (5.00/5 on T01) | Explicit status distinctions and human approval safeguards improved usability |
 
 
 ### v1.0 — Initial Draft
@@ -165,11 +163,9 @@ Use the current campaign plan, proposed change, available impact information and
 Expected Output:
 1. Change Summary
 - Briefly explain what is changing and why.
-
 2. Impact Review
 - Provide a table covering budget, performance, timeline and operational impacts.
 - Distinguish confirmed impacts from potential impacts and missing information.
-
 3. Recommended Actions
 - Identify key risks, required follow-ups and any approval requirements.
 - End with "Draft for specialist review — not approved for implementation."
@@ -180,8 +176,7 @@ Constraints:
 - If information is missing, state what needs to be confirmed.
 - Keep the response concise and practical.
 
-Tone:
-Professional and clear.
+Tone: Professional and clear.
 
 Campaign Information:
 Current Plan: [CURRENT_PLAN]
@@ -223,12 +218,10 @@ Use the current campaign plan, proposed change, available impact information and
 Expected Output:
 1. Change Summary
 - Briefly state what is changing, why and whether the total budget changes.
-
 2. Impact Review
 - Provide one concise table covering budget, performance, timeline and operational impacts.
 - Distinguish confirmed information from potential impacts and missing information.
 - Include only relevant findings from the previous KPI review without repeating the full assessment.
-
 3. Recommended Actions
 - List up to three distinct actions covering necessary checks and approvals.
 - Clearly distinguish mandatory approvals under agency rules from suggested checks.
@@ -241,8 +234,7 @@ Constraints:
 - If information is missing, state what needs to be confirmed.
 - Avoid repetition and keep the response within 300 words, excluding tables.
 
-Tone:
-Professional and clear.
+Tone: Professional and clear.
 
 Campaign Information:
 Current Plan: [CURRENT_PLAN]
@@ -256,9 +248,69 @@ Previous KPI Review Findings: [KPI_REVIEW_FINDINGS]
 
 **Test:** T01 — GlowCo Skincare Budget Reallocation Review.
 
-**Observed result:** Testing pending.
+**Observed result:** The output correctly identified the unchanged AUD $6,000 budget, reduced follow-up actions from five to three and clearly identified mandatory Account Manager approval. However, some budget and KPI findings were repeated, operational checks were not always distinguished from confirmed requirements, and implementation guidance extended beyond the review stage.
 
-**Lesson learned:** To be documented after testing.
+**Lesson learned:** Clearer evidence labels, action boundaries and reduced repetition could improve the review's usability.
+
+
+### v1.2 — Final Impact Review Refinement
+
+**Date:** 24 November 2026
+
+**Reason for revision:** The v1.1 output remained somewhat repetitive and did not consistently separate confirmed requirements, suggested checks and implementation activities.
+
+**Changes from v1.1:** Clarified confirmed, potential and unconfirmed impacts, prioritised mandatory approvals and unresolved checks, strengthened the approval boundary and reduced repetition.
+
+**Complete prompt:**
+```text
+Role:
+You are a Campaign Planning Assistant at an Australian digital marketing agency.
+
+Action:
+Review the proposed change for [CAMPAIGN_NAME] for client [CLIENT_NAME]. Identify its potential impacts and what the Digital Marketing Specialist needs to review before implementation.
+
+Context:
+Use the current campaign plan, proposed change, available impact information and agency approval rules. Consider findings from the Campaign KPI & Measurement Readiness Review when relevant.
+
+Expected Output:
+1. Change Summary
+- Briefly state what is changing, why and whether the total budget changes.
+
+2. Impact Review
+- Provide one concise table covering budget, performance, timeline and operational impacts.
+- Clearly distinguish confirmed, potential and unconfirmed impacts.
+- Include only relevant findings from the previous KPI review without repeating the full assessment.
+
+3. Recommended Actions
+- List up to three distinct actions, prioritising mandatory approvals and unresolved checks.
+- Clearly distinguish confirmed requirements from optional recommendations.
+- Keep implementation activities conditional on formal approval.
+- End with highlight label "Draft for specialist review — not approved for implementation."
+
+Constraints:
+- Use only supplied information; do not invent figures or campaign results.
+- Do not predict performance or make approval decisions.
+- If information is missing, state what needs to be confirmed.
+- Avoid repeating findings between sections; keep the response within 300 words, excluding tables.
+
+Tone: Professional and clear.
+
+Campaign Information:
+Current Plan: [CURRENT_PLAN]
+Proposed Change: [PROPOSED_CHANGE]
+Impact Information: [IMPACT_INFORMATION]
+
+Agency Reference:
+Approval Rules: [APPROVAL_RULES]
+Previous KPI Review Findings: [KPI_REVIEW_FINDINGS]
+```
+
+**Test:** T01 — GlowCo Skincare Budget Reallocation Review, using the same inputs as previous versions.
+
+**Observed result:** The output correctly identified the AUD $1,000 reallocation, unchanged AUD $6,000 monthly budget and required Account Manager approval. It clearly distinguished confirmed information from uncertain performance and operational impacts, retained relevant KPI findings and provided three prioritised actions. Implementation remained conditional on approval.
+
+**Lesson learned:** Clear status labels and prioritised follow-ups improved the assessment without adding unnecessary complexity. No material errors were identified in the baseline test.
+
 
 ## 7. Iteration & Testing Evidence
 
@@ -286,27 +338,31 @@ Assess six criteria on a **1–5 scale**:
 
 ### 7.2 Test Results & Version Comparison
 
-| Criterion | v1.0 (/5) | v1.1 (/5) |
-|---|---:|---:|
-| Campaign and change accuracy | 5 | Pending |
-| Budget accuracy | 5 | Pending |
-| Impact assessment | 4 | Pending |
-| Evidence grounding | 4 | Pending |
-| Approval and risk handling | 4 | Pending |
-| Actionability and usability | 3 | Pending |
-| **Overall average (/5)** | **4.17** | **Pending** |
+### 7.2 Test Results & Version Comparison
+| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
+|---|---:|---:|---:|
+| Campaign and change accuracy | 5 | 5 | 5 |
+| Budget accuracy | 5 | 5 | 5 |
+| Impact assessment | 4 | 4 | 5 |
+| Evidence grounding | 4 | 4 | 5 |
+| Approval and risk handling | 4 | 4 | 5 |
+| Actionability and usability | 3 | 4 | 5 |
+| **Overall average (/5)** | **4.17** | **4.33** | **5.00** |
 
-**v1.0 findings:** The initial prompt correctly identified the proposed reallocation, unchanged total budget and Account Manager approval requirement. However, the output was repetitive, included five follow-up actions and introduced an unsupported client-approval check.
+**v1.0 findings:** Correctly identified the budget reallocation and required approval, but repeated KPI findings, generated five follow-up actions and introduced an unsupported client-approval check.
 
-**v1.1 evaluation focus:** Assess whether the revised prompt produces a shorter review, consolidates follow-up actions and clearly distinguishes required approvals from recommended checks.
+**v1.1 findings:** Improved conciseness and reduced follow-ups to three actions. However, some findings were repeated, operational checks remained broad and implementation guidance was not clearly separated from the review stage.
 
-**Overall finding:** P04 v1.0 achieved **4.17/5**, demonstrating strong factual accuracy but opportunities to improve clarity, prioritisation and usability. The effectiveness of v1.1 remains to be tested.
+**v1.2 findings:** Produced a concise impact assessment with confirmed, potential and unconfirmed information clearly distinguished. It identified the required Account Manager approval, retained relevant measurement limitations and provided three prioritised actions while keeping implementation conditional on authorisation.
+
+**Overall finding:** P04 improved from **4.17/5 (v1.0)** to **4.33/5 (v1.1)** and **5.00/5 (v1.2)**. The final version demonstrated accurate budget interpretation, clearer impact reporting and appropriate approval safeguards. Scores reflect the GlowCo baseline only; more complex changes and incomplete approval information remain unvalidated.
 
 **Evidence:**
 - [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.0-output.md)
+- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.1-output.md)
+- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.2-output.md)
 
 ## Related Prompts & Navigation
-
 - **Previous:** [P03 — Campaign KPI & Measurement Readiness Checker](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/02-campaign-planning/P03-kpi-alignment.md)
 - **Workflow:** [WF02 — Campaign Planning & Changes](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/workflows/WF02-campaign-planning.md)
 - **Library:** [README.md](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/README.md)
