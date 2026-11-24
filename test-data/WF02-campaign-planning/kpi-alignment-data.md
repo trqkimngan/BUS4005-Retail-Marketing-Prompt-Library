@@ -5,10 +5,12 @@
 
 **Scenario:** T01 — GlowCo Skincare Campaign KPI Review
 
+
 ## 1. Campaign Objectives
 
 ```text
 Client: GlowCo Skincare
+Campaign: Online Sales Campaign
 Channels: Google Ads and Meta Ads
 
 Objective 1: Increase online purchases through digital advertising.
