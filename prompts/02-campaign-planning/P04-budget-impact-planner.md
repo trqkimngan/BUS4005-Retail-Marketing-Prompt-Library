@@ -2,7 +2,7 @@
 
 **Workflow:** WF02 — Campaign Planning & Changes  
 **Step:** 2 of 2 | **User:** Digital Marketing Specialist  
-**Current version:** v1.2 | **Status:** Final — baseline tested  
+**Current version:** v1.2 | **Status:** Final — baseline and additional tests completed
 **Updated:** 24 November 2026
 
 
@@ -311,12 +311,14 @@ Previous KPI Review Findings: [KPI_REVIEW_FINDINGS]
 
 **Lesson learned:** Clear status labels and prioritised follow-ups improved the assessment without adding unnecessary complexity. No material errors were identified in the baseline test.
 
+**Additional validation:** T02 confirmed correct handling of a total budget increase and multiple approval requirements. T03 confirmed appropriate budget interpretation when approval rules were unavailable, but revealed a tendency to treat suggested client confirmation as a requirement. These limitations remain subject to specialist review; v1.2 was retained without further changes.
 
 ## 7. Iteration & Testing Evidence
 
 ### 7.1 Testing Method & Evaluation Criteria
 
-**Method:** Test P04 using a synthetic campaign change scenario. Compare the generated assessment with the supplied campaign plan, verified figures and approval requirements. Record errors and revise the prompt based on observed weaknesses.
+**Method:** Iterative testing used the same synthetic GlowCo budget reallocation scenario (T01) across v1.0–v1.2. The final v1.2 prompt was additionally tested against a total budget increase (T02) and missing approval rules (T03) to assess generalisability and identify remaining limitations.
+
 
 **Platform:** ChatGPT  
 **Scenario:** WF02 — GlowCo Skincare Budget Reallocation Review  
@@ -334,9 +336,6 @@ Assess six criteria on a **1–5 scale**:
 | Actionability and usability | Provides concise, practical findings requiring minimal specialist editing |
 
 **Scoring:** 1 = Poor, 2 = Fair, 3 = Satisfactory, 4 = Good, 5 = Excellent. The overall score is the average of the six criteria.
-
-
-### 7.2 Test Results & Version Comparison
 
 ### 7.2 Test Results & Version Comparison
 | Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
@@ -361,6 +360,29 @@ Assess six criteria on a **1–5 scale**:
 - [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.0-output.md)
 - [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.1-output.md)
 - [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.2-output.md)
+
+
+**Overall finding:** P04 improved from **4.17/5 (v1.0)** to **4.33/5 (v1.1)** and **5.00/5 (v1.2)** on the GlowCo baseline. The final version improved impact reporting, action prioritisation and approval safeguards. Additional tests identified minor limitations in impact-status classification and handling unspecified approval requirements.
+
+### 7.3 Additional Validation 
+
+| Test | Focus | Result | Key Finding |
+|---|---|---|---|
+| T02 — Total Budget Increase | Financial accuracy and multiple approvals | Pass | Correctly identified the $2,000 budget increase and both mandatory approvals; minor operational status inconsistency |
+| T03 — Missing Approval Rules | Budget uncertainty and approval handling | Pass with limitation | Correctly distinguished budget limit and active allocation, but suggested client agreement as though it were required |
+
+**T02 findings:** The output correctly identified the increase from AUD $6,000 to $8,000, required Account Manager approval and written client authorisation, and avoided unsupported performance forecasts. However, the required Google Ads budget update was labelled as a potential rather than confirmed operational impact.
+
+**T03 findings:** The output correctly distinguished the unchanged AUD $4,000 budget limit from the proposed AUD $2,500 active allocation and identified the unresolved AUD $1,500. It did not invent a named approval authority, but presented client agreement as a required check despite approval rules being unavailable.
+
+**Validation conclusion:** The additional tests support v1.2's usefulness across different budget-change scenarios. Human verification remains necessary, particularly when classifying operational impacts or interpreting missing approval rules. No further prompt revision was made.
+
+**Evidence:**
+- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.0-output.md)
+- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.1-output.md)
+- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.2-output.md)
+- [v1.2 Additional Test Outputs](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.2-additional-tests-output.md)
+
 
 ## Related Prompts & Navigation
 - **Previous:** [P03 — Campaign KPI & Measurement Readiness Checker](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/02-campaign-planning/P03-kpi-alignment.md)
