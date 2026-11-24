@@ -7,10 +7,10 @@ This folder contains **10 reusable AI prompts across four digital marketing agen
 
 | Prompt | Workflow | Current Version | Status |
 |---|---|---|---|
-| [P01 — Onboarding Email Drafter](01-client-onboarding/P01-onboarding-email-drafter.md) | WF01 | v1.3 | Final — tested |
-| [P02 — Kick-Off Planner](01-client-onboarding/P02-kickoff-planner.md) | WF01 | v1.2 | Final — tested |
-| [P03 — KPI Alignment Checker](02-campaign-planning/P03-kpi-alignment.md) | WF02 | — | Not started |
-| [P04 — Budget Impact Planner](02-campaign-planning/P04-budget-impact-planner.md) | WF02 | — | Not started |
+| [P01 — Onboarding Email Drafter](01-client-onboarding/P01-onboarding-email-drafter.md) | WF01 | v1.3 | Final — baseline and additional tests completed |
+| [P02 — Kick-Off Planner](01-client-onboarding/P02-kickoff-planner.md) | WF01 | v1.2 | Final — baseline and additional tests completed |
+| [P03 — Campaign KPI & Measurement Readiness Checker](02-campaign-planning/P03-kpi-alignment.md) | WF02 | v1.3 | Final — baseline tested |
+| [P04 — Campaign Change & Budget Impact Reviewer](02-campaign-planning/P04-budget-impact-planner.md) | WF02 | v1.2 | Final — baseline and additional tests completed |
 | [P05 — Data Readiness Reviewer](03-campaign-monitoring/P05-data-readiness-reviewer.md) | WF03 | — | Not started |
 | [P06 — Performance Interpreter](03-campaign-monitoring/P06-performance-interpreter.md) | WF03 | — | Not started |
 | [P07 — Issue Escalation Planner](03-campaign-monitoring/P07-issue-escalation-planner.md) | WF03 | — | Not started |
@@ -33,6 +33,13 @@ This table summarises key revisions and outcomes. Refer to each individual promp
 | P02 — v1.0 | Initial RACE meeting planner | 3.67/5; prioritisation and ownership needed improvement |
 | P02 — v1.1 | Added priorities and accountability | 4.50/5; stronger agenda guidance and deadline grounding needed |
 | **P02 — v1.2 (Final)** | Refined agenda, deadlines and approval handling | 4.83/5; passed 2 additional validation tests |
+| P03 — v1.0 | Initial RACE-based KPI review | 3.83/5; misclassified CTR and generated unsupported follow-ups |
+| P03 — v1.1 | Added alignment categories and objective-level checks | 4.67/5; improved accuracy but repeated findings and introduced unsupported roles |
+| P03 — v1.2 | Consolidated issues and added structured handover | 4.83/5; improved usability but omitted partially aligned CTR from handover |
+| **P03 — v1.3 (Final)** | Expanded handover into four KPI categories | 5.00/5 on baseline; retained all proposed KPIs and identified measurement gaps |
+| P04 — v1.0 | Initial campaign change and impact review | 4.17/5; accurate budgets but repetitive actions and approval ambiguity |
+| P04 — v1.1 | Prioritised follow-ups and clarified approval requirements | 4.33/5; more concise but some repetition and operational ambiguity remained |
+| **P04 — v1.2 (Final)** | Clarified impact status, approvals and implementation boundaries | 5.00/5 on baseline; passed T02 and T03 with minor limitations identified |
 
 
 ### Evidence Organisation
