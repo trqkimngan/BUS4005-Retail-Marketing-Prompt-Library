@@ -75,7 +75,7 @@ P05 is **Step 1 of 3** in WF03 — Campaign Monitoring & Issue Response.
 - **Trigger:** A scheduled campaign review or identification of a potential reporting-data issue.
 - **Actor:** Marketing Analyst.
 - **Timing:** After external data validation and KPI calculation, but before performance interpretation.
-- **Output:** Metric-readiness table, outstanding data issues and recommended follow-up actions.
+- **Output:** Metric-readiness table, outstanding data issues, recommended follow-ups and overall readiness assessment.
 - **Next step:** Analyst verification → Resolve affected issues or confirm readiness → Provide verified metrics to P06.
 
 P05 reviews prepared validation findings to identify whether the required campaign metrics have sufficient supporting evidence for performance interpretation.
