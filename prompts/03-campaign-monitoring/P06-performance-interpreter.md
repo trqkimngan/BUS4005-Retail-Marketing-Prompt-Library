@@ -2,13 +2,14 @@
 
 **Workflow:** WF03 — Campaign Monitoring & Issue Response  
 **Step:** 2 of 3 | **User:** Marketing Analyst  
-**Current version:** v1.2 | **Status:** Refinement — testing pending  
+**Current version:** v1.3 | **Status:** Final — Tested  
 **Updated:** 25 November 2026
 
 
-## 1. Prompt Text (Current Version: v1.2)
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based performance interpretation, anomaly identification and prioritised investigations.
+## 1. Prompt Text (Current Version: v1.3)
+
+**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based performance interpretation, anomaly identification and actionable investigation planning.
 
 > Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the relevant client information and campaign data.
 
@@ -20,35 +21,28 @@ Action:
 Review the supplied campaign performance data for [CLIENT_NAME]. Identify important performance changes, anomalies and areas requiring investigation.
 
 Context:
-Use the supplied campaign objectives, reporting information, externally calculated KPIs, available comparisons and analyst-confirmed data readiness.
+Use the supplied campaign objectives, externally calculated KPIs, comparisons and analyst-confirmed data readiness. Interpret only metrics confirmed as ready.
 
 Expected Output:
-
 1. Performance Summary
-- Briefly summarise overall performance against campaign objectives, highlighting key results and target gaps.
-
+- Briefly summarise overall performance against campaign objectives and key target gaps.
 2. Changes & Anomalies
-- Provide one concise table of up to three distinct findings, supporting evidence and business implications.
-- Group related changes, prioritise meaningful concerns and exclude routine observations already covered in the summary.
-
+- Provide a concise table of up to three distinct findings, supporting evidence and business implications.
+- Group related changes and prioritise meaningful concerns.
 3. Recommended Actions
-- Suggest up to three specific, prioritised investigations linked directly to the findings.
-- Focus on unresolved performance concerns rather than routine monitoring.
+- Recommend one or two high-value investigations, adding a third only if genuinely necessary.
+- For each, specify what additional information to check and what the investigation aims to establish.
+- Do not recommend rechecking conclusions already established by the supplied data.
 
 Constraints:
-- Use only supplied information and metrics confirmed as ready for analysis.
-- Preserve client names and metric definitions exactly as supplied.
-- Do not calculate KPIs, invent causes or predict outcomes.
-- Distinguish observed changes from possible explanations.
-- Do not interpret unverified or excluded metrics.
-- Do not claim statistical significance without supporting evidence.
-- Do not make escalation or campaign adjustment decisions.
-- Briefly acknowledge relevant data limitations without adding another section.
-- Avoid repeated findings and unnecessary recommendations.
-- Keep the response concise and practical.
+- Use only verified information; preserve client names and metric definitions.
+- Do not calculate new KPIs or percentages, or interpret excluded or unverified metrics.
+- Do not invent causes, claim unsupported significance or predict outcomes.
+- Recommend investigations, not campaign changes or escalation decisions.
+- Mention important data limitations briefly within the three requested sections.
+- Avoid repetition, completed data-validation checks and unnecessary recommendations.
 
-Tone:
-Professional, analytical and evidence-based.
+Tone: Professional, analytical and evidence-based.
 
 Campaign Data:
 [CAMPAIGN_DATA]
@@ -140,12 +134,13 @@ These estimates are illustrative assumptions, they cover interpreting prepared c
 **Operational boundary:** AI cannot independently verify reporting data, identify confirmed root causes, authorise campaign adjustments or determine escalation requirements. The Marketing Analyst remains accountable for reviewing findings and making operational decisions.
 
 ## 6. Version History & Audit Log
-
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
 | **v1.0** | Initial RACE prompt for performance interpretation, anomaly identification and monitoring handover | Accurate interpretation but repetitive findings, six actions and an overly broad handover (4.00/5) | Clearer prioritisation and workflow boundaries are needed |
 | **v1.1** | Consolidated related anomalies, limited investigations and focused the handover | Reduced actions to three and improved safeguards, but some repetition and broad investigations remained (4.50/5) | Conciseness alone does not ensure actionable recommendations |
-| **v1.2** | Simplified the prompt for standalone use, consolidated findings, limited output to three sections and strengthened accuracy constraints | Produced a concise, accurate performance review with three relevant investigations, although some actions still overlapped (4.83/5) | Specific instructions improve output relevance and usability, but investigation recommendations still require analyst review |
+| **v1.2** | Simplified the prompt for standalone use, consolidated findings and strengthened accuracy constraints | Produced accurate performance insights, but three investigations partially overlapped (4.83/5) | Investigation recommendations need clearer objectives and less duplication |
+| **v1.3** | Required one or two high-value investigations with specific checks and objectives, discouraging redundant actions | Produced two focused investigations with clear supporting checks and objectives while preserving reporting safeguards (5.00/5) | Investigation quality is more important than generating a fixed number of recommendations |
+
 
  
 ### v1.0 — Initial Draft
@@ -312,11 +307,63 @@ Campaign Data:
 **Lesson learned:** A standalone prompt with clear output limits and accuracy constraints can produce concise, evidence-based performance insights. Further improvement in actionability would require more distinct investigation objectives and clearer starting points.
 
 
+### v1.3 — Actionability & Investigation Refinement
+
+**Date:** 25 November 2026
+
+**Reason for revision:** Although v1.2 accurately interpreted campaign performance, its three recommended investigations partially overlapped and sometimes repeated conclusions already established by the supplied data.
+
+**Changes from v1.2:** Simplified the prompt constraints, prioritised one or two high-value investigations, required specific additional information and investigation objectives, and discouraged redundant actions and completed data-validation checks.
+
+**Complete prompt:** 
+```text
+Role:
+You are a Campaign Performance Analyst at an Australian digital marketing agency.
+
+Action:
+Review the supplied campaign performance data for [CLIENT_NAME]. Identify important performance changes, anomalies and areas requiring investigation.
+
+Context:
+Use the supplied campaign objectives, externally calculated KPIs, comparisons and analyst-confirmed data readiness. Interpret only metrics confirmed as ready.
+
+Expected Output:
+1. Performance Summary
+- Briefly summarise overall performance against campaign objectives and key target gaps.
+2. Changes & Anomalies
+- Provide a concise table of up to three distinct findings, supporting evidence and business implications.
+- Group related changes and prioritise meaningful concerns.
+3. Recommended Actions
+- Recommend one or two high-value investigations, adding a third only if genuinely necessary.
+- For each, specify what additional information to check and what the investigation aims to establish.
+- Do not recommend rechecking conclusions already established by the supplied data.
+
+Constraints:
+- Use only verified information; preserve client names and metric definitions.
+- Do not calculate new KPIs or percentages, or interpret excluded or unverified metrics.
+- Do not invent causes, claim unsupported significance or predict outcomes.
+- Recommend investigations, not campaign changes or escalation decisions.
+- Mention important data limitations briefly within the three requested sections.
+- Avoid repetition, completed data-validation checks and unnecessary recommendations.
+
+Tone: Professional, analytical and evidence-based.
+
+Campaign Data:
+[CAMPAIGN_DATA]
+```
+
+**Test:** T01 — GlowCo Skincare Weekly Campaign Performance Review, using the same dataset as previous versions.
+
+**Observed result:** The final v1.3 output correctly identified the missed clicks target, the substantial Google Ads click decline despite increased spend and the contrasting Meta Ads performance. Instead of generating three overlapping actions, it recommended two focused investigations: examining Google Ads performance changes and investigating differences between Google Ads and Meta Ads. Each investigation specified additional information to review and a clear analytical objective. Purchases and ROAS remained excluded, and no unsupported causes or campaign decisions were introduced.
+
+**Lesson learned:** Requiring a small number of high-value investigations, rather than a fixed number of recommendations, improves operational usefulness. Specifying the evidence to examine and the purpose of each investigation helps Marketing Analysts translate performance findings into practical next steps.
+
+
+
 ## 7. Iteration & Testing Evidence
 
 ### 7.1 Testing Method & Evaluation Criteria
+**Method:** Test P06 versions v1.0–v1.3 using the same synthetic Google Ads and Meta Ads reporting extracts, externally calculated performance changes and analyst-confirmed readiness findings. Evaluate each output against the same six criteria, document observed weaknesses and refine the prompt while preserving original test evidence.
 
-**Method:** Test P06 v1.0 using synthetic Google Ads and Meta Ads reporting extracts with externally calculated performance changes and analyst-confirmed P05 readiness findings. Compare the output against expected campaign insights, excluded metrics and reporting limitations. Record observed weaknesses and refine the prompt where necessary.
 
 **Platform:** ChatGPT  
 **Scenario:** T01 — GlowCo Skincare Weekly Campaign Performance Review  
@@ -342,6 +389,36 @@ See Section 1 — Prompt Text (Current Version: v1.2).
 **Observed result:** The final v1.2 test correctly identified the campaign's missed clicks target, the Google Ads decline despite increased spending and the contrasting Meta Ads performance. It preserved the correct client name and metric definitions, excluded unverified metrics and produced three investigation recommendations. Some overlap remained between the recommended investigations.
 
 **Lesson learned:** A standalone prompt with clear output limits and accuracy constraints can produce concise, evidence-based performance insights. Further improvement in actionability would require more distinct investigation objectives and clearer starting points.
+
+
+### 7.2 Test Results & Version Comparison
+
+| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) | v1.3 (/5) |
+|---|---:|---:|---:|---:|
+| Campaign and objective accuracy | 5 | 5 | 5 | 5 |
+| Performance interpretation | 5 | 5 | 5 | 5 |
+| Anomaly identification | 4 | 4 | 5 | 5 |
+| Evidence grounding | 5 | 5 | 5 | 5 |
+| Risk and boundary handling | 3 | 5 | 5 | 5 |
+| Actionability and usability | 2 | 3 | 4 | 5 |
+| **Overall average (/5)** | **4.00** | **4.50** | **4.83** | **5.00** |
+
+**v1.0 findings:** Correctly interpreted campaign performance but repeated findings, generated six actions and included routine monitoring items in the handover.
+
+**v1.1 findings:** Improved prioritisation, reduced follow-ups to three and maintained reporting safeguards. However, some findings remained repetitive and investigations were broad.
+
+**v1.2 findings:** Produced a concise standalone performance review with accurate campaign interpretations and correct metric exclusions. However, three recommended investigations partially overlapped.
+
+**v1.3 findings:** Correctly identified campaign performance concerns and generated two focused investigations with specific information to examine and clearly defined objectives. The output avoided redundant data-validation tasks, preserved metric exclusions and did not introduce unsupported performance conclusions. Minor repetition remained in the concluding assessment.
+
+**Overall finding:** P06 improved from **4.00/5 (v1.0)** to **5.00/5 (v1.3)** in the GlowCo T01 evaluation. The strongest improvement was in **Actionability and Usability (2/5 → 5/5)**, demonstrating how prompt refinement can turn accurate performance summaries into more practical investigation guidance. These are qualitative scores from a synthetic test scenario, not evidence of performance across all campaigns.
+
+**Evidence:**
+- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P06/v1.0-output.md)
+- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P06/v1.1-output.md)
+- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P06/v1.2-output.md)
+- [v1.3 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P06/v1.3-output.md)
+
 
 
 ## Related Prompts & Navigation
