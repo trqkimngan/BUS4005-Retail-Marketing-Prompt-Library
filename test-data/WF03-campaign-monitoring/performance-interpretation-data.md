@@ -1,11 +1,11 @@
-
 # P06 — Campaign Performance Test Data
 
 **Scenario:** T01 — GlowCo Skincare Weekly Performance Review  
 **Data:** Synthetic Google Ads and Meta Ads reporting extracts.
 
-## Campaign Data
 
+## Campaign Data
+```text
 GLOWCO SKINCARE — WEEKLY ADS REPORT
 Online Sales Campaign
 Report pulled: 16 Nov 2026
@@ -16,8 +16,8 @@ Currency: AUD
 Client targets:
 Weekly ad spend cap = $3,500
 Weekly clicks target = 4,700
-
------------------------
+```
+```text
 GOOGLE ADS EXPORT
 Campaign: GlowCo | Online Sales
 Status: Enabled
@@ -35,7 +35,6 @@ Google Ads comparison (externally calculated):
 Cost change: +16.7%
 Clicks change: -36.7%
 
------------------------
 META ADS EXPORT
 Account: GlowCo Skincare
 Campaign: GC_Online_Sales
@@ -53,7 +52,6 @@ Meta Ads comparison (externally calculated):
 Amount spent: -8.3%
 Link clicks: +10.0%
 
------------------------
 AGENCY REPORTING EXPORT
 Source: Consolidated weekly campaign report
 Prepared using external reporting tools
@@ -65,9 +63,10 @@ Clicks / 5,000 / 4,100 / -18.0%
 Reporting note:
 Google Ads Clicks and Meta Ads Link clicks are included
 in the agency's approved combined Clicks metric.
+```
 
------------------------
-P05 READINESS HANDOVER
+```text
+READINESS HANDOVER
 Reviewed by: Marketing Analyst
 
 Ad Spend = Ready
@@ -84,3 +83,4 @@ OTHER NOTES:
 - No confirmed reason for the performance changes.
 - Statistical significance not assessed.
 - No agency escalation thresholds provided.
+```
