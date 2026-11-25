@@ -1,15 +1,15 @@
 # P07 — Campaign Issue Response & Escalation Planner
 
 **Workflow:** WF03 — Campaign Monitoring & Issue Response  
-**Step:** 3 of 3 (conditional) | **User:** Marketing Analyst / Account Manager  
-**Current version:** v1.1 | **Status:** Refinement — testing pending  
+**Step:** 3 of 3 | **User:** Marketing Analyst / Account Manager  
+**Current version:** v1.2 | **Status:** Final — Tested  
 **Updated:** 25 November 2026
 
 
 
-## 1. Prompt Text (Current Version: v1.1)
+## 1. Prompt Text (Current Version: v1.2)
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), flexible response planning, rule-based escalation considerations and human approval.
+**Strategy:** RACE (Role–Action–Context–Expected Output), consolidated issue-response planning, evidence-based escalation and human approval.
 
 > Copy the prompt below into an AI tool and replace the placeholders with the relevant client and issue information.
 
@@ -21,17 +21,18 @@ Action:
 Review the reported campaign issues for [CLIENT_NAME] and prepare a practical response and escalation plan.
 
 Context:
-Use the supplied issue evidence, business impact, staff responsibilities, deadlines and agency escalation procedures.
+Use the supplied issue evidence, staff responsibilities, deadlines, business impact and agency escalation procedures.
 
 Expected Output:
-Prepare one concise issue-response plan using a checklist or action table appropriate to the situation. For each issue, identify the next action, proposed responsible role, follow-up timing and any escalation condition. Briefly flag unresolved information that affects decisions.
+Prepare one concise issue-response plan. Use a single action table for multiple issues or a short checklist for one issue. Include next steps, proposed owners, follow-up timing and escalation conditions. Briefly flag only missing information essential to the next decision.
 
 Constraints:
 - Use only supplied evidence, agency roles and escalation rules.
 - Do not invent causes, severity levels, deadlines or escalation thresholds.
-- Distinguish confirmed facts from matters requiring investigation.
+- Recommend only necessary response actions; do not turn missing analytical evidence into additional tasks unless required by supplied procedures.
+- Where no deadline is supplied, indicate that follow-up timing needs confirmation.
 - Do not approve escalations, contact stakeholders or implement changes.
-- Avoid repeating performance analysis or the same actions across sections.
+- Keep actions and escalation conditions in the main plan; avoid repetitive summaries.
 
 Tone: Professional, practical and evidence-based.
 
@@ -50,20 +51,21 @@ Issue Data:
 
 P07 is **standalone**: the complete outputs of P05 and P06 are not required. A short analyst-reviewed issue summary is sufficient.
 
+
 ## 2. Intended Workflow or Task
+P07 is **Step 3 of 3** in WF03 — Campaign Monitoring & Issue Response.
 
-P07 is the **conditional Step 3 of 3** in WF03 — Campaign Monitoring & Issue Response.
-
-- **Trigger:** A campaign issue requires coordinated follow-up, documented responsibility, or consideration of escalation.
+- **Trigger:** A campaign issue is identified that requires coordinated follow-up, documented responsibility or escalation consideration.
 - **Actor:** Marketing Analyst or Account Manager.
-- **Timing:** After a concern has been identified and sufficiently documented; not required for every routine performance fluctuation.
-- **Input:** An analyst-reviewed issue brief and any available agency procedures.
-- **Output:** A proportionate response plan with next steps, proposed ownership, review point and relevant escalation considerations.
-- **Next step:** An authorised person validates the plan, assigns ownership and approves any communications, escalation or operational changes.
+- **Timing:** After an issue has been identified and sufficiently documented.
+- **Input:** An analyst-reviewed issue brief and available agency procedures.
+- **Output:** A practical response plan with proposed owners, next steps, follow-up timing and escalation considerations.
+- **Next step:** An authorised staff member reviews the plan, confirms responsibilities and approves any necessary communication, escalation or operational changes.
 
-**Prompt chaining:** An issue may originate from **P06 — Campaign Performance & Anomaly Interpreter**, or a serious data-integrity concern may be passed directly from **P05 — Campaign Data Quality & Readiness Reviewer**. P07 can also be used independently for an incident identified outside those prompts.
+**Prompt chaining:** P07 can use an analyst-reviewed issue summary from P06 — Campaign Performance & Anomaly Interpreter, or a data-quality concern identified by P05 — Campaign Data Quality & Readiness Reviewer. It also works independently when equivalent issue information is supplied.
 
-**Boundary:** P07 coordinates a proposed response; it does not repeat the full performance review, confirm root causes, assign authority or execute escalation.
+**Boundary:** P07 coordinates proposed responses. It does not repeat the full performance analysis, confirm root causes, assign final responsibility or authorise escalation.
+
 
 ## 3. Problem Being Solved
 
@@ -113,10 +115,12 @@ P07 converts a documented concern into a **proportionate, reviewable response pl
 
 ## 6. Version History & Audit Log
 
+
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial RACE prompt with flexible response format and evidence-based escalation planning | Correctly handled three issues and agency rules but repeated actions across four sections (4.50/5) | Accurate issue coordination requires a more consolidated and concise response |
-| **v1.1** | Required one consolidated response plan with clear ownership, follow-up timing and escalation conditions | Testing pending | To be evaluated after testing |
+| **v1.0** | Initial RACE prompt with flexible issue-response planning | Correctly handled three issues but repeated information across four sections (4.50/5) | Issue coordination needs a more concise and consolidated format |
+| **v1.1** | Required clear next actions, proposed owners, follow-up timing and escalation conditions | Improved ownership and timing clarity but still produced repetitive sections (4.67/5) | Clear responsibilities alone do not prevent duplication |
+| **v1.2** | Consolidated the response into one action table and limited unnecessary analysis and repeated information | Produced an actionable plan with appropriate responsibilities, deadlines and escalation safeguards (5.00/5) | Focused output instructions improve coordination while maintaining human oversight |
 
 ### v1.0 — Initial Draft
 
@@ -193,11 +197,55 @@ Tone: Professional, practical and evidence-based.
 Issue Data:
 [ISSUE_DATA]
 ```
+
 **Test:** T01 — GlowCo Skincare Concurrent Campaign Issues, using the same dataset as v1.0.
 
-**Observed result:** Testing pending.
+**Observed result:** Correctly identified all three issues, applied agency Rules A–D and proposed appropriate responsible roles. It recognised the 17 November reporting-readiness deadline and maintained human approval requirements. However, the output included four sections that repeated actions, deadlines, responsibilities and escalation conditions.
 
-**Lesson learned:** To be documented after testing.
+**Lesson learned:** Clear ownership and timing instructions improve coordination, but a consolidated action table is needed to reduce repetition and make the plan easier to use.
+
+
+### v1.2 — Consolidated Issue Response Refinement
+
+**Date:** 25 November 2026
+
+**Reason for revision:** The v1.1 output improved ownership and follow-up clarity but remained unnecessarily long, repeating actions and escalation considerations across several sections.
+
+**Changes from v1.1:** Required a single action table for multiple issues, clearer follow-up timing and brief notes on missing information. Subsequent retesting refined the constraints to discourage unnecessary analytical tasks and repeated summaries.
+
+**Complete prompt:** 
+```text
+Role:
+You are a Campaign Operations Analyst at an Australian digital marketing agency.
+
+Action:
+Review the reported campaign issues for [CLIENT_NAME] and prepare a practical response and escalation plan.
+
+Context:
+Use the supplied issue evidence, staff responsibilities, deadlines, business impact and agency escalation procedures.
+
+Expected Output:
+Prepare one concise issue-response plan. Use a single action table for multiple issues or a short checklist for one issue. Include next steps, proposed owners, follow-up timing and escalation conditions. Briefly flag only missing information essential to the next decision.
+
+Constraints:
+- Use only supplied evidence, agency roles and escalation rules.
+- Do not invent causes, severity levels, deadlines or escalation thresholds.
+- Recommend only necessary response actions; do not turn missing analytical evidence into additional tasks unless required by supplied procedures.
+- Where no deadline is supplied, indicate that follow-up timing needs confirmation.
+- Do not approve escalations, contact stakeholders or implement changes.
+- Keep actions and escalation conditions in the main plan; avoid repetitive summaries.
+
+Tone: Professional, practical and evidence-based.
+
+Issue Data:
+[ISSUE_DATA]
+```
+
+**Test:** T01 — GlowCo Skincare Concurrent Campaign Issues, using the same dataset as previous versions.
+
+**Observed result:** The final v1.2 output produced one consolidated action table covering three concurrent campaign issues. It correctly identified the Google Ads internal review requirement, the Analytics Lead's reporting-readiness deadline and the Meta Ads specialist review. Proposed responsibilities and escalation conditions followed the supplied agency rules. Missing review times were flagged without inventing deadlines, and the output avoided unnecessary statistical-significance testing or unauthorised decisions. Minor repetition remained in the coordination notes.
+
+**Lesson learned:** A consolidated action plan with clear responsibilities, follow-up timing and escalation rules is more useful for agency coordination than several overlapping summaries. Limiting unnecessary investigations also improves efficiency.
 
 
 ## 7. Iteration & Testing Evidence
@@ -205,7 +253,9 @@ Issue Data:
 ### 7.1 Testing Method & Evaluation Criteria
 
 
-**Method:** Test P07 versions using the same synthetic GlowCo Skincare scenario involving three concurrent campaign issues, documented agency roles, response rules and reporting deadlines. Evaluate each output against the six criteria, record weaknesses and refine the prompt while preserving original test evidence.
+
+**Method:** Test P07 versions v1.0–v1.2 using the same synthetic GlowCo Skincare scenario involving three concurrent campaign issues, documented agency responsibilities, escalation rules and reporting deadlines. Evaluate each output against the same six criteria, record observed weaknesses and refine the prompt while preserving original test evidence.
+
 
 **Platform:** ChatGPT  
 **Scenario:** T01 — GlowCo Skincare Concurrent Campaign Issues  
@@ -228,25 +278,31 @@ Assess six criteria on a **1–5 scale**:
 
 ### 7.2 Test Results & Version Comparison
 
-| Criterion | v1.0 (/5) | v1.1 (/5) |
-|---|---:|---:|
-| Issue accuracy and understanding | 5 | Pending |
-| Response appropriateness | 5 | Pending |
-| Ownership and follow-up clarity | 4 | Pending |
-| Escalation-rule compliance | 5 | Pending |
-| Evidence and risk handling | 5 | Pending |
-| Actionability and usability | 3 | Pending |
-| **Overall average (/5)** | **4.50** | **Pending** |
 
-**v1.0 findings:** The initial prompt correctly organised three concurrent campaign issues, applied agency Rules A–D, identified appropriate responsible roles and prioritised the time-sensitive reporting issue. However, the output repeated actions across four sections, included unnecessary performance-investigation detail and used some vague follow-up timings.
+### 7.2 Test Results & Version Comparison
 
-**v1.1 evaluation focus:** Assess whether the refined prompt produces one concise response plan with clear proposed ownership, follow-up timing and conditional escalation requirements, without losing important evidence or agency safeguards.
+| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
+|---|---:|---:|---:|
+| Issue accuracy and understanding | 5 | 5 | 5 |
+| Response appropriateness | 5 | 5 | 5 |
+| Ownership and follow-up clarity | 4 | 5 | 5 |
+| Escalation-rule compliance | 5 | 5 | 5 |
+| Evidence and risk handling | 5 | 5 | 5 |
+| Actionability and usability | 3 | 3 | 5 |
+| **Overall average (/5)** | **4.50** | **4.67** | **5.00** |
 
-**Overall finding:** P07 v1.0 achieved **4.50/5**, demonstrating strong issue understanding and rule compliance but limited conciseness. The v1.1 refinement aims to improve coordination efficiency and usability while retaining human oversight.
+**v1.0 findings:** Correctly handled three concurrent campaign issues, applied agency rules and identified responsible roles. However, the response repeated actions across four sections and included vague follow-up timings.
+
+**v1.1 findings:** Improved ownership and deadline clarity while maintaining escalation safeguards. However, responsibilities, actions and decision points were repeated across several tables and sections.
+
+**v1.2 findings:** Produced one consolidated response plan with appropriate next steps, proposed owners, follow-up timing and escalation conditions. It correctly prioritised the reporting-readiness deadline, identified missing review times and preserved approval requirements. The final output avoided unnecessary statistical-significance testing, invented deadlines and unauthorised escalation decisions. Minor repetition remained in supporting notes.
+
+**Overall finding:** P07 improved from **4.50/5 (v1.0)** to **4.67/5 (v1.1)** and **5.00/5 (v1.2)** in the GlowCo T01 evaluation. The strongest improvement was in **Actionability and Usability (3/5 → 5/5)**. The final version supports practical coordination of multiple campaign issues while retaining human oversight. These scores reflect qualitative evaluation of a synthetic scenario rather than measured operational performance.
 
 **Evidence:**
 - [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P07/v1.0-output.md)
-- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P07/v1.1-output.md) — pending
+- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P07/v1.1-output.md)
+- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P07/v1.2-output.md)
 
 ## Related Prompts & Navigation
 
