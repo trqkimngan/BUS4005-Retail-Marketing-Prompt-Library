@@ -2,16 +2,16 @@
 
 **Workflow:** WF04 — Client Reporting & Follow-Up  
 **Step:** 1 of 3 | **User:** Account Manager  
-**Current version:** v1.0 | **Status:** Initial Draft — Testing Pending  
+**Current version:** v1.1 | **Status:** Refinement — Testing Pending  
 **Updated:** 25 November 2026
 
 
-## 1. Prompt Text (Current Version: v1.0)
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based status reconciliation, rule-based prompting, conditional status definitions and controlled missing-information handling.
+## 1. Prompt Text (Current Version: v1.1)
 
+**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based status reconciliation, rule-based prompting, conditional status definitions and focused follow-up constraints.
 
-> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the relevant client information and action records.
+> Copy the prompt below into an AI tool and replace the placeholders with the relevant client information and action records.
 
 ```text
 Role:
@@ -22,7 +22,6 @@ Review the action register for [CLIENT_NAME]. Compare recorded statuses with doc
 
 Context:
 Assess action progress as of [REVIEW_DATE], using the supplied action register, supporting evidence and agency status definitions.
-
 Status Rules:
 - Where agency status definitions are supplied, preserve their categories and meanings. Do not introduce new status categories.
 - Where no definitions are supplied, assess progress using:
@@ -34,31 +33,29 @@ Status Rules:
 
 Expected Output:
 1. Action Follow-Up Review
-- Provide a concise table showing each action, recorded status, evidence-based assessment, owner, deadline and required follow-up.
-- Identify discrepancies between recorded statuses and supporting evidence without changing the original records.
-
+- Provide one concise table showing each action, recorded status, evidence-based assessment, owner, deadline and required follow-up.
+- Explain discrepancies briefly within the assessment column.
+- Use "None required" where no specific follow-up is necessary.
 2. Follow-Up Priorities
-- Briefly highlight overdue actions, unsupported completion claims and information requiring confirmation.
+- Briefly summarise only overdue actions, unsupported completion claims and missing information requiring confirmation.
+- Do not repeat every action or create a separate assessment table.
 
 Constraints:
-- Use only supplied records, evidence and status definitions.
-- Preserve action IDs, recorded statuses, owners and deadlines.
-- Where a recorded status is unsupported, explain the discrepancy and identify missing evidence.
+- Use only supplied records, evidence and status definitions; do not invent information or commitments.
+- Preserve original action IDs, statuses, owners and deadlines without modifying records or approving changes.
+- Explain unsupported or contradictory statuses using the available evidence, and identify what needs confirmation.
 - Use "NEEDS CONFIRMATION" when evidence is insufficient or contradictory; do not guess.
-- Do not identify an action as overdue without a confirmed deadline earlier than the review date.
-- Do not invent progress, responsibilities, deadlines or commitments.
-- Do not update records, reassign responsibilities or approve changes.
-- Avoid unnecessary follow-ups and repetition.
+- Flag overdue actions only when a confirmed deadline is earlier than the review date.
+- Recommend follow-ups only for identified issues; avoid routine monitoring, unnecessary repetition and duplicate recommendations.
 
-Tone:
-Professional, concise and evidence-based.
+Tone: Professional, concise and evidence-based.
 
 Action Register:
 [ACTION_REGISTER]
-
 Status Definitions (enter "None" if unavailable):
 [STATUS_DEFINITIONS]
 ```
+
 
 ### Placeholders and Input Requirements
 
@@ -149,12 +146,13 @@ P08 reconciles recorded action statuses against available evidence, helping Acco
 **Operational boundary:** P08 cannot independently confirm task completion, modify action registers, reassign owners, approve deadlines or communicate action updates to clients.
 
 
-
 ## 6. Version History & Audit Log
 
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial evidence-based reconciliation prompt with agency-defined statuses, fallback rules and discrepancy detection | Testing pending | To be documented after baseline testing |
+| **v1.0** | Initial evidence-based reconciliation prompt with agency-defined statuses, fallback rules and discrepancy detection | Correctly assessed eight actions and identified key discrepancies, but repeated findings and generated unnecessary follow-ups (4.33/5) | Accurate reconciliation requires more concise reporting and focused follow-ups |
+| **v1.1** | Consolidated discrepancy explanations and restricted follow-ups to actions requiring attention | Testing pending | To be evaluated after testing |
+
 
 ### v1.0 — Initial Draft
 
@@ -162,26 +160,90 @@ P08 reconciles recorded action statuses against available evidence, helping Acco
 
 **Purpose:** Develop a reusable prompt that compares recorded client action statuses with supporting evidence, identifies discrepancies and highlights necessary follow-ups without changing existing records.
 
-**Complete prompt:** See Section 1 — Prompt Text (Current Version: v1.0).
+**Complete prompt:** See the original v1.0 prompt preserved below.
 
-**Test:** T01 — GlowCo Skincare Action Follow-Up Reconciliation (planned).
+**Test:** T01 — GlowCo Skincare Action Follow-Up Reconciliation.
+
+**Observed result:** Correctly reviewed all eight actions, preserved recorded statuses, owners and deadlines, and identified the main issues: overdue actions A02 and A06, unsupported completion for A04 and a missing deadline for A07. However, the response repeated findings across the action table, assessment notes, follow-up priorities and overall summary. It also recommended unnecessary routine follow-ups for A03 and A05.
+
+**Lesson learned:** Evidence-based reconciliation accurately identifies discrepancies, but a more focused output structure is needed to reduce repetition and avoid unnecessary follow-up tasks.
+
+**Complete prompt (v1.0):**
+
+```text
+Role:
+You are an Account Operations Assistant at an Australian digital marketing agency.
+
+Action:
+Review the action register for [CLIENT_NAME]. Compare recorded statuses with documented progress, identify discrepancies and recommend necessary follow-ups.
+
+Context:
+Assess action progress as of [REVIEW_DATE], using the supplied action register, supporting evidence and agency status definitions.
+
+Status Rules:
+- Where agency status definitions are supplied, preserve their categories and meanings. Do not introduce new status categories.
+- Where no definitions are supplied, assess progress using:
+  - COMPLETED: Documented evidence confirms completion.
+  - ON_TRACK: The action remains open, its deadline has not passed and no delay is documented.
+  - OVERDUE: The action remains open and its confirmed deadline has passed.
+  - CANNOT_DETERMINE: Evidence is insufficient or contradictory, including an open action without a confirmed deadline.
+- Preserve the original recorded status regardless of the assessment.
+
+Expected Output:
+1. Action Follow-Up Review
+- Provide a concise table showing each action, recorded status, evidence-based assessment, owner, deadline and required follow-up.
+- Identify discrepancies between recorded statuses and supporting evidence without changing the original records.
+
+2. Follow-Up Priorities
+- Briefly highlight overdue actions, unsupported completion claims and information requiring confirmation.
+
+Constraints:
+- Use only supplied records, evidence and status definitions.
+- Preserve action IDs, recorded statuses, owners and deadlines.
+- Where a recorded status is unsupported, explain the discrepancy and identify missing evidence.
+- Use "NEEDS CONFIRMATION" when evidence is insufficient or contradictory; do not guess.
+- Do not identify an action as overdue without a confirmed deadline earlier than the review date.
+- Do not invent progress, responsibilities, deadlines or commitments.
+- Do not update records, reassign responsibilities or approve changes.
+- Avoid unnecessary follow-ups and repetition.
+
+Tone:
+Professional, concise and evidence-based.
+
+Action Register:
+[ACTION_REGISTER]
+
+Status Definitions (enter "None" if unavailable):
+[STATUS_DEFINITIONS]
+```
+
+
+### v1.1 — Focused Reconciliation & Follow-Up Refinement
+
+**Date:** 25 November 2026
+
+**Reason for revision:** The v1.0 output correctly identified action discrepancies but repeated findings across several sections and recommended routine monitoring tasks for actions without documented problems.
+
+**Changes from v1.0:** Required discrepancy explanations within the main assessment table, restricted follow-up priorities to outstanding issues and introduced "None required" for actions without a specific follow-up need.
+
+**Complete prompt:** See Section 1 — Prompt Text (Current Version: v1.1).
+
+**Test:** T01 — GlowCo Skincare Action Follow-Up Reconciliation, using the same dataset as v1.0.
 
 **Observed result:** Testing pending.
 
 **Lesson learned:** To be documented after testing.
 
-**Planned refinement:** If the initial test reveals difficulties interpreting agency status definitions or identifying discrepancies, evaluate whether a small number of few-shot examples improves accuracy.
-
 
 ## 7. Iteration & Testing Evidence
 
-### 7.1 Testing Method & Evaluation Criteria
 
-**Method:** Test P08 using a synthetic GlowCo Skincare action register containing supported statuses, unsupported completion claims, overdue actions and missing or contradictory evidence. Compare outputs against predefined expected findings and evaluate portability across different agency status systems.
+**Method:** Test P08 versions v1.0 and v1.1 using the same synthetic GlowCo Skincare action register containing supported statuses, unsupported completion claims, overdue actions and missing evidence. Compare outputs against predefined expected findings, evaluate both versions against the same six criteria and document whether the refinement improves conciseness and follow-up relevance without reducing reconciliation accuracy.
 
 **Platform:** ChatGPT  
 **Scenario:** T01 — GlowCo Skincare Action Follow-Up Reconciliation  
-**Inputs:** Synthetic action register and expected findings — to be prepared.
+**Inputs:** [P08 Action Follow-Up Test Data](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF04-client-reporting-followup/action-followup-data.md)
+
 
 Assess six criteria on a **1–5 scale**:
 
@@ -202,23 +264,29 @@ Assess six criteria on a **1–5 scale**:
 - Record preservation: Original statuses, owners and deadlines retained without alteration.
 - Missing-information handling: Correct use of NEEDS CONFIRMATION for predefined uncertain cases.
 
+
 ### 7.2 Test Results & Version Comparison
 
-| Criterion | v1.0 (/5) |
-|---|---:|
-| Record accuracy | Pending |
-| Status reconciliation | Pending |
-| Discrepancy detection | Pending |
-| Deadline and missing-data handling | Pending |
-| Follow-up relevance | Pending |
-| Actionability and usability | Pending |
-| **Overall average (/5)** | **Pending** |
+| Criterion | v1.0 (/5) | v1.1 (/5) |
+|---|---:|---:|
+| Record accuracy | 5 | Pending |
+| Status reconciliation | 4 | Pending |
+| Discrepancy detection | 5 | Pending |
+| Deadline and missing-data handling | 5 | Pending |
+| Follow-up relevance | 4 | Pending |
+| Actionability and usability | 3 | Pending |
+| **Overall average (/5)** | **4.33** | **Pending** |
 
-**v1.0 findings:** Testing pending.
+**v1.0 findings:** The initial prompt correctly assessed all eight actions and preserved the original register information. It identified overdue actions A02 and A06, unsupported completion for A04 and the missing deadline for A07. However, the output repeated findings across multiple sections, included unnecessary routine follow-ups and duplicated some outstanding actions in its priority summary.
 
-**Overall finding:** To be documented following baseline evaluation.
+**v1.1 evaluation focus:** Assess whether the refined prompt produces one concise action-review table, explains discrepancies without separate repeated assessments and limits follow-up recommendations to genuine issues.
 
-**Evidence:** Test inputs, answer keys and generated outputs will be linked after testing.
+**Overall finding:** P08 v1.0 achieved **4.33/5**, demonstrating strong evidence-based reconciliation and discrepancy detection but weaker conciseness and follow-up prioritisation. The v1.1 refinement aims to improve operational usability while preserving accurate records and appropriate missing-information safeguards.
+
+**Evidence:**
+- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P08/v1.0-output.md)
+- v1.1 ChatGPT output — testing pending
+
 
 ### 7.3 Additional Validation (Planned)
 
