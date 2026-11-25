@@ -2,8 +2,9 @@
 
 **Workflow:** WF03 — Campaign Monitoring & Issue Response  
 **Step:** 1 of 3 | **User:** Marketing Analyst  
-**Current version:** v1.3 | **Status:** Final — baseline tested  
+**Current version:** v1.3 | **Status:** Final — baseline and additional tests completed  
 **Updated:** 25 November 2026
+
 
 ## 1. Prompt Text (Current Version: v1.3)
 
@@ -358,14 +359,10 @@ Known Data Limitations: [DATA_LIMITATIONS]
 ### 7.1 Testing Method & Evaluation Criteria
 
 
-**Method:** Iterative testing used the same synthetic GlowCo Skincare validation findings (T01) across v1.0–v1.3. Each output was assessed for readiness classification, evidence accuracy, issue identification, actionable follow-up and reporting safeguards.
-
-
+**Method:** Iterative testing used the same synthetic GlowCo Skincare validation findings (T01) across v1.0–v1.3. The final v1.3 prompt was additionally tested using a Harper & Co cross-client contamination scenario (T02) to assess reporting safeguards and readiness classification.
 
 **Platform:** ChatGPT  
 **Scenario:** T01 — GlowCo Skincare Campaign Data Readiness Review  
-**Inputs:** [P05 Campaign Data Quality & Readiness Test Data](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF03-campaign-monitoring/data-readiness-data.md)
-
 
 Assess six criteria on a **1–5 scale**:
 
@@ -402,7 +399,8 @@ Assess six criteria on a **1–5 scale**:
 
 **v1.3 findings:** Correctly classified all four metrics, identified two distinct data issues and provided focused revalidation actions. The concise Overall Assessment clearly identified which metrics could proceed and which must be withheld.
 
-**Overall finding:** P05 improved from **4.50/5 (v1.0)** to **5.00/5 (v1.3)** on the GlowCo baseline. The refinements improved issue consolidation, practical follow-up and reporting readiness communication while maintaining evidence accuracy and human oversight. The final score reflects T01 only; cross-client contamination has not yet been validated.
+**Overall finding:** P05 improved from **4.50/5 (v1.0)** to **5.00/5 (v1.3)** on the GlowCo baseline. The refinements improved issue consolidation, practical follow-up and reporting readiness communication. Additional testing confirmed that v1.3 correctly handles cross-client contamination and distinguishes affected from independently validated metrics.
+
 
 **Evidence:**
 - [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P05/v1.0-output.md)
@@ -410,6 +408,19 @@ Assess six criteria on a **1–5 scale**:
 - [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P05/v1.2-output.md)
 - [v1.3 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P05/v1.3-output.md)
 
+
+### 7.3 Additional Validation
+
+| Test | Focus | Result | Key Finding |
+|---|---|---|---|
+| T02 — Harper & Co Cross-Client Data Contamination | Data integrity and reporting safeguards | Pass | Correctly withheld contaminated Ad Spend while preserving independently validated Clicks |
+
+**T02 findings:** The output correctly identified the failed VR-07 cross-client validation and classified Ad Spend as Not Ready, Clicks as Ready, and Purchases and ROAS as Unverified. It withheld the unreliable AUD $73,608 spend figure, identified the outstanding validation requirements and recommended correcting and revalidating affected data without inventing a corrected total.
+
+**Validation conclusion:** P05 v1.3 successfully interpreted the supplied cross-client validation findings and maintained appropriate reporting restrictions. The Marketing Analyst remains responsible for confirming readiness before verified metrics proceed to performance analysis.
+
+**Evidence:**
+- [v1.3 Additional Test Output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P05/v1.3-additional-tests-output.md)
 
 ## Related Prompts & Navigation
 - **Next:** [P06 — Campaign Performance & Anomaly Interpreter](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/03-campaign-monitoring/P06-performance-interpreter.md)
