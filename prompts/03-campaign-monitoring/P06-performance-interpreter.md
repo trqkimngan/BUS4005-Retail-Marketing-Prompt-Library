@@ -7,7 +7,7 @@
 
 
 
-## 1. Prompt Text (Current Version: v1.1)
+## 1. Prompt Text (Current Version: v1.2)
 
 **Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based performance interpretation, prioritised investigations and focused issue handover.
 
