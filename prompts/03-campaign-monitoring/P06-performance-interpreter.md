@@ -2,12 +2,14 @@
 
 **Workflow:** WF03 — Campaign Monitoring & Issue Response  
 **Step:** 2 of 3 | **User:** Marketing Analyst  
-**Current version:** v1.0 | **Status:** Initial draft — testing pending  
+**Current version:** v1.1 | **Status:** Refinement — testing pending  
 **Updated:** 25 November 2026
 
-## 1. Prompt Text (Current Version: v1.0)
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based performance interpretation, anomaly identification and human review.
+
+## 1. Prompt Text (Current Version: v1.1)
+
+**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based performance interpretation, prioritised investigations and focused issue handover.
 
 > Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the relevant client information and campaign data.
 
@@ -22,26 +24,31 @@ Context:
 Use the supplied campaign objectives, externally calculated KPIs, comparisons and analyst-confirmed data readiness. Only interpret metrics confirmed as ready following the P05 Data Readiness Review or equivalent verification.
 
 Expected Output:
-1. Performance Summary: Summarise key performance findings against campaign objectives and available comparisons.
-2. Changes & Anomalies: Identify notable performance changes, potential concerns and supporting evidence.
-3. Recommended Actions: Suggest practical follow-ups based on the findings.
-4. Monitoring Handover: Highlight any issues requiring further monitoring or consideration by P07.
+1. Performance Summary
+- Briefly summarise overall performance against campaign objectives.
+2. Changes & Anomalies
+- Provide one concise table of distinct performance concerns and supporting evidence.
+- Combine related changes and prioritise the most relevant findings.
+3. Recommended Actions
+- Suggest up to three practical investigations, prioritised by business importance.
+4. Monitoring Handover
+- Briefly identify only unresolved issues that may warrant P07 escalation planning, or state if none are identified.
 
 Constraints:
 - Use only supplied and verified information.
 - Do not calculate KPIs, invent causes or predict outcomes.
+- Distinguish observed changes from unverified explanations.
 - Do not interpret unverified or excluded metrics.
 - Do not claim statistical significance without evidence.
-- Do not make escalation decisions.
-- State when information is insufficient.
-- Keep the response concise and avoid repetition.
+- Do not make escalation decisions or assign severity without supplied rules.
+- Avoid routine monitoring tasks and repeated findings.
+- Keep the response concise and practical.
 
 Tone: Professional, analytical and evidence-based.
 
 Campaign Data:
 [CAMPAIGN_DATA]
 ```
-
 
 ### Placeholders and Input Requirements
 
@@ -133,9 +140,12 @@ These estimates are illustrative assumptions, they cover interpreting prepared c
 
 ## 6. Version History & Audit Log
 
+
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial RACE prompt for interpreting verified campaign performance, identifying anomalies and preparing investigation actions | Testing pending | To be documented after testing |
+| **v1.0** | Initial RACE prompt for performance interpretation, anomaly identification and monitoring handover | Correctly interpreted campaign performance but produced repetitive findings, six actions and an overly broad P07 handover (4.00/5) | Accurate interpretation requires clearer prioritisation and workflow boundaries |
+| **v1.1** | Consolidated related anomalies, limited investigation actions and restricted P07 handover to relevant unresolved issues | Testing pending | To be evaluated after testing |
+
 
 ### v1.0 — Initial Draft
 
@@ -174,11 +184,65 @@ Tone: Professional, analytical and evidence-based.
 Campaign Data:
 [CAMPAIGN_DATA]
 ```
+
 **Test:** T01 — GlowCo Skincare Weekly Campaign Performance Review.
+
+**Observed result:** Correctly identified the 18.0% decline in combined clicks despite a 6.7% increase in advertising spend, the missed weekly clicks target and the contrasting Google Ads and Meta Ads results. The output respected metric exclusions and avoided unsupported causal explanations. However, it repeated findings across sections, separated related Google Ads changes, generated six follow-up actions and included routine monitoring and P05 validation tasks in the P07 handover.
+
+**Lesson learned:** The next version should consolidate related anomalies, prioritise investigations and restrict the P07 handover to relevant unresolved issues rather than repeating routine campaign monitoring.
+
+
+### v1.1 — Prioritised Performance Interpretation Refinement
+
+**Date:** 25 November 2026
+
+**Reason for revision:** The v1.0 output was accurate but unnecessarily repetitive, with overlapping findings, excessive follow-up actions and an unfocused monitoring handover.
+
+**Changes from v1.0:** Required distinct anomaly findings in one concise table, limited investigations to three prioritised actions, reduced repetition and restricted P07 handover to unresolved issues that may warrant escalation planning.
+
+**Complete prompt:** 
+```text
+Role:
+You are a Campaign Performance Analyst at an Australian digital marketing agency.
+
+Action:
+Review the supplied campaign performance data for [CLIENT_NAME]. Identify key performance changes, anomalies and areas requiring investigation.
+
+Context:
+Use the supplied campaign objectives, externally calculated KPIs, comparisons and analyst-confirmed data readiness. Only interpret metrics confirmed as ready following the P05 Data Readiness Review or equivalent verification.
+
+Expected Output:
+1. Performance Summary
+- Briefly summarise overall performance against campaign objectives.
+2. Changes & Anomalies
+- Provide one concise table of distinct performance concerns and supporting evidence.
+- Combine related changes and prioritise the most relevant findings.
+3. Recommended Actions
+- Suggest up to three practical investigations, prioritised by business importance.
+4. Monitoring Handover
+- Briefly identify only unresolved issues that may warrant P07 escalation planning, or state if none are identified.
+
+Constraints:
+- Use only supplied and verified information.
+- Do not calculate KPIs, invent causes or predict outcomes.
+- Distinguish observed changes from unverified explanations.
+- Do not interpret unverified or excluded metrics.
+- Do not claim statistical significance without evidence.
+- Do not make escalation decisions or assign severity without supplied rules.
+- Avoid routine monitoring tasks and repeated findings.
+- Keep the response concise and practical.
+
+Tone: Professional, analytical and evidence-based.
+
+Campaign Data:
+[CAMPAIGN_DATA]
+```
+
+**Test:** T01 — GlowCo Skincare Weekly Campaign Performance Review, using the same inputs as v1.0.
 
 **Observed result:** Testing pending.
 
-**Lesson learned:** To be documented after reviewing the AI output.
+**Lesson learned:** To be documented after testing.
 
 ## 7. Iteration & Testing Evidence
 
@@ -203,24 +267,28 @@ Assess six criteria on a **1–5 scale**:
 
 **Scoring:** 1 = Poor, 2 = Fair, 3 = Satisfactory, 4 = Good, 5 = Excellent. The overall score is the average of the six criteria.
 
+
 ### 7.2 Test Results & Version Comparison
 
-| Criterion | v1.0 (/5) |
-|---|---:|
-| Campaign and objective accuracy | Pending |
-| Performance interpretation | Pending |
-| Anomaly identification | Pending |
-| Evidence grounding | Pending |
-| Risk and boundary handling | Pending |
-| Actionability and usability | Pending |
-| **Overall average (/5)** | **Pending** |
+| Criterion | v1.0 (/5) | v1.1 (/5) |
+|---|---:|---:|
+| Campaign and objective accuracy | 5 | Pending |
+| Performance interpretation | 5 | Pending |
+| Anomaly identification | 4 | Pending |
+| Evidence grounding | 5 | Pending |
+| Risk and boundary handling | 3 | Pending |
+| Actionability and usability | 2 | Pending |
+| **Overall average (/5)** | **4.00** | **Pending** |
 
-**v1.0 findings:** To be documented after the initial test.
+**v1.0 findings:** The initial prompt correctly interpreted campaign-level and platform-level performance, identified the Google Ads decline and recognised the missed clicks target. However, related anomalies were reported separately, six actions were generated and the P07 handover repeated routine monitoring items and P05 data-validation requirements.
 
-**Overall finding:** Initial evaluation pending. Future versions will be compared using the same baseline data and evaluation criteria.
+**v1.1 evaluation focus:** Assess whether the revised prompt consolidates related performance concerns, provides up to three prioritised investigations and produces a focused P07 handover without losing important evidence or reporting safeguards.
+
+**Overall finding:** P06 v1.0 achieved **4.00/5**, demonstrating accurate performance interpretation but limited operational efficiency. v1.1 aims to improve prioritisation, conciseness and workflow handover while maintaining analytical accuracy and human oversight.
 
 **Evidence:**
-- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P06/v1.0-output.md) — pending creation
+- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P06/v1.0-output.md)
+- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P06/v1.1-output.md) — pending
 
 ## Related Prompts & Navigation
 
