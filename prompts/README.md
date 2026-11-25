@@ -11,9 +11,9 @@ This folder contains **10 reusable AI prompts across four digital marketing agen
 | [P02 — Kick-Off Planner](01-client-onboarding/P02-kickoff-planner.md) | WF01 | v1.2 | Final — baseline and additional tests completed |
 | [P03 — Campaign KPI & Measurement Readiness Checker](02-campaign-planning/P03-kpi-alignment.md) | WF02 | v1.3 | Final — baseline tested |
 | [P04 — Campaign Change & Budget Impact Reviewer](02-campaign-planning/P04-budget-impact-planner.md) | WF02 | v1.2 | Final — baseline and additional tests completed |
-| [P05 — Data Readiness Reviewer](03-campaign-monitoring/P05-data-readiness-reviewer.md) | WF03 | — | Not started |
-| [P06 — Performance Interpreter](03-campaign-monitoring/P06-performance-interpreter.md) | WF03 | — | Not started |
-| [P07 — Issue Escalation Planner](03-campaign-monitoring/P07-issue-escalation-planner.md) | WF03 | — | Not started |
+| [P05 — Campaign Data Quality & Readiness Reviewer](03-campaign-monitoring/P05-data-readiness-reviewer.md) | WF03 | v1.3 | Final — baseline and additional tests completed |
+| [P06 — Campaign Performance & Anomaly Interpreter](03-campaign-monitoring/P06-performance-interpreter.md) | WF03 | v1.3 | Final — baseline tested |
+| [P07 — Campaign Issue Response & Escalation Planner](03-campaign-monitoring/P07-issue-escalation-planner.md) | WF03 | v1.2 | Final — baseline tested |
 | [P08 — Action Follow-Up Reviewer](04-client-reporting-followup/P08-action-followup-reviewer.md) | WF04 | — | Not started |
 | [P09 — Client Report Generator](04-client-reporting-followup/P09-client-report-generator.md) | WF04 | — | Not started |
 | [P10 — Report Compliance Reviewer](04-client-reporting-followup/P10-report-compliance-reviewer.md) | WF04 | — | Not started |
@@ -40,6 +40,19 @@ This table summarises key revisions and outcomes. Refer to each individual promp
 | P04 — v1.0 | Initial campaign change and impact review | 4.17/5; accurate budgets but repetitive actions and approval ambiguity |
 | P04 — v1.1 | Prioritised follow-ups and clarified approval requirements | 4.33/5; more concise but some repetition and operational ambiguity remained |
 | **P04 — v1.2 (Final)** | Clarified impact status, approvals and implementation boundaries | 5.00/5 on baseline; passed T02 and T03 with minor limitations identified |
+
+| P05 — v1.0 | Initial RACE prompt for data-readiness assessment | 4.50/5; correct classifications but repeated issues and overlapping actions |
+| P05 — v1.1 | Consolidated unresolved issues and limited follow-ups | 4.67/5; reduced duplication but lost practical revalidation details |
+| P05 — v1.2 | Added reporting implications, revalidation and overall readiness assessment | 4.83/5; improved actionability but included repetition, unnecessary actions and unsupported approval wording |
+| **P05 — v1.3 (Final)** | Focused follow-ups on unresolved issues and clarified reporting boundaries | **5.00/5** on baseline; passed additional cross-client contamination test while preserving independently validated metrics |
+| P06 — v1.0 | Initial RACE prompt for performance interpretation and anomaly detection | 4.00/5; accurate findings but six actions, repetition and an unfocused handover |
+| P06 — v1.1 | Consolidated anomalies and prioritised investigations | 4.50/5; reduced actions to three but retained broad investigations and repetition |
+| P06 — v1.2 | Simplified standalone interpretation and strengthened accuracy constraints | 4.83/5; accurate insights but three investigations partially overlapped |
+| **P06 — v1.3 (Final)** | Prioritised high-value investigations with specific checks and objectives | **5.00/5** on baseline; produced two focused investigations without unsupported conclusions |
+| P07 — v1.0 | Initial RACE prompt for issue-response and escalation planning | 4.50/5; correct handling of three issues but repetitive actions and vague timing |
+| P07 — v1.1 | Clarified ownership, follow-up timing and escalation conditions | 4.67/5; improved coordination but repeated responsibilities and decisions across sections |
+| **P07 — v1.2 (Final)** | Consolidated issue actions and restricted unnecessary analysis | **5.00/5** on baseline; produced an actionable plan with clear ownership, deadlines and escalation safeguards |
+
 
 
 ### Evidence Organisation
