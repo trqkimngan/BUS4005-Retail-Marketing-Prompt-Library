@@ -4,76 +4,89 @@
 **Trigger:** Scheduled reporting period or campaign closure  
 **Workflow owner:** Account Manager  
 **Workflow type:** Recurring and event-triggered  
-**Prompts in this workflow:** P08, P09, P10
+**Prompts in this workflow:** P08, P09, P10  
+**Last updated:** 25 November 2026
+
+
 
 ## 1. Section Purpose
 
-This workflow standardises client reporting by reviewing previous commitments, drafting evidence-based performance reports and checking reports before delivery.
+This workflow supports client reporting through three activities: reviewing documented action progress, drafting evidence-based campaign reports and checking report accuracy and compliance before delivery.
 
-For the illustrative agency, **12 clients receiving monthly reports** at **60 minutes of preparation per report** represent approximately **144 hours annually** (scenario assumptions).
-
+For the illustrative agency, **12 clients receiving monthly reports** at **60 minutes of preparation per report** represent approximately **144 hours of reporting preparation annually**. 
 The workflow addresses three challenges:
 
-- **Weak action follow-up:** Previous recommendations may be reported as completed without sufficient evidence.
-- **Repetitive reporting:** Staff repeatedly convert verified campaign data into client-specific reports.
-- **Reporting errors:** Drafts may contain unsupported explanations, inaccurate statements or non-compliant content.
+- **Weak action follow-up:** Previous commitments may be incorrectly classified as completed, overdue or on track without sufficient evidence.
+- **Repetitive reporting:** Account Managers repeatedly convert verified campaign findings and action updates into client-facing reports.
+- **Reporting errors:** Drafts may contain unsupported claims, omitted disclosures, prohibited metrics or cross-client information.
 
-**Expected outcome:** A reviewed action-status register and a client-specific performance report supported by verified evidence and approved for delivery.
+**Expected outcome:** An evidence-based action-status review, a client-specific draft report and a documented quality review identifying any corrections required before human approval.
+
+
 
 ## 2. Prompt Chain Diagram
 
 ```text
-     Reporting period / campaign closure
-                    │
-                    ▼
-  ┌──────────────────────────────────┐
-  │ P08 — Prior-Period Action        │
-  │       Follow-Up Reviewer         │
-  └──────────────────────────────────┘
-                    │
-                    ▼
-      Account Manager Verifies
-             Action Statuses
-                    │
-                    ▼
-  ┌──────────────────────────────────┐
-  │ P09 — Client Performance         │
-  │       Report Generator           │
-  └──────────────────────────────────┘
-                    │
-                    ▼
-  ┌──────────────────────────────────┐
-  │ P10 — Report Evidence            │
-  │       & Compliance Reviewer      │
-  └──────────────────────────────────┘
-                    │
-                    ▼
-      Account Manager Final Review
-              & Client Delivery
+       Client Reporting Cycle
+                 |
+                 v
+     Verified Reporting Data
+       & Action Register
+                 |
+                 v
+ +----------------------------------+
+ | P08 — Action Follow-Up           |
+ |       Reviewer                   |
+ +----------------------------------+
+                 |
+                 v
+     Account Manager Verifies
+          Action Statuses
+                 |
+                 v
+ +----------------------------------+
+ | P09 — Client Report              |
+ |       Generator                  |
+ +----------------------------------+
+                 |
+                 v
+ +----------------------------------+
+ | P10 — Report Evidence            |
+ |       & Compliance Reviewer      |
+ +----------------------------------+
+                 |
+                 v
+       Account Manager Reviews
+         & Approves Delivery
 ```
 
-**Prompt chaining:** P08 reviews previous actions against documented evidence. P09 combines verified action statuses, approved performance findings and client-specific reporting requirements into a draft report. P10 checks the draft against source evidence and applicable requirements.
+**Prompt chaining:** P08 classifies documented action statuses using defined rules. P09 drafts a client-facing report from verified campaign results, reviewed action updates and client-specific reporting requirements. P10 checks individual claims, required report content and documented exceptions against the supplied evidence.
 
-**Review requirement:** Issues identified by P10 must be resolved and affected content rechecked before the Account Manager approves delivery.
+**Workflow flexibility:** Each prompt can operate independently when equivalent information is supplied. Missing or unverified information must not be treated as confirmed, and identified reporting defects must be corrected and rechecked before delivery.
+
+**Human oversight:** The Account Manager verifies action progress, reviews the report and approves its release. AI does not approve client communications or execute reporting decisions.
+
 
 ## 3. Human-in-the-Loop Points
 
 | Step | Responsible Role | Human Action Required |
 |---|---|---|
-| Reporting inputs | Marketing Analyst | Confirms the accuracy and readiness of reporting data |
-| P08 output | Account Manager | Verifies action statuses, overdue items and deviations |
-| P09 output | Account Manager | Reviews the report narrative, client requirements and recommendations |
-| P10 output | Account Manager | Resolves flagged errors, unsupported statements and confidentiality concerns |
-| Final report | Account Manager | Approves and delivers the client-facing report |
+| Reporting inputs | Marketing Analyst | Confirms reporting data, metric readiness and documented limitations |
+| P08 output | Account Manager | Verifies action classifications, deadlines and missing progress evidence |
+| P09 output | Account Manager | Reviews the draft narrative, reported figures, action updates and client requirements |
+| P10 output | Account Manager | Resolves inaccurate or unsupported claims, missing requirements, undisclosed limitations and confidentiality concerns |
+| Final report | Account Manager | Approves and delivers the client-facing report after required corrections |
 
-**Approval boundary:** AI assists with status assessment, drafting and checking but cannot certify compliance, invent evidence, send reports or approve client-facing communication independently.
+**Approval boundary:** AI supports action-status classification, report drafting and quality review. It cannot independently verify source evidence, certify compliance, approve client commitments or deliver reports without authorised human review.
+
 
 ## 4. Prompts
 
-| File | Prompt | Main Output | Status |
-|---|---|---|---|
-| [P08-action-followup-reviewer.md](../prompts/04-client-reporting-followup/P08-action-followup-reviewer.md) | Prior-Period Action Follow-Up Reviewer | Evidence-based action statuses, overdue flags and deviations | Not started |
-| [P09-client-report-generator.md](../prompts/04-client-reporting-followup/P09-client-report-generator.md) | Client Performance Report Generator | Draft client-specific performance report | Not started |
-| [P10-report-compliance-reviewer.md](../prompts/04-client-reporting-followup/P10-report-compliance-reviewer.md) | Report Evidence & Compliance Reviewer | Evidence and compliance issue register with proposed corrections | Not started |
+| File | Prompt | Main Output | Primary Strategy | Status |
+|---|---|---|---|---|
+| [P08-action-followup-reviewer.md](../prompts/04-client-reporting-followup/P08-action-followup-reviewer.md) | Action Follow-Up Reviewer | Classified action statuses, supporting evidence and required follow-ups | Rule-based classification | Not started |
+| [P09-client-report-generator.md](../prompts/04-client-reporting-followup/P09-client-report-generator.md) | Client Report Generator | Evidence-grounded, client-facing campaign report | Grounded generation; self-checking to be tested | Not started |
+| [P10-report-compliance-reviewer.md](../prompts/04-client-reporting-followup/P10-report-compliance-reviewer.md) | Report Evidence & Compliance Reviewer | Claim-level audit, requirement and exception checks, and release recommendation | Controlled verdicts, counterfactual reasoning and override rules | Not started |
 
-**Test inputs:** Synthetic prior-period action registers, follow-up evidence, verified reporting packs, client-specific reporting requirements and draft reports, maintained in `test-data/`.
+**Test inputs:** Synthetic prior-period action registers, supporting progress evidence, verified campaign reporting briefs, client-specific reporting requirements, exception registers and draft reports maintained in `test-data/WF04-client-reporting-followup/`.
+
