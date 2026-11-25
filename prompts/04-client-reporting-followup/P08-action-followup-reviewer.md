@@ -2,14 +2,15 @@
 
 **Workflow:** WF04 — Client Reporting & Follow-Up  
 **Step:** 1 of 3 | **User:** Account Manager  
-**Current version:** v1.2 | **Status:** Final Refinement — Testing Pending  
+**Current version:** v1.2 | **Status:** Final Version — T01 Tested  
 **Updated:** 26 November 2026
+
 
 
 
 ## 1. Prompt Text (Current Version: v1.2)
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based status reconciliation, rule-based prompting, conditional status definitions and focused follow-up constraints.
+**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based status reconciliation, rule-based prompting, conditional status definitions and controlled follow-up constraints.
 
 > Copy the prompt below into an AI tool and replace the placeholders with the relevant client information and action records.
 
@@ -22,34 +23,35 @@ Review the action register for [CLIENT_NAME]. Compare recorded statuses with doc
 
 Context:
 Assess action progress as of [REVIEW_DATE], using the supplied action register, supporting evidence and agency status definitions.
-
 Status Rules:
-- Preserve the agency's recorded status categories and their meanings where supplied. Do not introduce new agency status categories.
-- Use evidence-based assessment labels separately from the recorded statuses.
-- Where no status definitions are supplied, use these default assessment labels:
-  - COMPLETED: Documented evidence confirms completion.
+- Preserve the agency's recorded status categories and their meanings where supplied. Do not introduce or replace agency status categories.
+- Keep recorded statuses separate from AI assessments.
+- Use these evidence-based assessment labels regardless of the agency's status system:
+  - COMPLETED: Documented evidence confirms the action is finished.
   - ON_TRACK: The action remains open, its deadline has not passed and no delay is documented.
-  - OVERDUE: The action remains open and its confirmed deadline has passed.
+  - OVERDUE: The action remains open and its confirmed deadline is earlier than the review date.
   - CANNOT_DETERMINE: Evidence is insufficient or contradictory, including an open action without a confirmed deadline.
-- Preserve the original recorded status regardless of the assessment.
+- Where no agency status definitions are supplied, apply the same assessment rules without assuming the meaning of undefined recorded statuses.
+- Preserve the original recorded status regardless of the AI assessment.
 
 Expected Output:
 1. Action Follow-Up Review
-- Provide one concise table showing each action, recorded status, evidence-based assessment, owner, deadline and required follow-up.
-- Explain discrepancies briefly within the assessment column, distinguishing the AI assessment from the agency's recorded status.
+- Provide one concise table showing each action ID, action, recorded status, AI assessment, owner, deadline and required follow-up.
+- Explain discrepancies briefly within the AI assessment column.
 - Use "None required" where no specific follow-up is necessary.
 2. Follow-Up Priorities
-- Briefly summarise only overdue actions, unsupported completion claims and missing information requiring confirmation.
-- End with a short summary identifying actions requiring attention and those without identified issues.
+- Briefly summarise overdue actions, unsupported completion claims and missing information requiring confirmation.
+- End with a short summary identifying the unique action IDs requiring attention and those without identified issues. Ensure the counts match the listed IDs.
 - Do not repeat every action or create a separate assessment table.
 
 Constraints:
 - Use only supplied records, evidence and status definitions; do not invent information or commitments.
 - Preserve original action IDs, statuses, owners and deadlines without modifying records or approving changes.
-- Explain unsupported or contradictory statuses using the available evidence, and identify what needs confirmation.
-- Use "NEEDS CONFIRMATION" when evidence is insufficient or contradictory; do not guess.
+- Explain unsupported or contradictory statuses using available evidence and identify what needs confirmation.
+- Use "NEEDS CONFIRMATION" in the follow-up column when evidence is insufficient or contradictory; do not guess. This is a review flag, not an agency status.
 - Flag overdue actions only when a confirmed deadline is earlier than the review date.
-- Recommend follow-ups only for identified issues; avoid routine monitoring, unnecessary repetition and duplicate recommendations.
+- Recommend follow-ups only for identified issues; avoid routine monitoring, repetition and duplicate recommendations.
+- Count each action only once in the overall summary, even if it has multiple issues.
 
 Tone: Professional, concise and evidence-based.
 
@@ -71,8 +73,9 @@ Status Definitions (enter "None" if unavailable):
 
 **Input guidance:** Supply the action register as a table or structured list, including recorded statuses, deadlines and available progress evidence. Provide the agency's existing status definitions where available. If none exist, enter `None`. Missing or contradictory information should remain visible rather than being filled with assumptions.
 
-**Status handling:** Recorded statuses represent the agency's existing records; evidence-based assessments are separate AI review findings, not replacement status categories. Default assessment labels are used when agency definitions are unavailable. The original records remain unchanged.
+**Status handling:** Recorded statuses represent the agency's existing records, while AI assessment labels describe independent evidence-based findings. These labels do not replace agency statuses. "NEEDS CONFIRMATION" is a follow-up flag rather than a status category.
 
+P08 is **standalone**: complete outputs from previous workflows are not required. A documented action register with supporting evidence is the main input.
 
 
 ## 2. Intended Workflow or Task
@@ -153,8 +156,8 @@ P08 reconciles recorded action statuses against available evidence, helping Acco
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
 | **v1.0** | Initial evidence-based reconciliation prompt with agency-defined statuses, fallback rules and discrepancy detection | Correctly assessed eight actions, but repeated findings and generated unnecessary follow-ups (4.33/5) | Accurate reconciliation requires concise reporting and focused follow-ups |
-| **v1.1** | Consolidated discrepancy explanations and restricted follow-ups to identified issues | Improved to 4.67/5; retained all key findings, eliminated unnecessary follow-ups and reduced repetition | Targeted output constraints improved usability without reducing reconciliation accuracy |
-| **v1.2** | Clarified the separation of recorded statuses and AI assessments; refined the overall summary | Testing pending | To be evaluated after testing |
+| **v1.1** | Consolidated discrepancy explanations and restricted follow-ups to identified issues | Improved to 4.67/5; maintained accurate findings while reducing repetition and unnecessary follow-ups | Targeted output constraints improved usability without reducing reconciliation accuracy |
+| **v1.2** | Separated recorded statuses from AI assessments, standardised assessment labels and introduced unique-action counting rules | Achieved 5.00/5 in the final T01 evaluation; accurately identified all four actions requiring attention | Explicit assessment terminology and counting constraints improved reporting clarity and consistency |
 
 
 ### v1.0 — Initial Draft
@@ -287,25 +290,82 @@ Status Definitions (enter "None" if unavailable):
 **Lesson learned:** Focused output constraints improved operational usability without reducing accuracy. Clearer terminology and summary rules may further improve communication.
 
 
+
 ### v1.2 — Status Clarity & Summary Refinement
 
-**Date:** 25 November 2026
+**Date:** 26 November 2026
 
-**Reason for revision:** The v1.1 output achieved strong reconciliation accuracy but retained minor ambiguity between agency-recorded statuses and AI assessment labels. Its overall summary could also distinguish outstanding issues more clearly.
+**Reason for revision:** The v1.1 output maintained accurate reconciliation but retained some ambiguity between agency-recorded statuses and AI assessment labels. Its summary also needed clearer separation of actions requiring attention from those without identified issues.
 
 **Changes from v1.1:**
-- Explicitly separated original agency status categories from AI-generated evidence assessments.
-- Clarified that assessment labels do not replace agency statuses.
-- Required a short final summary distinguishing actions requiring attention from those without identified issues.
-- Retained existing evidence-grounding, deadline and follow-up constraints.
+- Explicitly separated original agency statuses from AI-generated evidence assessments.
+- Standardised AI assessment labels regardless of the agency's status system.
+- Clarified that "NEEDS CONFIRMATION" is a follow-up flag, not an agency status.
+- Introduced unique-action counting rules to improve summary consistency.
+- Retained evidence grounding, deadline verification and focused follow-up constraints.
 
-**Complete prompt:** See Section 1 — Prompt Text (Current Version: v1.2).
+**Complete prompt:** 
+```text
+Role:
+You are an Account Operations Assistant at an Australian digital marketing agency.
+
+Action:
+Review the action register for [CLIENT_NAME]. Compare recorded statuses with documented progress, identify discrepancies and recommend necessary follow-ups.
+
+Context:
+Assess action progress as of [REVIEW_DATE], using the supplied action register, supporting evidence and agency status definitions.
+
+Status Rules:
+- Preserve the agency's recorded status categories and their meanings where supplied. Do not introduce or replace agency status categories.
+- Keep recorded statuses separate from AI assessments.
+- Use these evidence-based assessment labels regardless of the agency's status system:
+  - COMPLETED: Documented evidence confirms the action is finished.
+  - ON_TRACK: The action remains open, its deadline has not passed and no delay is documented.
+  - OVERDUE: The action remains open and its confirmed deadline is earlier than the review date.
+  - CANNOT_DETERMINE: Evidence is insufficient or contradictory, including an open action without a confirmed deadline.
+- Where no agency status definitions are supplied, apply the same assessment rules without assuming the meaning of undefined recorded statuses.
+- Preserve the original recorded status regardless of the AI assessment.
+
+Expected Output:
+1. Action Follow-Up Review
+- Provide one concise table showing each action ID, action, recorded status, AI assessment, owner, deadline and required follow-up.
+- Explain discrepancies briefly within the AI assessment column.
+- Use "None required" where no specific follow-up is necessary.
+
+2. Follow-Up Priorities
+- Briefly summarise overdue actions, unsupported completion claims and missing information requiring confirmation.
+- End with a short summary identifying the unique action IDs requiring attention and those without identified issues. Ensure the counts match the listed IDs.
+- Do not repeat every action or create a separate assessment table.
+
+Constraints:
+- Use only supplied records, evidence and status definitions; do not invent information or commitments.
+- Preserve original action IDs, statuses, owners and deadlines without modifying records or approving changes.
+- Explain unsupported or contradictory statuses using available evidence and identify what needs confirmation.
+- Use "NEEDS CONFIRMATION" in the follow-up column when evidence is insufficient or contradictory; do not guess. This is a review flag, not an agency status.
+- Flag overdue actions only when a confirmed deadline is earlier than the review date.
+- Recommend follow-ups only for identified issues; avoid routine monitoring, repetition and duplicate recommendations.
+- Count each action only once in the overall summary, even if it has multiple issues.
+
+Tone:
+Professional, concise and evidence-based.
+
+Action Register:
+[ACTION_REGISTER]
+
+Status Definitions (enter "None" if unavailable):
+[STATUS_DEFINITIONS]
+```
 
 **Test:** T01 — GlowCo Skincare Action Follow-Up Reconciliation, using the same dataset as v1.0 and v1.1.
 
-**Observed result:** Testing pending.
+**Initial v1.2 observation:** The first v1.2 output correctly identified the four outstanding actions but incorrectly stated that three actions required attention. This exposed a summary-counting weakness and inconsistent assessment-label handling.
 
-**Lesson learned:** To be documented after testing.
+**Final v1.2 refinement:** Clarified the assessment vocabulary, defined "NEEDS CONFIRMATION" as a follow-up flag and required counts to match unique action IDs.
+
+**Observed result:** The revised v1.2 output achieved 5.00/5 in the T01 evaluation. It correctly assessed all eight actions, preserved recorded statuses, identified four actions requiring attention (A02, A04, A06 and A07), and distinguished them from four actions without identified issues (A01, A03, A05 and A08). Summary counts were consistent, and unnecessary follow-ups were avoided.
+
+**Lesson learned:** Accurate action-level findings do not automatically guarantee consistent summaries. Explicit assessment labels, controlled confirmation flags and unique-action counting instructions improved the clarity and usability of the final output.
+
 
 
 ## 7. Iteration & Testing Evidence
@@ -339,31 +399,33 @@ Assess six criteria on a **1–5 scale**:
 - Missing-information handling: Correct use of NEEDS CONFIRMATION for predefined uncertain cases.
 
 
+
 ### 7.2 Test Results & Version Comparison
+
 | Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
 |---|---:|---:|---:|
-| Record accuracy | 5 | 5 | Pending |
-| Status reconciliation | 4 | 4 | Pending |
-| Discrepancy detection | 5 | 5 | Pending |
-| Deadline and missing-data handling | 5 | 5 | Pending |
-| Follow-up relevance | 4 | 5 | Pending |
-| Actionability and usability | 3 | 4 | Pending |
-| **Overall average (/5)** | **4.33** | **4.67** | **Pending** |
+| Record accuracy | 5 | 5 | 5 |
+| Status reconciliation | 4 | 4 | 5 |
+| Discrepancy detection | 5 | 5 | 5 |
+| Deadline and missing-data handling | 5 | 5 | 5 |
+| Follow-up relevance | 4 | 5 | 5 |
+| Actionability and usability | 3 | 4 | 5 |
+| **Overall average (/5)** | **4.33** | **4.67** | **5.00** |
 
 **v1.0 findings:** Correctly assessed all eight actions and identified the main discrepancies, including overdue actions A02 and A06, unsupported completion for A04 and the missing deadline for A07. However, the response repeated findings across multiple sections and recommended unnecessary routine follow-ups.
 
 **v1.1 findings:** Maintained accurate reconciliation of all eight actions while producing a more concise and actionable review. Discrepancy explanations were incorporated into the main table, unnecessary follow-ups for A03 and A05 were removed, and duplicate priority recommendations were eliminated.
 
-**Remaining v1.1 limitations:** The overall summary could distinguish outstanding issues more clearly, and the separation between agency statuses and AI assessment labels remained somewhat ambiguous.
+**v1.2 findings:** Correctly assessed all eight actions and preserved original statuses, owners and deadlines. The output identified overdue actions A02 and A06, unsupported completion for A04 and the missing deadline for A07. It accurately reported four actions requiring attention and four without identified issues. AI assessments were clearly separated from agency-recorded statuses, and unnecessary follow-ups were avoided.
 
-**v1.2 evaluation focus:** Assess whether the prompt clearly distinguishes agency-recorded statuses from AI assessments and summarises actions requiring attention without introducing unnecessary detail or reducing accuracy.
+**Overall finding:** P08 improved from **4.33/5 (v1.0)** to **4.67/5 (v1.1)** and **5.00/5 (v1.2)** in the synthetic T01 evaluation. Successive refinements improved conciseness, follow-up relevance, status clarity and summary consistency while maintaining accurate evidence-based reconciliation.
 
-**Overall finding:** P08 improved from **4.33/5 in v1.0 to 4.67/5 in v1.1**. The results demonstrate improved usability and follow-up relevance while preserving accurate reconciliation. Version 1.2 introduces a final clarity refinement, with its effectiveness still to be tested.
+**Lesson learned:** Clearly defined assessment labels, separation of recorded statuses from AI findings and explicit counting rules improved the reliability and usability of the output without requiring more complex prompting techniques.
+
 
 **Evidence:**
 - [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P08/v1.0-output.md)
 - [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P08/v1.1-output.md)
-- v1.2 ChatGPT output — testing pending
 
 
 ### 7.3 Additional Validation (Planned)
