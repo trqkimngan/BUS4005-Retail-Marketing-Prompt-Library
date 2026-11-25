@@ -2,10 +2,8 @@
 
 **Workflow:** WF04 — Client Reporting & Follow-Up  
 **Step:** 1 of 3 | **User:** Account Manager  
-**Current version:** v1.2 | **Status:** Final Version — T01 Tested  
+**Current version:** v1.2 | **Status:** Final Version — Tested  
 **Updated:** 26 November 2026
-
-
 
 
 ## 1. Prompt Text (Current Version: v1.2)
