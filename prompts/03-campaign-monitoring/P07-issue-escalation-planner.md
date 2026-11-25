@@ -11,7 +11,7 @@
 
 **Strategy:** RACE (Role–Action–Context–Expected Output), consolidated issue-response planning, evidence-based escalation and human approval.
 
-> Copy the prompt below into an AI tool and replace the placeholders with the relevant client and issue information.
+> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the relevant client and issue information.
 
 ```text
 Role:
