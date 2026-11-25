@@ -6,9 +6,6 @@
 **Updated:** 25 November 2026
 
 
-
-## 1. Prompt Text (Current Version: v1.2)
-
 ## 1. Prompt Text (Current Version: v1.2)
 
 **Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based performance interpretation, anomaly identification and prioritised investigations.
