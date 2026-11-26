@@ -7,10 +7,6 @@
 **Updated:** 26 November 2026
 
 ## 1. Prompt Text (Current Version: v1.2)
-
-
-## 1. Prompt Text (Current Version: v1.1)
-
 **Strategy:** RACE (Role–Action–Context–Expected Output), audience-adaptive generation, template-guided reporting, evidence-to-narrative transformation and flexible output presentation.
 
 > Copy the prompt below into an AI tool and replace the placeholders with the relevant client information and reporting requirements.
@@ -299,6 +295,8 @@ Client Reporting Preferences (enter "None" if unavailable):
 
 **Final refinement:** The reusable prompt now explicitly prohibits unsupported priorities and duplicate follow-up lists. This wording is a further refinement informed by the final test; its effectiveness has not yet been separately verified.
 
+**Additional validation:** T02 and T03 both passed their primary objectives. T02 generated a downloadable Word report using the supplied GlowCo Skincare agency template, while T03 adapted the report to Harper & Co's different audience and monthly reporting structure. Both preserved verified campaign information and required action updates. Minor output repetition and unsupported next-step summaries reinforce the need for human review.
+
 
 ## 7. Iteration & Testing Evidence
 
@@ -359,6 +357,28 @@ Assess six criteria on a **1–5 scale**:
 - [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P09/v1.1-output.md)
 - [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P09/v1.2-output.md)
 
+
+
+### 7.3 Additional Validation — Format & Audience Adaptation
+
+Two additional synthetic scenarios were tested using P09 v1.2 to evaluate output-format flexibility, audience adaptation and compliance with different agency reporting templates.
+
+| Test | Validation Focus | Result |
+|---|---|---|
+| T02 — Word Report Generation | Generate a Word report using verified campaign information and the supplied agency template | **Passed** |
+| T03 — Alternative Client & Audience | Adapt reporting to a different client, audience and reporting structure | **Passed** |
+
+**T02 findings:** P09 successfully generated a downloadable Word (.docx) report for GlowCo Skincare. The document preview showed the four required sections, campaign performance figures, action updates, navy and teal branding, agency logo placeholder and footer. This demonstrated output-format adaptation beyond editable chat drafts. Full document editability and content should be confirmed in Word.
+
+**T03 findings:** P09 generated a Harper & Co monthly report using the supplied four-section template and plain-language style appropriate for a small-business owner. It accurately reported 50 verified attributed purchases, preserved advertising metrics and included all four action updates. Unverified revenue, ROAS and unsupported growth claims were excluded. However, a final summary repeated outstanding actions and implied consideration of recommendations that had not been approved.
+
+**Overall validation finding:** Both tests passed their primary validation objectives. P09 v1.2 demonstrated flexibility across report formats, client audiences and agency templates while maintaining evidence-based reporting. Minor repetition and unsupported next-step summaries remain possible and require human review.
+
+**Remaining limitations:** Word document editability and full formatting compliance require inspection in the target application. Account Manager verification and P10 review remain necessary before client distribution.
+
+**Evidence:**
+qkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF04-client-reporting-followup/client-report-additional-tests.md)
+- [T02 & T03 — Additional Test Outputs](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P09/v1.2-additional-tests-output.md)
 
 ## Related Prompts & Navigation
 - **Previous:** [P08 — Action Follow-Up Reviewer](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/04-client-reporting-followup/P08-action-follow-up-reviewer.md)
