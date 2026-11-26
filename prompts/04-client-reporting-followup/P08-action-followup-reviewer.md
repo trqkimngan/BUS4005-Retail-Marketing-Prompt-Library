@@ -426,14 +426,22 @@ Assess six criteria on a **1–5 scale**:
 - [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P08/v1.1-output.md)
 
 
-### 7.3 Additional Validation (Planned)
 
-| Test | Focus | Expected Evaluation |
+### 7.3 Additional Validation — Portability & Fallback Handling
+
+Two additional synthetic scenarios were tested using P08 v1.2 to evaluate its adaptability to different agency status systems and missing status definitions.
+
+| Test | Validation Focus | Result |
 |---|---|---|
-| T02 — Alternative Status Definitions | Agency/client portability | Preserves supplied status terminology and identifies genuine discrepancies |
-| T03 — No Status Definitions | Default-rule handling | Applies fallback assessment rules consistently without changing recorded statuses |
+| T02 — Alternative Status Definitions | Preserve different agency status categories while reconciling progress against evidence | **Passed** |
+| T03 — No Status Definitions | Apply evidence-based assessment rules without assuming the meanings of undefined statuses | **Passed** |
 
-Results will be documented only after the tests are completed.
+**T02 findings:** The prompt correctly assessed all five LunaGlow Cosmetics actions while preserving the original status categories (Resolved, Open, Under Review and On Hold). It identified overdue actions B02 and B04 and the unsupported completion claim for B05. The summary correctly reported three actions requiring attention and two without identified issues. Minor repetition remained in the follow-up priorities.
+
+**T03 findings:** The prompt correctly assessed all five GlowCo Skincare actions without supplied status definitions. It relied on documented evidence rather than assuming the meanings of Done, Active or Waiting. It identified overdue action C02, the missing deadline for C04 and unsupported completion for C05. Original records and summary counts were preserved.
+
+**Overall validation finding:** Both tests passed. P08 v1.2 correctly assessed all ten additional actions, preserved recorded statuses and identified the six actions requiring attention across the two scenarios. The results support portability across different agency status systems and reliable missing-definition handling.
+
 
 
 ## Related Prompts & Navigation
