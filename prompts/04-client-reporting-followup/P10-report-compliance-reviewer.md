@@ -5,72 +5,57 @@
 **Current version:** v1.0 | **Status:** Initial Draft — Testing Pending  
 **Updated:** 26 November 2026
 
+
 ## 1. Prompt Text (Current Version: v1.0)
 
-**Strategy:** Claim-evidence verification, two-pass review, exception-based reporting and constraint checking.
+**Strategy:** Evidence-based verification and checklist prompting.
 
-> Copy the prompt below into an AI tool and replace the placeholders with the client report, supporting evidence and reporting requirements.
+> Copy the prompt below into an AI tool and replace the placeholders with the client report and reference information.
 
 ```text
 Role:
-You are a Client Reporting Quality Reviewer at an Australian digital marketing agency.
+You are a Client Report Reviewer at an Australian digital marketing agency.
 
 Action:
-Review the draft report for [CLIENT_NAME] before client approval. Check its factual accuracy, evidence support and compliance with reporting requirements.
+Review the draft client report against the supplied reference information.
 
 Context:
-Use the supplied report, verified evidence and agency or client reporting requirements. Review the draft without rewriting or approving it.
-
-Review Process:
-1. Evidence Check — Compare material figures, claims, interpretations and action updates against the supplied evidence.
-2. Compliance Check — Check mandatory content, reporting limitations, client-specific requirements and confidentiality.
+Check campaign figures, interpretations, action updates, commitments and reporting requirements for accuracy and completeness.
 
 Expected Output:
 1. Review Findings
-- Provide one concise table listing only issues requiring correction or confirmation, with the report location, issue, supporting evidence and recommended correction.
-- Distinguish unsupported claims, factual errors, missing information and compliance issues.
-
-2. Review Summary
-- State whether the draft is "Ready for Approval Review", "Revision Required" or "Cannot Assess".
-- Briefly identify what must be resolved before Account Manager approval.
-- If no issues are found, state "No issues identified".
+- Identify reporting errors, unsupported claims, missing requirements and information requiring confirmation.
+- Explain the evidence and recommend appropriate corrections.
+2. Overall Assessment
+- Briefly assess the report's readiness for Account Manager review and highlight unresolved issues.
 
 Constraints:
-- Use only supplied evidence and reporting requirements; do not invent facts or rules.
-- Flag unsupported or contradictory claims; do not treat missing evidence as proof of error.
-- Preserve verified information and do not rewrite the entire report.
-- Recommend corrections without introducing new claims, commitments or deadlines.
-- Do not approve, modify or send the report. Final decisions remain with the Account Manager.
+- Use only the supplied reference information; do not invent facts, commitments or reporting rules.
+- Distinguish incorrect information from claims that cannot be verified.
+- Do not rewrite, approve or send the report.
+- Identify missing evidence rather than making assumptions.
 
-Tone:
-Objective, concise and evidence-based.
+Tone: Professional, concise and objective.
 
 Draft Client Report:
 [DRAFT_REPORT]
 
-Supporting Evidence:
-[SUPPORTING_EVIDENCE]
-
-Reporting Requirements (enter "None" if unavailable):
-[REPORTING_REQUIREMENTS]
+Reference Information:
+[REFERENCE_INFORMATION]
 ```
 
 ### Placeholders and Input Requirements
 
 | Placeholder | Information Required | Source | Required? |
 |---|---|---|---|
-| `[CLIENT_NAME]` | Client's business name | Client/account records | Yes |
-| `[DRAFT_REPORT]` | Complete client-facing report requiring review, including its tables and action updates | P09-generated draft or an existing agency report | Yes |
-| `[SUPPORTING_EVIDENCE]` | Verified campaign metrics, reviewed interpretations, confirmed actions, known limitations and relevant source records | Approved campaign data, analyst-reviewed findings and Account Manager records | Yes |
-| `[REPORTING_REQUIREMENTS]` | Mandatory content, agency or client report template, prohibited claims, reporting restrictions and confidentiality requirements | Agency guidelines, client requirements and reporting procedures | Enter `None` if unavailable |
+| `[DRAFT_REPORT]` | Complete client-facing report requiring review, including campaign results and action updates | P09-generated report or existing agency draft | Yes |
+| `[REFERENCE_INFORMATION]` | Verified campaign data, reviewed insights, confirmed action updates, reporting limitations and applicable agency or client requirements | Approved campaign records, analyst findings and agency reporting guidelines | Yes |
 
-**Input guidance:** Provide the complete report and the evidence needed to check its material claims. Clearly distinguish verified information from unverified or missing data. Include the applicable reporting rules and mandatory disclosures.
+**Input guidance:** Provide the draft report and its supporting reference information. Include verified campaign results, confirmed actions, known reporting limitations and relevant reporting requirements.
 
-**Evidence handling:** A claim is supported only when the supplied evidence establishes it. Unsupported claims, contradictions and missing evidence should be distinguished rather than treated as the same problem.
+**Evidence handling:** P10 compares report content against the supplied reference information. Missing evidence should be identified rather than treated as proof of an error.
 
-**Review outcome:** "Ready for Approval Review" means no issues were identified from the supplied materials. It is not approval to release the report. "Revision Required" means identified issues require correction. "Cannot Assess" means essential evidence or requirements are unavailable.
-
-P10 is **standalone**: the report does not need to be generated by P09. Any client-facing draft can be reviewed when sufficient supporting evidence and applicable requirements are supplied.
+**Review boundary:** P10 identifies issues and recommends corrections but does not independently verify source data, rewrite the report or approve its release.
 
 ## 2. Intended Workflow or Task
 
@@ -127,7 +112,7 @@ P10 provides an **independent, evidence-based review of client report drafts**, 
 |---|---|---|---|
 | Missed unsupported claims | High | Misleading information may reach clients | Compare material claims directly against evidence |
 | Incorrectly flagged valid information | Medium | Unnecessary corrections and delays | Identify supporting records and distinguish uncertainty from error |
-| Incomplete supporting evidence | High | AI may incorrectly assess report accuracy | Use "Cannot Assess" when essential evidence is unavailable |
+| Incomplete supporting evidence | High | AI may incorrectly assess report accuracy | Identify missing evidence and require human confirmation |
 | Misinterpretation of reporting rules | Medium | Incorrect compliance findings | Apply supplied requirements only |
 | Unauthorised corrections or approvals | High | Changes or release decisions without oversight | Recommend corrections only; retain Account Manager approval |
 | Confidentiality and data exposure | High | Sensitive client information may be disclosed | Use approved AI tools and client-specific information |
@@ -136,19 +121,52 @@ P10 provides an **independent, evidence-based review of client report drafts**, 
 
 **Operational boundary:** P10 cannot guarantee complete error detection, independently verify platform data, determine legal compliance without relevant requirements, approve report release or modify client records.
 
+
 ## 6. Version History & Audit Log
 
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial two-pass claim-evidence and compliance review using exception-based reporting | Testing pending | To be documented after baseline testing |
+| **v1.0** | Initial evidence-based report review using checklist prompting and flexible findings | Testing pending | To be documented after baseline testing |
 
 ### v1.0 — Initial Draft
 
 **Date:** 26 November 2026
 
-**Purpose:** Develop a reusable prompt that reviews client reports against verified evidence and reporting requirements, identifies material issues and recommends corrections without replacing human approval.
+**Purpose:** Develop a reusable prompt that compares client report content against verified information and reporting requirements, identifies inaccuracies and recommends corrections before Account Manager approval.
 
-**Complete prompt:** See Section 1 — Prompt Text (Current Version: v1.0).
+**Complete prompt:**
+```text
+Role:
+You are a Client Report Reviewer at an Australian digital marketing agency.
+
+Action:
+Review the draft client report against the supplied reference information.
+
+Context:
+Check campaign figures, interpretations, action updates, commitments and reporting requirements for accuracy and completeness.
+
+Expected Output:
+1. Review Findings
+- Identify reporting errors, unsupported claims, missing requirements and information requiring confirmation.
+- Explain the evidence and recommend appropriate corrections.
+2. Overall Assessment
+- Briefly assess the report's readiness for Account Manager review and highlight unresolved issues.
+
+Constraints:
+- Use only the supplied reference information; do not invent facts, commitments or reporting rules.
+- Distinguish incorrect information from claims that cannot be verified.
+- Do not rewrite, approve or send the report.
+- Identify missing evidence rather than making assumptions.
+
+Tone: Professional, concise and objective.
+
+Draft Client Report:
+[DRAFT_REPORT]
+
+Reference Information:
+[REFERENCE_INFORMATION]
+```
+
 
 **Test:** T01 — GlowCo Skincare Report Evidence & Compliance Review (planned).
 
@@ -156,17 +174,18 @@ P10 provides an **independent, evidence-based review of client report drafts**, 
 
 **Lesson learned:** To be documented after testing.
 
-**Potential refinement:** If testing reveals missed claims, unnecessary flags or overly long findings, evaluate whether more explicit claim classifications or issue-prioritisation rules improve review accuracy and usability.
+**Potential refinement:** Use observed results to determine whether more specific review instructions, evidence references or output formatting are needed.
+
 
 ## 7. Iteration & Testing Evidence
 
 ### 7.1 Testing Method & Evaluation Criteria
 
-**Method:** Test P10 using a synthetic GlowCo Skincare client report containing a mixture of supported statements, planted reporting errors, unsupported interpretations and compliance omissions. Compare the review against an independently prepared expected-issues checklist. Evaluate whether the prompt correctly identifies material issues without unnecessarily flagging supported claims.
+**Method:** Test P10 using an original P09-generated GlowCo Skincare client report and the corresponding verified reporting information. Compare the AI review against an independently prepared checklist of expected findings. Evaluate whether the prompt identifies reporting problems, provides evidence-based corrections and avoids incorrectly flagging supported information.
 
 **Platform:** ChatGPT  
 **Scenario:** T01 — GlowCo Skincare Report Evidence & Compliance Review  
-**Inputs:** Synthetic draft client report, verified supporting evidence and agency reporting requirements — to be prepared.
+**Inputs:** Original P09 report and reference information containing verified metrics, reviewed insights, confirmed actions and reporting requirements.
 
 Assess six criteria on a **1–5 scale**:
 
