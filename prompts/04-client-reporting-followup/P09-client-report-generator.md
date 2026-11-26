@@ -38,8 +38,7 @@ Constraints:
 - Do not include information belonging to other clients.
 - Avoid unnecessary jargon, repetition and unsupported claims.
 
-Tone:
-Professional, clear and appropriate to the intended audience.
+Tone: Professional, clear and appropriate to the intended audience.
 
 Reporting Brief:
 [REPORTING_BRIEF]
@@ -48,21 +47,22 @@ Client Reporting Preferences (enter "None" if unavailable):
 [REPORT_PREFERENCES]
 ```
 
+
 ### Placeholders and Input Requirements
 
 | Placeholder | Information Required | Source | Required? |
 |---|---|---|---|
 | `[CLIENT_NAME]` | Client's business name | Client/account records | Yes |
-| `[REPORTING_BRIEF]` | Campaign details, reporting period, verified metrics, reviewed insights, confirmed action updates, required content and known limitations | Approved campaign results, analyst-reviewed findings, action records and Account Manager | Yes |
-| `[REPORT_PREFERENCES]` | Target audience, preferred length, report structure or template, presentation style and output format | Client reporting requirements or Account Manager | Enter `None` if unavailable |
+| `[REPORTING_BRIEF]` | Campaign details, reporting period, verified metrics, reviewed insights, confirmed actions, required content and known limitations | Approved campaign results, analyst-reviewed findings and Account Manager | Yes |
+| `[REPORT_PREFERENCES]` | Intended audience, agency or client report template, preferred length, structure, presentation style and output format | Agency reporting guidelines, existing company templates, client requirements or Account Manager | Enter `None` if unavailable |
 
-**Input guidance:** Provide one structured reporting brief containing the campaign's reporting period, verified performance results, reviewed insights, confirmed action updates and applicable reporting requirements. Clearly identify unverified or prohibited metrics and material limitations.
+**Input guidance:** Provide a structured reporting brief with verified results, reviewed insights, confirmed action updates and reporting limitations. Identify any unverified or prohibited metrics clearly.
 
-**Reporting preferences:** Specify the intended audience, report length, existing template, preferred emphasis and output format where available. If no preferences are supplied, enter `None`. The default is a concise, client-friendly report presented as an editable chat draft. Requested file formats (such as DOCX, PPTX or PDF) depend on the capabilities of the AI tool.
+**Reporting preferences:** Supply the agency's existing report template or client-specific requirements where available. Include the intended audience, report length, preferred style and output format. If no preferences are supplied, enter `None`. The default is a concise, client-friendly, editable chat draft. File generation depends on the AI tool's capabilities.
 
-**Evidence handling:** P09 transforms supplied, verified information into a client-facing narrative. It does not independently validate campaign data, establish causes or confirm action completion. Any uncertainties must remain appropriately qualified.
+**Evidence handling:** P09 transforms supplied, verified information into a client-facing narrative. It does not independently validate campaign data or confirm action completion.
 
-P09 is **standalone**: complete outputs from P05–P08 are not required. A structured, analyst-reviewed reporting brief is sufficient.
+P09 is **standalone**: a structured, analyst-reviewed reporting brief is sufficient.
 
 ## 2. Intended Workflow or Task
 
@@ -94,6 +94,7 @@ A standardised reporting structure may be unsuitable for every client, while man
 
 P09 converts verified campaign information into an **audience-appropriate, evidence-grounded report**, supporting clearer communication while allowing clients and Account Managers to retain their preferred reporting formats.
 
+
 ## 4. Automation Potential
 
 **Level: High for initial report drafting; human review and approval required.**
@@ -103,31 +104,31 @@ P09 converts verified campaign information into an **audience-appropriate, evide
 | Repetitiveness | High — client performance reports are prepared regularly |
 | Data availability | Verified campaign results, reviewed insights, confirmed actions and reporting preferences |
 | Human judgement needed | Medium — audience relevance, business interpretation and final wording require review |
-| Integration possibility | Could connect with reporting datasets, document templates and supported document-generation tools |
-| Estimated time saving | Illustrative ~60% (50 min manual drafting → 20 min AI-assisted, including human review) |
+| Integration possibility | Could connect with reporting datasets, existing agency templates and document-generation tools |
+| Estimated time saving | Illustrative ~75% (60 min manual drafting → 15 min AI-assisted, including human review) |
 
-**Human-in-the-loop role:** AI prepares an audience-adapted report draft. The Account Manager checks factual accuracy, client relevance, reporting requirements and presentation before approving the final communication. P10 provides a separate evidence and compliance review.
+**Human-in-the-loop role:** AI generates the client report draft using the supplied information and reporting preferences. The Account Manager reviews the accuracy, relevance, required content and presentation before approval. P10 provides a separate evidence and compliance review.
 
-**Illustrative time saving:** Assuming 24 client reports per month, saving 30 minutes per report could represent approximately **144 hours annually**. These figures are assumptions, not measured results. They exclude data verification, detailed investigation and client approval delays.
+**Illustrative time saving:** Assuming 24 client reports per month, saving 45 minutes per report could represent approximately **216 hours annually**. These figures are scenario assumptions, not measured results. The estimate assumes verified reporting information and applicable templates are already available. Data preparation, investigations, substantial revisions and additional approval delays may increase total time.
 
-**Business value:** Faster preparation of tailored reports, more accessible explanations of marketing results and reduced manual drafting effort.
+**Business value:** Faster preparation of tailored client reports, clearer communication of marketing results and reduced manual drafting effort.
+
 
 ## 5. Risks and Limitations
 
 | Risk / Limitation | Level | Business Impact | Mitigation |
 |---|---|---|---|
-| Invented or altered performance figures | High | Misleading client decisions | Use verified metrics and preserve supplied values |
-| Unsupported insights or causal claims | High | Incorrect performance interpretation | Use analyst-reviewed evidence and avoid invented explanations |
-| Omitted or unverified information | High | Incomplete or misleading reporting | Follow mandatory requirements and disclose material limitations |
-| Incorrect action updates or commitments | High | Misrepresentation of client commitments | Include confirmed actions only |
-| Inappropriate audience adaptation | Medium | Misunderstanding or loss of important detail | Follow client preferences without removing essential qualifications |
-| Cross-client information exposure | High | Confidentiality and privacy breaches | Restrict reporting to the named client's records |
-| Unsupported export capabilities | Medium | Requested document format may not be available | Provide an editable chat draft when file generation is unsupported |
-| Overreliance on AI-generated reports | High | Errors may reach clients | Require P10 review and Account Manager approval |
+| Incorrect or invented performance information | High | Misleading client reports and decisions | Use verified metrics and analyst-reviewed insights only |
+| Omitted requirements or reporting limitations | Medium | Incomplete or misleading communication | Follow supplied templates and disclose material limitations |
+| Incorrect actions or commitments | High | Misrepresentation of agreed client activities | Include confirmed actions and commitments only |
+| Inappropriate audience or template adaptation | Medium | Reports may be unclear or inconsistent with client expectations | Follow agency templates and client preferences |
+| Confidentiality and cross-client information | High | Exposure of sensitive client information | Use approved tools and client-specific records only |
+| Unsupported formats or overreliance on AI | Medium | Unusable reports or unchecked errors | Provide an editable draft when needed; require human review and P10 checks |
 
-**Overall risk:** Medium–High without appropriate safeguards, particularly when reports contain sensitive information or influence client decisions. Grounded inputs, independent review and human approval reduce these risks.
+**Overall risk:** Medium with appropriate safeguards. Inaccurate performance claims and confidentiality breaches remain high-impact risks, but verified inputs, existing reporting templates, independent checks and Account Manager approval reduce their likelihood.
 
-**Operational boundary:** P09 cannot independently verify source data, establish unsupported explanations, approve campaign changes, create commitments or distribute final reports.
+**Operational boundary:** P09 does not independently verify campaign data, establish unsupported explanations, approve commitments or distribute final reports. Requested document formats depend on the AI tool's capabilities.
+
 
 ## 6. Version History & Audit Log
 
@@ -141,7 +142,42 @@ P09 converts verified campaign information into an **audience-appropriate, evide
 
 **Purpose:** Create a reusable prompt that converts verified marketing information into a client-friendly report adapted to different audiences, templates and presentation preferences.
 
-**Complete prompt:** See Section 1 — Prompt Text (Current Version: v1.0).
+**Complete prompt:**
+```text
+Role:
+You are a Client Reporting Specialist at an Australian digital marketing agency.
+
+Action:
+Turn the verified campaign information for [CLIENT_NAME] into a clear, professional client performance report.
+
+Context:
+Use the supplied reporting brief, including verified metrics, reviewed insights, confirmed actions and reporting limitations. Adapt the report to the intended audience and reporting preferences.
+
+Expected Output:
+- Follow the supplied client report template or structure where available.
+- If no structure is provided, organise the report around key results, business implications and confirmed next steps.
+- Adapt the language, level of detail and presentation to the intended audience.
+- Use clear headings, concise explanations and tables where appropriate.
+- Prepare the report in the requested format where supported; otherwise provide an editable chat draft.
+- Explain what the verified findings mean for the client, not just what the numbers show.
+
+Constraints:
+- Use only supplied, verified information; preserve figures and dates.
+- Do not invent metrics, causes, benchmarks or client commitments.
+- Exclude unverified or prohibited metrics and disclose material reporting limitations.
+- Include mandatory client reporting requirements and confirmed action updates.
+- Do not include information belonging to other clients.
+- Avoid unnecessary jargon, repetition and unsupported claims.
+
+Tone: Professional, clear and appropriate to the intended audience.
+
+Reporting Brief:
+[REPORTING_BRIEF]
+
+Client Reporting Preferences (enter "None" if unavailable):
+[REPORT_PREFERENCES]
+```
+
 
 **Test:** T01 — GlowCo Skincare Client Performance Report (planned).
 
