@@ -10,7 +10,7 @@
 
 **Strategy:** Evidence-based verification and checklist prompting.
 
-> Copy the prompt below into an AI tool and replace the placeholders with the client report and reference information.
+> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the client report and reference information.
 
 ```text
 Role:
