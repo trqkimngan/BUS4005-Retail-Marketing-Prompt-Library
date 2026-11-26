@@ -3,8 +3,11 @@
 
 **Workflow:** WF04 — Client Reporting & Follow-Up  
 **Step:** 2 of 3 | **User:** Account Manager  
-**Current version:** v1.1 | **Status:** Refinement — Testing Pending  
+**Current version:** v1.2 | **Status:** Final — Tested  
 **Updated:** 26 November 2026
+
+## 1. Prompt Text (Current Version: v1.2)
+
 
 ## 1. Prompt Text (Current Version: v1.1)
 
@@ -26,13 +29,15 @@ Expected Output:
 - Prepare the report in [OUTPUT_FORMAT]. If unsupported, provide an editable chat draft and explain the limitation separately.
 - Follow the supplied agency or client template; otherwise structure the report around results, business implications and next steps.
 - Adapt the language, detail and presentation to the audience and preferred length.
-- Use clear headings, compact tables and concise, non-repetitive explanations.
+- Use clear headings, compact tables and concise explanations.
+- Summarise results briefly, focus insights on business meaning, and present each action once without unsupported priorities or duplicate follow-up lists.
 
 Constraints:
 - Use only verified information; preserve supplied figures, dates and confirmed actions.
-- Do not invent metrics, causes, benchmarks or commitments.
-- Exclude unverified information and disclose material limitations.
-- Meet mandatory reporting requirements without including other-client information or internal AI commentary.
+- Do not invent metrics, causes, benchmarks, commitments or official status labels.
+- Exclude unverified results and disclose material limitations without unnecessary repetition.
+- Meet mandatory reporting requirements without including other-client information.
+- Output only the client-facing report, using the required sections without duplicate summaries, repeated limitations or internal drafting notes.
 
 Tone: Professional, clear and appropriate to the intended audience.
 
@@ -129,11 +134,12 @@ P09 converts verified campaign information into an **audience-appropriate, evide
 
 ## 6. Version History & Audit Log
 
+
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial audience-adaptive report generator with agency-template guidance, evidence grounding and flexible output presentation | Produced an accurate, well-formatted report, but exceeded the preferred length and repeated information (4.50/5) | Accurate and professional formatting alone do not guarantee a concise client-ready report |
-| **v1.1** | Strengthened conciseness and output boundaries; introduced explicit `[OUTPUT_FORMAT]` control | Testing pending | Evaluate whether clearer format instructions improve deliverable usability while preserving factual accuracy |
-
+| **v1.0** | Initial audience-adaptive reporting prompt with template guidance and evidence grounding | Accurate, well-formatted report, but excessive length and repetition (4.50/5) | Accurate reporting does not automatically produce concise client communication |
+| **v1.1** | Introduced explicit `[OUTPUT_FORMAT]` control, stronger conciseness and client-facing output constraints | Improved readability and audience adaptation, but repeated limitations and included an internal presentation note (4.67/5) | General conciseness instructions do not consistently prevent duplication or internal commentary |
+| **v1.2** | Strengthened information prioritisation, action-progress accuracy and report output boundaries | Improved action reporting, eliminated duplicate action lists and removed internal formatting notes; minor repetition and an unsupported priority summary remained (4.83/5) | Targeted output rules improve usability, but human review remains necessary |
 
 ### v1.0 — Initial Draft
 
@@ -231,12 +237,68 @@ Client Reporting Preferences (enter "None" if unavailable):
 [REPORT_PREFERENCES]
 ```
 
+**Test:** T01 — GlowCo Skincare Client Performance Report, using the same dataset and agency template as v1.0.
 
-**Test:** T01 — GlowCo Skincare Client Performance Report, using the same dataset and reporting preferences as v1.0.
+**Observed result:** The v1.1 prompt produced a more concise and readable client report while preserving all verified metrics, supported interpretations and five action updates. It improved the presentation of channel results and advertising expenditure. However, reporting limitations and action priorities remained somewhat repetitive, and an internal presentation note appeared after the report.
 
-**Observed result:** Testing pending.
+**Lesson learned:** Audience and length instructions improved readability, but stronger output boundaries were required to prevent repeated summaries and internal drafting commentary.
 
-**Lesson learned:** To be documented after testing.
+### v1.2 — Focused Client Reporting & Output Refinement
+
+**Date:** 26 November 2026
+
+**Reason for revision:** The v1.1 report improved readability but continued to repeat performance findings, reporting limitations and action priorities. It also included internal presentation commentary that was unsuitable for a client-facing deliverable.
+
+**Changes from v1.1:**
+- Separated brief performance summaries from detailed business implications.
+- Strengthened instructions to present each action once.
+- Required evidence-based action progress without inventing official status labels.
+- Reduced duplicate reporting limitations and follow-up summaries.
+- Restricted the output to client-facing content without internal drafting or formatting notes.
+- Retained audience adaptation, agency-template compliance and explicit output-format control.
+
+**Complete prompt:** 
+```text
+Role:
+You are a Client Reporting Specialist at an Australian digital marketing agency.
+
+Action:
+Turn the verified campaign information for [CLIENT_NAME] into a clear, professional client performance report.
+
+Context:
+Use the supplied reporting brief, including verified metrics, reviewed insights, confirmed actions and reporting limitations. Adapt the report to the intended audience and reporting preferences.
+
+Expected Output:
+- Prepare the report in [OUTPUT_FORMAT]. If unsupported, provide an editable chat draft and explain the limitation separately.
+- Follow the supplied agency or client template; otherwise structure the report around results, business implications and next steps.
+- Adapt the language, detail and presentation to the audience and preferred length.
+- Use clear headings, compact tables and concise explanations.
+- Summarise results briefly, focus insights on business meaning, and present each action once without unsupported priorities or duplicate follow-up lists.
+
+Constraints:
+- Use only verified information; preserve supplied figures, dates and confirmed actions.
+- Do not invent metrics, causes, benchmarks, commitments or official status labels.
+- Exclude unverified results and disclose material limitations without unnecessary repetition.
+- Meet mandatory reporting requirements without including other-client information.
+- Output only the client-facing report, using the required sections without duplicate summaries, repeated limitations or internal drafting notes.
+
+Tone: Professional, clear and appropriate to the intended audience.
+
+Reporting Brief:
+[REPORTING_BRIEF]
+
+Client Reporting Preferences (enter "None" if unavailable):
+[REPORT_PREFERENCES]
+```
+
+**Test:** T01 — GlowCo Skincare Client Performance Report, using the same dataset and reporting preferences as previous versions.
+
+**Observed result:** The final v1.2 test produced a professional four-section report with accurate campaign figures, supported interpretations and all five action updates. The action table used clear progress descriptions, preserved important deadlines and avoided invented official status categories. Duplicate action-priority lists and internal formatting notes were removed. However, the output still added an unsupported "Overall focus" summary, which was identified during review and recommended for removal.
+
+**Lesson learned:** More specific instructions about action reporting and output boundaries improved client-facing usability. However, AI-generated summaries may still introduce unsupported prioritisation, reinforcing the need for Account Manager and P10 review.
+
+**Final refinement:** The reusable prompt now explicitly prohibits unsupported priorities and duplicate follow-up lists. This wording is a further refinement informed by the final test; its effectiveness has not yet been separately verified.
+
 
 ## 7. Iteration & Testing Evidence
 
@@ -272,31 +334,33 @@ Assess six criteria on a **1–5 scale**:
 
 ### 7.2 Test Results & Version Comparison
 
-| Criterion | v1.0 (/5) | v1.1 (/5) |
-|---|---:|---:|
-| Metric and factual accuracy | 5 | Pending |
-| Evidence-grounded interpretation | 5 | Pending |
-| Reporting completeness | 5 | Pending |
-| Audience adaptation | 4 | Pending |
-| Template and constraint compliance | 4 | Pending |
-| Actionability and usability | 4 | Pending |
-| **Overall average (/5)** | **4.50** | **Pending** |
+| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
+|---|---:|---:|---:|
+| Metric and factual accuracy | 5 | 5 | 5 |
+| Evidence-grounded interpretation | 5 | 5 | 5 |
+| Reporting completeness | 5 | 5 | 5 |
+| Audience adaptation | 4 | 5 | 5 |
+| Template and constraint compliance | 4 | 4 | 4 |
+| Actionability and usability | 4 | 4 | 5 |
+| **Overall average (/5)** | **4.50** | **4.67** | **4.83** |
 
-**v1.0 findings:** The prompt accurately transformed verified GlowCo Skincare campaign data into a professional client report. It preserved all verified figures, interpreted channel performance without unsupported claims, included all five action updates and disclosed unverified sales metrics. The output followed the agency's four-section template and displayed a professional, readable layout. However, the report exceeded the preferred length, repeated findings and limitations, and included an unnecessary internal quality-check section.
+**v1.0 findings:** The prompt accurately transformed verified GlowCo Skincare campaign data into a professional report. It preserved metrics, supported interpretations, action updates and reporting limitations. However, the output exceeded the preferred length, repeated information and included an internal quality-check section.
 
-**v1.1 findings:** Testing pending.
+**v1.1 findings:** The revised prompt improved report readability, conciseness and audience adaptation while maintaining factual accuracy and reporting completeness. However, reporting limitations and follow-up priorities remained repetitive, and an internal presentation note appeared after the report.
 
-**Overall finding:** The v1.0 baseline achieved 4.50/5, demonstrating strong factual accuracy, evidence grounding and agency-template compliance. Improvements are needed in conciseness, information prioritisation and client-facing output control.
+**v1.2 findings:** The final tested output improved action reporting and client-facing usability. It retained verified figures, supported insights, all five action updates and the agency's four-section structure. The action table used evidence-based progress descriptions without inventing official status labels. Duplicate action lists and internal formatting notes were eliminated. Minor repetition and an unsupported "Overall focus" paragraph remained, requiring human correction.
 
-**Lesson learned:** Accurate reporting and professional formatting do not automatically produce a concise client-ready deliverable. Clear length and output-boundary instructions are needed to improve usability without sacrificing accuracy.
+**Overall finding:** P09 improved from **4.50/5 (v1.0)** to **4.67/5 (v1.1)** and **4.83/5 (v1.2)** in the synthetic T01 evaluation. The improvements were primarily in audience adaptation, information presentation and action-reporting usability, while factual accuracy and evidence safeguards were maintained.
+
+**Lesson learned:** Audience-adaptive and template-guided prompting can transform verified marketing information into professional client reports. More explicit output controls improve conciseness and action reporting, but human review remains necessary to identify unsupported prioritisation and residual repetition.
 
 **Evidence:**
-- [P09 Client Report Test Data](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF04-client-reporting-followup/client-report-data.md)
 - [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P09/v1.0-output.md)
+- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P09/v1.1-output.md)
+- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P09/v1.2-output.md)
 
 
 ## Related Prompts & Navigation
-
 - **Previous:** [P08 — Action Follow-Up Reviewer](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/04-client-reporting-followup/P08-action-follow-up-reviewer.md)
 - **Next:** [P10 — Report Evidence & Compliance Reviewer](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/04-client-reporting-followup/P10-report-compliance-reviewer.md)
 - **Workflow:** [WF04 — Client Reporting & Follow-Up](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/workflows/WF04-client-reporting-followup.md)
