@@ -1,0 +1,38 @@
+# P10 v1.2 — Test Output
+
+**Prompt:** Report Compliance Review  
+**Platform:** ChatGPT  
+**Test date:** 27 November 2026  
+
+## Original AI Response
+## **1. Review Findings**
+
+| #  | Section                              | Finding                                                                              | Evidence and recommended correction                                                                                                                                                                                                                                                                                                          |
+| -- | ------------------------------------ | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1  | Channel Performance                  | **Incorrect Google Ads and combined click figures.**                                 | The report states 1,350 Google Ads clicks and 2,310 combined clicks. Verified figures are 1,250 and 2,210 respectively. Correct both figures.                                                                                                                                                                                                |
+| 2  | Channel Performance                  | **Incorrect interpretation of Google Ads click movement.**                           | The report states clicks decreased by approximately 12%, but the supplied figures of 1,420 previous-period clicks and 1,250 current clicks represent a decline of approximately 12%. However, the reported current figure of 1,350 does not support that calculation. Correct the underlying figure and ensure the comparison is consistent. |
+| 3  | Key Insights & Business Implications | **Unsupported cause of Google Ads decline.**                                         | Audience fatigue is presented as the cause of declining clicks. The reference confirms that the cause has not been established. Remove the causal claim or explicitly state that the investigation remains outstanding.                                                                                                                      |
+| 4  | Key Insights & Business Implications | **Unsupported Meta Ads sales implication.**                                          | The report suggests increased advertising engagement is contributing to stronger online sales performance. No corresponding increase in sales has been verified. Restrict the interpretation to the confirmed increase in platform-reported clicks.                                                                                          |
+| 5  | Key Insights & Business Implications | **Missing mandatory measurement disclosure.**                                        | The report only mentions that purchase tracking is being reviewed. It must explicitly disclose that purchases, attributed sales revenue and ROAS remain unverified. Add all three limitations.                                                                                                                                               |
+| 6  | Key Insights & Business Implications | **Potentially misleading measurement terminology.**                                  | The report refers to advertising interaction and engagement without clarifying that the figures are advertising clicks. The reference specifically identifies clicks as platform-reported metrics, not independently verified website visits. Clarify the measurement basis and avoid implying verified website traffic.                     |
+| 7  | Actions & Next Steps                 | **Incorrect Google Ads investigation deadline.**                                     | The report introduces 29 November as the completion deadline. The original deadline was 12 November, and no revised deadline has been agreed. Remove the unapproved deadline and accurately identify the action as outstanding.                                                                                                              |
+| 8  | Actions & Next Steps                 | **Incorrect purchase tracking reconciliation status.**                               | The report states reconciliation is completed and closed. Although the original action register records completion, the latest evidence shows reconciliation remains unresolved and completion is unverified. Change the status to unresolved / completion not verified.                                                                     |
+| 9  | Actions & Next Steps                 | **Missing original landing-page approval deadline and unsupported deadline status.** | The report identifies approval as outstanding but omits the original 20 November deadline. No revised deadline has been agreed. Include the original deadline and clarify that approval remains outstanding.                                                                                                                                 |
+| 10 | Actions & Next Steps                 | **Unapproved campaign priorities and commitments.**                                  | The report introduces priorities to resolve the Google Ads issue, launch refreshed creative and complete landing-page improvements. The reference confirms that no new campaign changes, action priorities, deadlines or commitments have been approved. Remove these statements or restrict the section to confirmed action updates.        |
+
+## **2. Overall Assessment**
+
+Revisions required
+
+The report is **not ready for Account Manager approval**.
+
+The main concerns are:
+
+- Incorrect Google Ads and combined click figures.
+- Unsupported explanations of campaign performance and sales outcomes.
+- Missing mandatory disclosure of unverified purchases, attributed revenue and ROAS.
+- Inaccurate action statuses and an unapproved investigation deadline.
+- Omission of the original landing-page approval deadline.
+- Introduction of campaign priorities and commitments that have not been approved.
+
+The four required reporting sections and prescribed footer are present. However, the factual inaccuracies, unsupported claims and action-management discrepancies must be resolved before approval.
