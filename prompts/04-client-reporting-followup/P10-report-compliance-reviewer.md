@@ -2,11 +2,11 @@
 
 **Workflow:** WF04 — Client Reporting & Follow-Up  
 **Step:** 3 of 3 | **User:** Account Manager  
-**Current version:** v1.0 | **Status:** Initial Draft — Testing Pending  
+**Current version:** v1.1 | **Status:** Refinement — Testing Pending  
 **Updated:** 26 November 2026
 
 
-## 1. Prompt Text (Current Version: v1.0)
+## 1. Prompt Text (Current Version: v1.1)
 
 **Strategy:** Evidence-based verification and checklist prompting.
 
@@ -24,16 +24,18 @@ Check campaign figures, interpretations, action updates, commitments and reporti
 
 Expected Output:
 1. Review Findings
-- Identify reporting errors, unsupported claims, missing requirements and information requiring confirmation.
-- Explain the evidence and recommend appropriate corrections.
+- Identify only reporting errors, unsupported claims, missing requirements and information requiring confirmation.
+- Briefly explain the evidence and recommend corrections without repeating findings.
 2. Overall Assessment
-- Briefly assess the report's readiness for Account Manager review and highlight unresolved issues.
+- Summarise whether the report requires revision before Account Manager approval.
+- Highlight only the main unresolved issues without repeating the full findings.
 
 Constraints:
 - Use only the supplied reference information; do not invent facts, commitments or reporting rules.
 - Distinguish incorrect information from claims that cannot be verified.
 - Do not rewrite, approve or send the report.
 - Identify missing evidence rather than making assumptions.
+- Avoid listing correct information or duplicating findings.
 
 Tone: Professional, concise and objective.
 
@@ -124,9 +126,12 @@ P10 provides an **independent, evidence-based review of client report drafts**, 
 
 ## 6. Version History & Audit Log
 
+
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial evidence-based report review using checklist prompting and flexible findings | Testing pending | To be documented after baseline testing |
+| **v1.0** | Initial evidence-based review using checklist prompting and flexible findings | Detected all seven predefined issue groups, but produced lengthy, repetitive findings (4.50/5) | Accurate issue detection needs concise, focused reporting |
+| **v1.1** | Restricted findings to issues requiring action, reduced repetition and clarified approval boundaries | Testing pending | To be evaluated using the same T01 dataset |
+
 
 ### v1.0 — Initial Draft
 
@@ -167,14 +172,69 @@ Reference Information:
 [REFERENCE_INFORMATION]
 ```
 
+**Test:** T01 — GlowCo Skincare Report Evidence & Compliance Review.
 
-**Test:** T01 — GlowCo Skincare Report Evidence & Compliance Review (planned).
+**Observed result:** P10 v1.0 identified all seven predefined issue groups, including incorrect click figures, unsupported performance explanations, inaccurate action completion, invented deadlines, missing disclosures and unapproved commitments. However, the response was unnecessarily lengthy, repeated findings across multiple sections and included confirmations of correct information. Some additional observations were presented as requirements despite not being explicitly mandatory.
+
+**Lesson learned:** A simple evidence-based review prompt can identify important reporting issues without complex verdict rules. However, clearer output constraints are needed to improve conciseness, reduce repetition and distinguish mandatory corrections from optional improvements.
+
+**Reason for refinement:** Focus the review on actionable issues, eliminate redundant checks and clarify that the Account Manager retains responsibility for final approval.
+
+
+### v1.1 — Concise Review & Output Refinement
+
+**Date:** 26 November 2026
+
+**Reason for revision:** The v1.0 test identified all seven expected issue groups but produced lengthy and repetitive findings, including unnecessary confirmations of correct information.
+
+**Changes from v1.0:**
+- Focused findings on errors and information requiring correction or confirmation.
+- Removed unnecessary reporting of correct information.
+- Reduced duplicate findings and repeated recommendations.
+- Clarified that revisions are required before Account Manager approval.
+
+**Complete prompt:**
+```text
+Role:
+You are a Client Report Reviewer at an Australian digital marketing agency.
+
+Action:
+Review the draft client report against the supplied reference information.
+
+Context:
+Check campaign figures, interpretations, action updates, commitments and reporting requirements for accuracy and completeness.
+
+Expected Output:
+1. Review Findings
+- Identify only reporting errors, unsupported claims, missing requirements and information requiring confirmation.
+- Briefly explain the evidence and recommend corrections without repeating findings.
+2. Overall Assessment
+- Summarise whether the report requires revision before Account Manager approval.
+- Highlight only the main unresolved issues without repeating the full findings.
+
+Constraints:
+- Use only the supplied reference information; do not invent facts, commitments or reporting rules.
+- Distinguish incorrect information from claims that cannot be verified.
+- Do not rewrite, approve or send the report.
+- Identify missing evidence rather than making assumptions.
+- Avoid listing correct information or duplicating findings.
+
+Tone: Professional, concise and objective.
+
+Draft Client Report:
+[DRAFT_REPORT]
+
+Reference Information:
+[REFERENCE_INFORMATION]
+```
+
+
+**Test:** T01 — GlowCo Skincare Report Evidence & Compliance Review, using the same dataset as v1.0.
 
 **Observed result:** Testing pending.
 
 **Lesson learned:** To be documented after testing.
 
-**Potential refinement:** Use observed results to determine whether more specific review instructions, evidence references or output formatting are needed.
 
 
 ## 7. Iteration & Testing Evidence
@@ -207,23 +267,29 @@ Assess six criteria on a **1–5 scale**:
 - Requirement coverage: Applicable mandatory requirements checked / Total applicable requirements.
 - Correction relevance: Recommendations that address identified issues without introducing unsupported content.
 
+
 ### 7.2 Test Results & Version Comparison
 
-| Criterion | v1.0 (/5) |
-|---|---:|
-| Factual verification | Pending |
-| Evidence-grounded claim review | Pending |
-| Reporting compliance | Pending |
-| Action and commitment accuracy | Pending |
-| Issue detection and precision | Pending |
-| Actionability and usability | Pending |
-| **Overall average (/5)** | **Pending** |
+| Criterion | v1.0 (/5) | v1.1 (/5) |
+|---|---:|---:|
+| Factual verification | 5 | Pending |
+| Evidence-grounded claim review | 5 | Pending |
+| Reporting compliance | 5 | Pending |
+| Action and commitment accuracy | 5 | Pending |
+| Issue detection and precision | 4 | Pending |
+| Actionability and usability | 3 | Pending |
+| **Overall average (/5)** | **4.50** | **Pending** |
 
-**v1.0 findings:** Testing pending.
+**v1.0 findings:** The prompt identified all seven predefined issue groups, including incorrect figures, unsupported explanations, inaccurate action updates, invented deadlines, missing disclosures and unapproved commitments. However, the response was lengthy, repeated findings and included unnecessary confirmations of correct information. Some additional observations were overstated as mandatory corrections.
 
-**Overall finding:** To be documented after baseline evaluation.
+**Overall finding:** P10 v1.0 demonstrated strong issue detection but requires improvement in conciseness, output clarity and practical usability.
 
-**Evidence:** Test data and original AI-generated output will be linked after testing.
+**Lesson learned:** Evidence-based checklist prompting can detect important reporting problems without complex verification rules. Targeted output constraints may improve usability while preserving accuracy.
+
+**Evidence:**
+- [P10 Test Data](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF04-client-reporting-followup/report-compliance-data.md)
+- [v1.0 ChatGPT Output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P10/v1.0-output.md)
+
 
 ## Related Prompts & Navigation
 
