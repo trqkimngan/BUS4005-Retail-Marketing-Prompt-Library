@@ -28,3 +28,12 @@ WF04 — Client Reporting & Follow-Up
 The diagram illustrates a typical client-service lifecycle. **Workflows may also operate independently** when triggered and when their required inputs are available. Prompt outputs are reviewed at defined human checkpoints before being used in subsequent activities.
 
 Each workflow guide documents its business purpose, trigger, prompt sequence, human-in-the-loop responsibilities and links to individual prompt files.
+
+
+## 3. Business Value & Automation Approach
+
+The four workflows form an AI-assisted client and campaign operations framework for digital marketing agencies. They aim to reduce repetitive administrative work, improve reporting consistency, identify campaign issues earlier and support evidence-based decisions.
+
+Prompts automate preliminary drafting, analysis and review tasks rather than operational decisions. Account Managers and Marketing Specialists verify outputs, approve actions and provide confirmed information to subsequent workflows.
+
+The proposed approach can be piloted using task completion time, output accuracy, correction rates and staff feedback before wider adoption.
