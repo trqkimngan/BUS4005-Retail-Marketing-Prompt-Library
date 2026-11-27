@@ -2,41 +2,43 @@
 
 **Workflow:** WF04 — Client Reporting & Follow-Up  
 **Step:** 3 of 3 | **User:** Account Manager  
-**Current version:** v1.2 | **Status:** Tested — Further Refinement Needed  
+**Current version:** v1.3 | **Status:** Final — Tested  
 **Updated:** 27 November 2026
 
 
-## 1. Prompt Text (Current Version: v1.2)
+
+## 1. Prompt Text (Current Version: v1.3)
 
 **Strategy:** Evidence-based verification and checklist prompting.
 
-> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the client report and reference information.
+> Copy the prompt below into an AI tool and replace the three placeholders with the client name, draft report and reference information.
 
 ```text
 Role:
 You are a Client Report Reviewer at an Australian digital marketing agency.
 
 Action:
-Review the draft client report against the supplied reference information.
+Review the draft report for [CLIENT_NAME] against the supplied reference information.
 
 Context:
-Check campaign figures, interpretations, action updates, commitments and reporting requirements for accuracy and completeness.
+Verify campaign figures, interpretations, action updates, commitments and reporting requirements for the specified client.
 
 Expected Output:
 1. Review Findings
-- Identify only reporting errors, unsupported claims, missing requirements and information requiring confirmation.
-- Briefly explain the evidence and recommend corrections without repeating findings.
+- Separate Required Corrections from Optional Improvements.
+- Group related issues, briefly explain the evidence and recommend corrections.
 2. Overall Assessment
 - State whether revisions are required before Account Manager approval.
-- Briefly highlight the main unresolved issues without repeating the findings.
+- Summarise the main unresolved issues.
 
 Constraints:
-- Use only the supplied reference information; do not invent facts, commitments or reporting rules.
-- Distinguish incorrect information from claims that cannot be verified.
-- Distinguish required corrections from optional improvements based on the supplied reporting requirements.
+- Use only supplied evidence and requirements; do not invent information or commitments.
+- Flag factual errors, unsupported claims and explicit rule violations as required corrections.
+- Treat missing contextual details as optional unless explicitly required.
+- Distinguish unverified information from confirmed errors.
+- Verify calculations and preserve correct information.
+- Avoid duplicate findings, unnecessary observations and repeated recommendations.
 - Do not rewrite, approve or send the report.
-- Identify missing evidence rather than making assumptions.
-- Avoid listing correct information or duplicating findings.
 
 Tone: Professional, concise and objective.
 
@@ -51,14 +53,16 @@ Reference Information:
 
 | Placeholder | Information Required | Source | Required? |
 |---|---|---|---|
+| `[CLIENT_NAME]` | Name of the client whose report is being reviewed | Client brief or account records | Yes |
 | `[DRAFT_REPORT]` | Complete client-facing report requiring review, including campaign results and action updates | P09-generated report or existing agency draft | Yes |
-| `[REFERENCE_INFORMATION]` | Verified campaign data, reviewed insights, confirmed action updates, reporting limitations and applicable agency or client requirements | Approved campaign records, analyst findings and agency reporting guidelines | Yes |
+| `[REFERENCE_INFORMATION]` | Verified campaign data, reviewed insights, confirmed action updates, reporting limitations and applicable requirements | Approved campaign records, analyst findings and agency reporting guidelines | Yes |
 
-**Input guidance:** Provide the draft report and its supporting reference information. Include verified campaign results, confirmed actions, known reporting limitations and relevant reporting requirements.
+**Input guidance:** Provide the client name, complete draft report and supporting reference information. Include verified campaign results, confirmed actions, known limitations and applicable reporting requirements.
 
-**Evidence handling:** P10 compares report content against the supplied reference information. Missing evidence should be identified rather than treated as proof of an error.
+**Evidence handling:** P10 compares the draft against supplied reference information. Missing evidence should be identified rather than treated as proof of an error.
 
 **Review boundary:** P10 identifies issues and recommends corrections but does not independently verify source data, rewrite the report or approve its release.
+
 
 ## 2. Intended Workflow or Task
 
@@ -127,11 +131,14 @@ P10 provides an **independent, evidence-based review of client report drafts**, 
 
 ## 6. Version History & Audit Log
 
+
 | Version | Change Made | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial evidence-based review using checklist prompting and flexible findings | Detected 7/7 predefined issue groups, but produced lengthy and repetitive findings (4.50/5) | Accurate detection requires concise, focused reporting |
-| **v1.1** | Focused findings on errors, reduced repetition and clarified approval boundaries | Detected 7/7 issue groups with clearer, more concise findings (4.83/5) | Focused output instructions improve usability without reducing detection |
-| **v1.2** | Distinguished required corrections from optional improvements and clarified approval-readiness wording | Detected 7/7 issue groups in a compact review; duplicate and overstated findings remained (4.83/5) | Human review is still needed to identify redundant findings and optional improvements |
+| **v1.0** | Initial evidence-based review using checklist prompting and flexible findings | Detected 7/7 issue groups but produced lengthy, repetitive findings and overstated requirements (4.17/5) | Accurate detection alone does not ensure precise, usable findings |
+| **v1.1** | Focused findings on errors, reduced repetition and clarified approval boundaries | Detected 7/7 issue groups with more concise recommendations, although classification and approval wording remained imperfect (4.50/5) | Focused output instructions improve usability |
+| **v1.2** | Distinguished required corrections from optional improvements and clarified approval-readiness wording | Detected 7/7 issue groups with clearer approval wording, but duplicate and overstated findings remained (4.50/5) | More specific instructions do not eliminate all false positives |
+| **v1.3** | Added client identification, clearer classification rules, calculation checks and concise output instructions | Detected 7/7 issue groups with actionable recommendations and accurate approval-readiness assessment (4.83/5) | Focused constraints improved usability and precision, although human review remains necessary |
+
 
 
 ### v1.0 — Initial Draft
@@ -285,15 +292,78 @@ Reference Information:
 
 
 
+### v1.3 — Client-Specific Review & Final Refinement
+
+**Date:** 27 November 2026
+
+**Reason for revision:** The v1.2 test maintained strong issue detection but still produced duplicate findings and incorrectly classified some optional improvements as required corrections.
+
+**Changes from v1.2:**
+- Added `[CLIENT_NAME]` for client-specific review.
+- Separated required corrections from optional improvements.
+- Strengthened calculation verification and evidence-based classification.
+- Simplified the review structure and reduced unnecessary repetition.
+
+**Complete prompt:** 
+```text
+Role:
+You are a Client Report Reviewer at an Australian digital marketing agency.
+
+Action:
+Review the draft report for [CLIENT_NAME] against the supplied reference information.
+
+Context:
+Verify campaign figures, interpretations, action updates, commitments and reporting requirements for the specified client.
+
+Expected Output:
+1. Review Findings
+- Separate Required Corrections from Optional Improvements.
+- Group related issues, briefly explain the evidence and recommend corrections.
+2. Overall Assessment
+- State whether revisions are required before Account Manager approval.
+- Summarise the main unresolved issues.
+
+Constraints:
+- Use only supplied evidence and requirements; do not invent information or commitments.
+- Flag factual errors, unsupported claims and explicit rule violations as required corrections.
+- Treat missing contextual details as optional unless explicitly required.
+- Distinguish unverified information from confirmed errors.
+- Verify calculations and preserve correct information.
+- Avoid duplicate findings, unnecessary observations and repeated recommendations.
+- Do not rewrite, approve or send the report.
+
+Tone: Professional, concise and objective.
+
+Draft Client Report:
+[DRAFT_REPORT]
+
+Reference Information:
+[REFERENCE_INFORMATION]
+```
+
+**Test:** T01 — GlowCo Skincare Report Evidence & Compliance Review, using the same deliberately flawed synthetic report and reference information as previous versions.
+
+**Observed result:** P10 v1.3 detected all seven predefined issue groups, including incorrect click figures, unsupported Google Ads and Meta Ads interpretations, missing measurement disclosures, inaccurate action updates and unapproved campaign commitments.
+
+The review preserved the correct percentage changes, grouped related performance issues and provided actionable recommendations. It correctly concluded that the report required revision before Account Manager approval.
+
+Minor limitations remained. The omitted landing-page approval deadline was classified as a required correction, while an optional recommendation unnecessarily confirmed that the unreported combined click change should remain unchanged. The Executive Snapshot improvement also partially overlapped with the required measurement disclosure.
+
+**Lesson learned:** A concise, client-specific review prompt can maintain strong issue detection while improving clarity and usability. Human verification remains important for distinguishing mandatory corrections from optional improvements and removing unnecessary findings.
+
+**Final decision:** v1.3 — Final — Tested.
+
 ## 7. Iteration & Testing Evidence
 
 ### 7.1 Testing Method & Evaluation Criteria
 
-**Method:** Test P10 using an original P09-generated GlowCo Skincare client report and the corresponding verified reporting information. Compare the AI review against an independently prepared checklist of expected findings. Evaluate whether the prompt identifies reporting problems, provides evidence-based corrections and avoids incorrectly flagging supported information.
+
+**Method:** Test P10 using a deliberately flawed synthetic GlowCo Skincare client report and corresponding verified reference information. Use the same T01 dataset across v1.0–v1.3 to compare issue detection, evidence grounding, finding precision and usability against seven predefined issue groups.
 
 **Platform:** ChatGPT  
 **Scenario:** T01 — GlowCo Skincare Report Evidence & Compliance Review  
-**Inputs:** Original P09 report and reference information containing verified metrics, reviewed insights, confirmed actions and reporting requirements.
+**Inputs:** Synthetic client report containing deliberate reporting errors, verified campaign metrics, confirmed action updates, measurement limitations and reporting requirements.
+
 
 Assess six criteria on a **1–5 scale**:
 
@@ -319,32 +389,36 @@ Assess six criteria on a **1–5 scale**:
 
 ### 7.2 Test Results & Version Comparison
 
-| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
-|---|---:|---:|---:|
-| Factual verification | 5 | 5 | 5 |
-| Evidence-grounded claim review | 5 | 5 | 5 |
-| Reporting compliance | 5 | 5 | 5 |
-| Action and commitment accuracy | 5 | 5 | 5 |
-| Issue detection and precision | 4 | 4 | 4 |
-| Actionability and usability | 3 | 5 | 5 |
-| **Overall average (/5)** | **4.50** | **4.83** | **4.83** |
+**Evaluation approach:** All four outputs were retrospectively reassessed using the same six criteria, with greater emphasis on concise findings, correct classification and practical usability.
 
-**v1.0 findings:** Identified all seven predefined issue groups but produced lengthy, repetitive findings and unnecessary confirmations of correct information.
+| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) | v1.3 (/5) |
+|---|---:|---:|---:|---:|
+| Factual verification | 5 | 5 | 5 | 5 |
+| Evidence-grounded claim review | 5 | 5 | 5 | 5 |
+| Reporting compliance | 4 | 5 | 5 | 5 |
+| Action and commitment accuracy | 5 | 5 | 5 | 5 |
+| Issue detection and precision | 3 | 3 | 3 | 4 |
+| Actionability and usability | 3 | 4 | 4 | 5 |
+| **Overall average (/5)** | **4.17** | **4.50** | **4.50** | **4.83** |
 
-**v1.1 findings:** Maintained detection of all seven issue groups while improving conciseness and correction recommendations. Minor overclassification of optional reporting details and imprecise approval wording remained.
+**v1.0 findings:** Detected all seven predefined issue groups but produced lengthy, repetitive findings, unnecessary confirmations and some overstated requirements.
 
-**v1.2 findings:** Maintained detection of all seven issue groups and produced a compact review table with a clear approval-readiness assessment. However, a duplicate finding and optional improvements treated as required corrections remained.
+**v1.1 findings:** Maintained full issue detection and improved conciseness and actionability. However, optional reporting details were still classified as mandatory, and approval-readiness wording remained imprecise.
 
-**Overall finding:** P10 improved from **4.50/5 (v1.0)** to **4.83/5 (v1.1 and v1.2)**. The main improvement was actionability and usability, while detection of the predefined reporting issues remained strong.
+**v1.2 findings:** Maintained full detection with clearer approval-readiness wording and a structured review. However, duplicated click findings and misclassified optional improvements reduced precision.
 
-**Lesson learned:** Evidence-based checklist prompting can identify significant reporting problems without complex rules. Focused output instructions improve usability, but human review remains necessary to distinguish mandatory corrections from optional improvements.
+**v1.3 findings:** Detected all seven predefined issue groups and produced concise, grouped recommendations. It preserved correct percentage changes, accurately assessed approval readiness and improved client-specific review. Minor overclassification and unnecessary optional observations remained.
+
+**Overall finding:** Under the revised scoring approach, P10 improved from **4.17/5 (v1.0)** to **4.83/5 (v1.3)**. All versions detected 7/7 predefined issue groups, while the refinements progressively improved practical usability and finding precision.
+
+**Lesson learned:** Evidence-based checklist prompting supported consistent issue detection, while more focused instructions improved the usefulness of review findings. Human oversight remains necessary to assess finding classification, relevance and evidence gaps.
 
 **Evidence:**
 - [P10 Test Data](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF04-client-reporting-followup/report-compliance-data.md)
 - [v1.0 ChatGPT Output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P10/v1.0-output.md)
 - [v1.1 ChatGPT Output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P10/v1.1-output.md)
 - [v1.2 ChatGPT Output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P10/v1.2-output.md)
-
+- [v1.3 ChatGPT Output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P10/v1.3-output.md)
 
 ## Related Prompts & Navigation
 
