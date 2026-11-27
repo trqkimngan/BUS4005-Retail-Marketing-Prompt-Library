@@ -5,7 +5,7 @@
 **Workflow owner:** Account Manager  
 **Workflow type:** Recurring and event-triggered  
 **Prompts in this workflow:** P08, P09, P10  
-**Last updated:** 25 November 2026
+**Last updated:** 27 November 2026
 
 
 
@@ -60,12 +60,11 @@ The workflow addresses three challenges:
          & Approves Delivery
 ```
 
-**Prompt chaining:** P08 classifies documented action statuses using defined rules. P09 drafts a client-facing report from verified campaign results, reviewed action updates and client-specific reporting requirements. P10 checks individual claims, required report content and documented exceptions against the supplied evidence.
+**Prompt chaining:** P08 reviews documented action progress against recorded statuses and supporting evidence. P09 converts verified campaign results and confirmed action updates into a client-facing report adapted to the audience, template and requested format. P10 reviews the draft against reference information to identify factual errors, unsupported claims, missing requirements and unapproved commitments.
 
-**Workflow flexibility:** Each prompt can operate independently when equivalent information is supplied. Missing or unverified information must not be treated as confirmed, and identified reporting defects must be corrected and rechecked before delivery.
+**Workflow flexibility:** Each prompt can operate independently when equivalent information is supplied. Missing or unverified information must not be presented as confirmed, and required corrections must be resolved before report approval.
 
-**Human oversight:** The Account Manager verifies action progress, reviews the report and approves its release. AI does not approve client communications or execute reporting decisions.
-
+**Human oversight:** The Account Manager verifies action progress, reviews AI findings and approves the final report. AI does not modify action records, approve commitments or distribute client reports.
 
 ## 3. Human-in-the-Loop Points
 
@@ -84,9 +83,8 @@ The workflow addresses three challenges:
 
 | File | Prompt | Main Output | Primary Strategy | Status |
 |---|---|---|---|---|
-| [P08-action-followup-reviewer.md](../prompts/04-client-reporting-followup/P08-action-followup-reviewer.md) | Action Follow-Up Reviewer | Classified action statuses, supporting evidence and required follow-ups | Rule-based classification | Not started |
-| [P09-client-report-generator.md](../prompts/04-client-reporting-followup/P09-client-report-generator.md) | Client Report Generator | Evidence-grounded, client-facing campaign report | Grounded generation; self-checking to be tested | Not started |
-| [P10-report-compliance-reviewer.md](../prompts/04-client-reporting-followup/P10-report-compliance-reviewer.md) | Report Evidence & Compliance Reviewer | Claim-level audit, requirement and exception checks, and release recommendation | Controlled verdicts, counterfactual reasoning and override rules | Not started |
+| [P08-action-followup-reviewer.md](../prompts/04-client-reporting-followup/P08-action-followup-reviewer.md) | Action Follow-Up Reviewer | Evidence-based action assessments, discrepancies and follow-ups | Rule-based status reconciliation and evidence checking | v1.2 — Final; baseline and additional tests passed |
+| [P09-client-report-generator.md](../prompts/04-client-reporting-followup/P09-client-report-generator.md) | Client Report Generator | Audience-adapted, evidence-grounded client report | RACE, template-guided generation and audience adaptation | v1.2 — Final; baseline and additional tests passed |
+| [P10-report-compliance-reviewer.md](../prompts/04-client-reporting-followup/P10-report-compliance-reviewer.md) | Report Evidence & Compliance Reviewer | Required corrections, optional improvements and approval-readiness assessment | Evidence-based verification and checklist prompting | v1.3 — Final; baseline tested |
 
-**Test inputs:** Synthetic prior-period action registers, supporting progress evidence, verified campaign reporting briefs, client-specific reporting requirements, exception registers and draft reports maintained in `test-data/WF04-client-reporting-followup/`.
-
+**Test inputs:** Synthetic action registers, progress evidence, verified campaign reporting briefs, client reporting preferences and draft reports maintained in `test-data/WF04-client-reporting-followup/`.
