@@ -1,7 +1,7 @@
 
 # Prompt Index & Audit Log
 
-This folder contains **10 reusable AI prompts across four digital marketing agency workflows**. Each prompt file documents its instructions, intended business application, automation potential, risks, version history and testing evidence.
+This folder contains **10 reusable AI prompts across four digital marketing agency workflows**. Each prompt file documents its instructions, intended business application, automation potential, risks, all version history and testing evidence.
 
 ## 1. Prompt Index
 
@@ -14,43 +14,54 @@ This folder contains **10 reusable AI prompts across four digital marketing agen
 | [P05 — Campaign Data Quality & Readiness Reviewer](03-campaign-monitoring/P05-data-readiness-reviewer.md) | WF03 | v1.3 | Final — baseline and additional tests completed |
 | [P06 — Campaign Performance & Anomaly Interpreter](03-campaign-monitoring/P06-performance-interpreter.md) | WF03 | v1.3 | Final — baseline tested |
 | [P07 — Campaign Issue Response & Escalation Planner](03-campaign-monitoring/P07-issue-escalation-planner.md) | WF03 | v1.2 | Final — baseline tested |
-| [P08 — Action Follow-Up Reviewer](04-client-reporting-followup/P08-action-followup-reviewer.md) | WF04 | — | Not started |
-| [P09 — Client Report Generator](04-client-reporting-followup/P09-client-report-generator.md) | WF04 | — | Not started |
-| [P10 — Report Compliance Reviewer](04-client-reporting-followup/P10-report-compliance-reviewer.md) | WF04 | — | Not started |
-
+| [P08 — Action Follow-Up Reviewer](04-client-reporting-followup/P08-action-followup-reviewer.md) | WF04 | v1.2 | Final — baseline and additional tests completed |
+| [P09 — Client Report Generator](04-client-reporting-followup/P09-client-report-generator.md) | WF04 | v1.2 | Final — baseline and additional tests completed |
+| [P10 — Report Evidence & Compliance Reviewer](04-client-reporting-followup/P10-report-compliance-reviewer.md) | WF04 | v1.3 | Final — baseline tested |
 
 
 ## 2. Consolidated Prompt Audit Log
 
 This table summarises key revisions and outcomes. Refer to each individual prompt file for complete version histories, observed results and testing evidence.
 
+
 | Prompt Version | Key Change | Observed Effect / Lesson |
 |---|---|---|
-| P01 — v1.0 | Initial RACE prompt | Established the email and internal-note structure; clearer grounding needed |
-| P01 — v1.1 | Improved information handling | Better clarity; distinguish confirmed and missing details |
-| P01 — v1.2 | Refined client-update handling | Improved consistency; prioritise updated information |
-| **P01 — v1.3 (Final)** | Strengthened communication and safeguards | Passed 3 additional tests; handled incomplete, unstructured and updated inputs |
-| P02 — v1.0 | Initial RACE meeting planner | 3.67/5; prioritisation and ownership needed improvement |
-| P02 — v1.1 | Added priorities and accountability | 4.50/5; stronger agenda guidance and deadline grounding needed |
-| **P02 — v1.2 (Final)** | Refined agenda, deadlines and approval handling | 4.83/5; passed 2 additional validation tests |
-| P03 — v1.0 | Initial RACE-based KPI review | 3.83/5; misclassified CTR and generated unsupported follow-ups |
-| P03 — v1.1 | Added alignment categories and objective-level checks | 4.67/5; improved accuracy but repeated findings and introduced unsupported roles |
-| P03 — v1.2 | Consolidated issues and added structured handover | 4.83/5; improved usability but omitted partially aligned CTR from handover |
-| **P03 — v1.3 (Final)** | Expanded handover into four KPI categories | 5.00/5 on baseline; retained all proposed KPIs and identified measurement gaps |
-| P04 — v1.0 | Initial campaign change and impact review | 4.17/5; accurate budgets but repetitive actions and approval ambiguity |
-| P04 — v1.1 | Prioritised follow-ups and clarified approval requirements | 4.33/5; more concise but some repetition and operational ambiguity remained |
-| **P04 — v1.2 (Final)** | Clarified impact status, approvals and implementation boundaries | 5.00/5 on baseline; passed T02 and T03 with minor limitations identified |
-| P05 — v1.0 | Initial RACE prompt for data-readiness assessment | 4.50/5; correct classifications but repeated issues and overlapping actions |
-| P05 — v1.1 | Consolidated unresolved issues and limited follow-ups | 4.67/5; reduced duplication but lost practical revalidation details |
-| P05 — v1.2 | Added reporting implications, revalidation and overall readiness assessment | 4.83/5; improved actionability but included repetition, unnecessary actions and unsupported approval wording |
-| **P05 — v1.3 (Final)** | Focused follow-ups on unresolved issues and clarified reporting boundaries | **5.00/5** on baseline; passed additional cross-client contamination test while preserving independently validated metrics |
-| P06 — v1.0 | Initial RACE prompt for performance interpretation and anomaly detection | 4.00/5; accurate findings but six actions, repetition and an unfocused handover |
-| P06 — v1.1 | Consolidated anomalies and prioritised investigations | 4.50/5; reduced actions to three but retained broad investigations and repetition |
-| P06 — v1.2 | Simplified standalone interpretation and strengthened accuracy constraints | 4.83/5; accurate insights but three investigations partially overlapped |
-| **P06 — v1.3 (Final)** | Prioritised high-value investigations with specific checks and objectives | **5.00/5** on baseline; produced two focused investigations without unsupported conclusions |
-| P07 — v1.0 | Initial RACE prompt for issue-response and escalation planning | 4.50/5; correct handling of three issues but repetitive actions and vague timing |
-| P07 — v1.1 | Clarified ownership, follow-up timing and escalation conditions | 4.67/5; improved coordination but repeated responsibilities and decisions across sections |
-| **P07 — v1.2 (Final)** | Consolidated issue actions and restricted unnecessary analysis | **5.00/5** on baseline; produced an actionable plan with clear ownership, deadlines and escalation safeguards |
+| P01 — v1.0 | Initial RACE prompt | Established email and internal-note structure; clearer grounding needed |
+| P01 — v1.1 | Improved information handling | Improved clarity; separated confirmed and missing details |
+| P01 — v1.2 | Refined client-update handling | Improved consistency; prioritised updated information |
+| **P01 — v1.3 (Final)** | Strengthened communication and safeguards | Passed three additional tests covering incomplete, unstructured and updated inputs |
+| P02 — v1.0 | Initial RACE meeting planner | Prioritisation and ownership needed improvement |
+| P02 — v1.1 | Added priorities and accountability | Improved structure; deadline grounding needed refinement |
+| **P02 — v1.2 (Final)** | Refined agenda, deadlines and approval handling | Clearer planning; passed two additional validation tests |
+| P03 — v1.0 | Initial RACE-based KPI review | Misclassified CTR and introduced unsupported follow-ups |
+| P03 — v1.1 | Added alignment categories and objective-level checks | Improved accuracy; repetition and unsupported roles remained |
+| P03 — v1.2 | Consolidated issues and structured handover | Improved usability; omitted partially aligned CTR from handover |
+| **P03 — v1.3 (Final)** | Expanded handover into four KPI categories | Retained all proposed KPIs and identified measurement gaps |
+| P04 — v1.0 | Initial campaign change and impact review | Accurate budgets; repetitive actions and approval ambiguity remained |
+| P04 — v1.1 | Prioritised follow-ups and clarified approvals | More concise; some operational ambiguity remained |
+| **P04 — v1.2 (Final)** | Clarified impact status, approvals and implementation boundaries | Clearer decisions; passed two additional tests with minor limitations |
+| P05 — v1.0 | Initial data-readiness assessment | Correct classifications; repeated issues and overlapping actions |
+| P05 — v1.1 | Consolidated unresolved issues and limited follow-ups | Reduced duplication; omitted practical revalidation details |
+| P05 — v1.2 | Added reporting implications and revalidation | Improved actionability; some repetition and unsupported approvals remained |
+| **P05 — v1.3 (Final)** | Focused follow-ups and clarified reporting boundaries | Passed baseline and cross-client validation; preserved verified metrics |
+| P06 — v1.0 | Initial performance and anomaly interpretation | Accurate findings; repetitive actions and unfocused handover |
+| P06 — v1.1 | Consolidated anomalies and prioritised investigations | Reduced actions; broad investigations and repetition remained |
+| P06 — v1.2 | Simplified interpretation and strengthened accuracy | Accurate insights; some investigations overlapped |
+| **P06 — v1.3 (Final)** | Prioritised specific, high-value investigations | Produced two focused investigations without unsupported conclusions |
+| P07 — v1.0 | Initial issue-response and escalation planning | Correct issue handling; repetitive actions and vague timing |
+| P07 — v1.1 | Clarified ownership, timing and escalation | Improved coordination; repeated responsibilities remained |
+| **P07 — v1.2 (Final)** | Consolidated actions and restricted unnecessary analysis | Clear ownership, deadlines and escalation safeguards |
+| P08 — v1.0 | Initial action-status reconciliation | Detected key discrepancies; excessive repetition and follow-ups |
+| P08 — v1.1 | Focused discrepancy reporting and follow-ups | Reduced duplication and unnecessary monitoring |
+| **P08 — v1.2 (Final)** | Standardised AI assessments and summary counts | Accurate reconciliation; passed two additional status-handling tests |
+| P09 — v1.0 | Initial audience-adaptive report generation | Accurate reporting; excessive length and internal notes |
+| P09 — v1.1 | Added output-format control and concise reporting | Improved readability; repeated limitations remained |
+| **P09 — v1.2 (Final)** | Refined action reporting and output boundaries | Clearer client reports; passed two format and audience tests |
+| P10 — v1.0 | Initial evidence-based report review | Detected key issues; lengthy and repetitive findings |
+| P10 — v1.1 | Focused findings and clarified approval boundaries | Improved clarity; optional details still misclassified |
+| P10 — v1.2 | Distinguished corrections and improved approval wording | Clearer assessment; duplicate and overstated findings remained |
+| **P10 — v1.3 (Final)** | Added client-specific review and stronger verification rules | Detected all seven issue groups; improved usability with minor classification limitations |
+
 
 
 
