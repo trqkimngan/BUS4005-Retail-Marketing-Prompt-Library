@@ -61,7 +61,7 @@ Reusable input placeholders, business-specific constraints and structured output
 | P03 | Campaign KPI & Measurement Readiness Checker | WF02 — Campaign Planning & Changes | High — preliminary alignment and readiness checks | Medium | v1.3 — Baseline and additional tests completed |
 | P04 | Campaign Change & Budget Impact Reviewer | WF02 — Campaign Planning & Changes | Medium — impact assessment and planning | High | v1.2 — Baseline and additional tests completed |
 | P05 | Campaign Data Quality & Readiness Reviewer | WF03 — Campaign Monitoring & Issue Response | High — preliminary readiness classification | Medium | v1.3 — Baseline and additional tests completed |
-| P06 | Campaign Performance & Anomaly Interpreter | WF03 — Campaign Monitoring & Issue Response | High — interpretation and insight drafting | Medium | v1.3 — Tested |
+| P06 | Campaign Performance & Anomaly Interpreter | WF03 — Campaign Monitoring & Issue Response | High — preliminary performance interpretation | Medium | v1.3 — Baseline and additional tests completed |
 | P07 | Campaign Issue Response & Escalation Planner | WF03 — Campaign Monitoring & Issue Response | Medium — issue triage and response planning | High | v1.2 — Tested |
 | P08 | Action Follow-Up Reviewer | WF04 — Client Reporting & Follow-Up | Medium — action-status reconciliation | Medium | v1.2 — Tested |
 | P09 | Client Report Generator | WF04 — Client Reporting & Follow-Up | High — report drafting and synthesis | High | v1.2 — Tested |
@@ -114,18 +114,18 @@ The library adopts a structured zero-shot approach within a RACE-inspired framew
 
 | Prompting Strategy | Applicable Prompts | Application & Design Rationale |
 |---|---|---|
-| Role framing and contextual prompting | P01–P05 | Establishes agency-specific responsibilities and business context to produce relevant, professionally appropriate responses. |
-| Reusable variables and information extraction | P01–P05 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
-| Task decomposition | P01–P05 | Separates complex tasks into distinct components, improving completeness, consistency and reviewability. |
-| Structured outputs and format constraints | P01–P05 | Standardises emails, agendas, assessment tables, follow-up actions and handovers while reducing unnecessary content and editing. |
-| Conditional instructions | P01–P05 | Accommodates missing information, pending decisions and alternative workflow conditions without unsupported assumptions. |
-| Grounding and scope constraints | P01–P05 | Limits hallucination, unsupported conclusions and unauthorised decisions by defining evidence and operational boundaries. |
+| Role framing and contextual prompting | P01–P06 | Establishes agency-specific responsibilities and business context to produce relevant, professional responses. |
+| Reusable variables and information extraction | P01–P06 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
+| Task decomposition | P01–P06 | Separates complex tasks into distinct components, improving completeness, consistency and reviewability. |
+| Structured outputs and format constraints | P01–P06 | Standardises business outputs while reducing unnecessary content and editing. |
+| Conditional instructions | P01–P06 | Accommodates missing information, pending decisions and alternative workflow conditions without unsupported assumptions. |
+| Grounding and scope constraints | P01–P06 | Limits hallucination, unsupported conclusions and unauthorised decisions through explicit evidence and operational boundaries. |
 | Fixed classification taxonomies | P03, P05 | Standardises KPI alignment and metric-readiness classifications to improve analytical consistency. |
-| Evidence-status classification | P03–P05 | Distinguishes confirmed findings, potential impacts and unverified information to limit unsupported conclusions. |
-| Prioritisation and action constraints | P02–P05 | Focuses follow-up actions on critical decisions and unresolved issues while improving accountability and operational usability. |
-| Objective-level coverage assessment | P03 | Evaluates whether each campaign objective has a directly aligned, measurable KPI, identifying gaps in measurement coverage. |
-| Selective information withholding | P05 | Restricts unreliable or unverified metrics from downstream analysis while preserving independently validated metrics. |
-
+| Evidence-status classification | P03–P05 | Distinguishes confirmed findings, potential impacts and unverified information. |
+| Prioritisation and action constraints | P02–P06 | Focuses findings and follow-up actions on critical decisions, unresolved issues and meaningful performance concerns. |
+| Objective-level coverage assessment | P03 | Identifies campaign objectives without directly aligned, measurable KPIs. |
+| Selective information withholding | P05, P06 | Excludes unreliable or unverified metrics from downstream analysis while preserving validated information. |
+| Evidence-based interpretation | P06 | Distinguishes observed performance changes from unsupported causes and significance claims. |
 
 # 3. Structured Ten-Prompt Library
 
@@ -219,7 +219,7 @@ Beyond efficiency, inconsistent communication creates client relationship and se
 - Delayed responses and unnecessary clarification exchanges.
 
 P01 standardises information handling and communication preparation while retaining client-specific personalisation, supporting faster onboarding, stronger client relationships and more reliable downstream campaign planning.
-#### 04. Automation Potential
+### 04. Automation Potential
 
 **Level: High** — Information reconciliation, email drafting and internal-note preparation are repetitive, language-based tasks suitable for substantial AI assistance. Research demonstrates productivity and quality improvements in AI-assisted professional writing (Noy & Zhang, 2023).
 
@@ -988,7 +988,162 @@ Missing data, tracking errors and cross-client contamination can undermine repor
 
 **Final selection:** v1.3 — highest baseline score (5.00/5).
 
+---
 
+## 3.6. P06 — Campaign Performance & Anomaly Interpreter
+
+**Final version:** v1.3  
+**Workflow:** WF03 — Campaign Monitoring & Issue Response  
+**Prompt documentation:** [P06 — Full Documentation & Evaluation](prompts/03-campaign-monitoring/P06-performance-interpreter.md)
+
+### 01. Prompt Text
+
+```text
+Role:
+You are a Campaign Performance Analyst at an Australian digital marketing agency.
+
+Action:
+Review the supplied campaign performance data for [CLIENT_NAME]. Identify important performance changes, anomalies and areas requiring investigation.
+
+Context:
+Use the supplied campaign objectives, externally calculated KPIs, comparisons and analyst-confirmed data readiness. Interpret only metrics confirmed as ready.
+
+Expected Output:
+1. Performance Summary
+- Briefly summarise overall performance against campaign objectives and key target gaps.
+2. Changes & Anomalies
+- Provide a concise table of up to three distinct findings, supporting evidence and business implications.
+- Group related changes and prioritise meaningful concerns.
+3. Recommended Actions
+- Recommend one or two high-value investigations, adding a third only if genuinely necessary.
+- For each, specify what additional information to check and what the investigation aims to establish.
+- Do not recommend rechecking conclusions already established by the supplied data.
+
+Constraints:
+- Use only verified information; preserve client names and metric definitions.
+- Do not calculate new KPIs or percentages, or interpret excluded or unverified metrics.
+- Do not invent causes, claim unsupported significance or predict outcomes.
+- Recommend investigations, not campaign changes or escalation decisions.
+- Mention important data limitations briefly within the three requested sections.
+- Avoid repetition, completed data-validation checks and unnecessary recommendations.
+
+Tone: Professional, analytical and evidence-based.
+
+Campaign Data:
+[CAMPAIGN_DATA]
+```
+
+**Placeholders & Input Requirements**
+
+| Placeholder | Source | Required |
+|---|---|---|
+| `[CLIENT_NAME]` | Campaign records | Yes |
+| `[CAMPAIGN_DATA]` | Campaign objectives, verified advertising reports, externally calculated KPIs, comparisons, analyst-confirmed readiness and known limitations | Yes |
+
+Include verified performance metrics and a brief, analyst-confirmed P05 handover or equivalent readiness information. The full P05 output is not required.
+
+### 02. Intended Workflow or Task
+
+**Step:** 2 of 3 — WF03 Campaign Monitoring & Issue Response.
+
+- **Trigger:** Scheduled campaign performance review following data validation.
+- **Actor:** Marketing Analyst.
+- **Timing:** After metric-readiness confirmation and before issue response or client reporting.
+- **Output:** Performance summary, prioritised anomalies and investigation recommendations.
+- **Next step:** Reviewed findings inform investigations, client reporting or P07 when issue-response planning is required.
+
+**Workflow sequence:**
+
+```text
+Verified campaign data + Reviewed P05 findings (or equivalent verification)
+    → [P06] → Analyst verification
+             ├─ Verified insights → Investigation / Client reporting
+             └─ Significant unresolved issues → [P07, if required]
+```
+
+**Workflow boundary:** Source-data validation, KPI calculations, root-cause confirmation, campaign adjustments and escalation decisions remain outside its scope.
+
+### 03. Problem Being Solved
+
+Manual cross-platform performance interpretation requires an estimated 60 minutes per campaign review. At 12 reviews weekly, this represents approximately **624 hours of annual workload**.
+
+Inconsistent interpretation and unsupported explanations may delay responses to underperformance, misdirect investigations and lead to inappropriate campaign decisions.
+
+**Pain points addressed:**
+
+- Repetitive cross-platform performance interpretation.
+- Inconsistent identification of meaningful changes and anomalies.
+- Fragmented findings across advertising platforms.
+- Unsupported causal explanations and unclear investigation priorities.
+
+### 04. Automation Potential
+
+**Level: High** — Recurring comparison, synthesis and interpretation of verified campaign data are suitable for AI assistance, while root-cause investigations and operational decisions remain human-led.
+
+| Dimension | Assessment |
+|---|---|
+| Repetitiveness | High — recurring campaign performance reviews |
+| Data availability | Verified advertising reports, KPIs and readiness findings |
+| AI-supported activities | Performance interpretation, anomaly identification and investigation preparation |
+| Human judgement | Verification of findings, business implications and investigation priorities |
+| Integration potential | Advertising reports, performance dashboards and readiness summaries |
+| Estimated time saving | 66.7% — 60 to 20 minutes per review, including human verification |
+
+**Human-in-the-loop role:** The Marketing Analyst verifies findings, investigates potential causes and determines whether further action or escalation is required.
+
+**Scaling potential:** At 624 reviews annually, estimated preparation decreases from 624 to 208 hours, potentially releasing **416 staff hours annually (AUD $20,800)** at an illustrative rate of $50 per hour.
+
+**Business value:** Faster identification of underperformance, consistent analytical insights and focused investigations. Baseline testing correctly identified an 18.0% decline in clicks despite a 6.7% increase in advertising expenditure.
+
+**Success measures:** Review time, interpretation accuracy, anomaly identification accuracy and investigation relevance.
+
+### 05. Risks and Limitations
+
+| Risk / Limitation | Level | Business Impact | Mitigation |
+|---|---|---|---|
+| Interpretation of unverified metrics | High | Misleading performance conclusions | Exclude metrics without analyst-confirmed readiness |
+| Incorrect cross-platform comparisons | High | Inaccurate performance assessment | Verify metric definitions and reporting periods |
+| Hallucinated causes or explanations | High | Inappropriate campaign decisions | Distinguish observed evidence from unverified explanations |
+| Misleading anomaly assessment | Medium | Normal variation treated as underperformance | Verify comparisons and avoid unsupported significance claims |
+| Missing comparison information | Medium | Unsupported trends or conclusions | Flag evidence gaps and restrict interpretation |
+| Excessive or irrelevant recommendations | Medium | Unnecessary investigation workload | Prioritise evidence-supported investigations |
+| Automation bias | Medium | Excessive reliance on AI-generated insights | Require independent analyst verification |
+| Privacy and data security | High | Exposure of confidential campaign information | Minimise sensitive inputs, restrict access and use approved AI tools (OAIC, 2024) |
+
+**Overall risk rating: Medium** — subject to verified inputs, mandatory analyst verification and approved data-handling controls.
+
+**Operational boundary:** AI interprets prepared performance data; it does not establish root causes, authorise campaign changes or determine escalation requirements.
+
+### 06. Version History & Audit Log
+
+**Full development history:** [P06 Version History & Audit Log](prompts/03-campaign-monitoring/P06-performance-interpreter.md#6-version-history--audit-log).
+
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
+|---|---|---|---|
+| v1.0 | Initial RACE-inspired performance review | Accurate interpretation; repetitive findings, six actions and broad handover | Prioritise findings and define workflow boundaries |
+| v1.1 | Consolidated anomalies and restricted investigations | Reduced actions to three; repetition and broad investigations remained | Balance conciseness with specificity |
+| v1.2 | Enabled standalone use and strengthened grounding constraints | Accurate findings and metric exclusions; overlapping investigations remained | Define distinct investigation objectives |
+| **v1.3 (Final)** | Prioritised high-value investigations with specific checks and objectives | Two focused investigations with clear analytical objectives | Prioritise investigation quality over quantity |
+
+### 07. Testing & Evaluation Results
+
+**Method:** Comparative testing using identical synthetic campaign data (WF03 — GlowCo Skincare Weekly Campaign Performance Review) and six evaluation criteria rated on a 1–5 scale.
+
+| Criterion | v1.0 | v1.1 | v1.2 | v1.3 |
+|---|---:|---:|---:|---:|
+| Campaign and objective accuracy | 5 | 5 | 5 | 5 |
+| Performance interpretation | 5 | 5 | 5 | 5 |
+| Anomaly identification | 4 | 4 | 5 | 5 |
+| Evidence grounding | 5 | 5 | 5 | 5 |
+| Risk and boundary handling | 3 | 5 | 5 | 5 |
+| Actionability and usability | 2 | 3 | 4 | 5 |
+| **Overall average (/5)** | **4.00** | **4.50** | **4.83** | **5.00** |
+
+**Key findings:** Strengthened workflow boundaries improved risk handling from 3 to 5/5, while focused investigation requirements improved usability from 2 to 5/5.
+
+**Additional validation:** Passed the lead-generation scenario, respecting metric exclusions and missing comparisons without unsupported business-outcome claims.
+
+**Final selection:** v1.3 (5.00/5) — highest baseline score; minor repetition remains, and causal interpretations require analyst verification.
 
 ## 4. Iterative Testing & Evaluation
 
