@@ -1,7 +1,7 @@
 # Main Assessment Report — AI Prompt Library for Digital Marketing Agency Operations
 
 > **BUS4005 | Assessment 1 — Prompt Library & Consultancy Pitch**  
-> **Student:** Quy Kim Ngan Tran  
+> **Student:** Quy Kim Ngan Tran - 22615908
 > **Business field:** Digital Marketing Agency Operations  
 > **Organisation type:** Small-to-medium Australian digital marketing agency  
 > **Model tested on:** OpenAI GPT-5.6 Luna
