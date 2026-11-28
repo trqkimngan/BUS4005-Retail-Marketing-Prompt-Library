@@ -64,7 +64,7 @@ Reusable input placeholders, business-specific constraints and structured output
 | P06 | Campaign Performance & Anomaly Interpreter | WF03 — Campaign Monitoring & Issue Response | High — preliminary performance interpretation | Medium | v1.3 — Baseline and additional tests completed |
 | P07 | Campaign Issue Response & Escalation Planner | WF03 — Campaign Monitoring & Issue Response | Medium — issue-response planning | High | v1.2 — Baseline and additional tests completed |
 | P08 | Action Follow-Up Reviewer | WF04 — Client Reporting & Follow-Up | Medium — action-status reconciliation | Medium | v1.2 — Baseline and additional tests completed |
-| P09 | Client Report Generator | WF04 — Client Reporting & Follow-Up | High — report drafting and synthesis | High | v1.2 — Tested |
+| P09 | Client Report Generator | WF04 — Client Reporting & Follow-Up | High — report drafting and synthesis | High | v1.2 — Baseline and additional tests completed |
 | P10 | Report Evidence & Compliance Reviewer | WF04 — Client Reporting & Follow-Up | High — evidence and requirement checking | Medium | v1.3 — Tested |
 
 **Automation potential** reflects the extent of AI assistance and human intervention required:
@@ -114,28 +114,31 @@ The library adopts a structured zero-shot approach within a RACE-inspired framew
 
 | Prompting Strategy | Applicable Prompts | Application & Design Rationale |
 |---|---|---|
-| Role framing and contextual prompting | P01–P08 | Establishes agency-specific responsibilities and business context to produce relevant, professional responses. |
-| Reusable variables and information extraction | P01–P08 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
+| Role framing and contextual prompting | P01–P09 | Establishes agency-specific responsibilities and business context to produce relevant, professional responses. |
+| Reusable variables and information extraction | P01–P09 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
 | Task decomposition | P01–P06, P08 | Separates complex tasks into distinct components, improving completeness, consistency and reviewability. |
-| Structured outputs and format constraints | P01–P08 | Standardises business outputs while reducing unnecessary content and editing. |
-| Conditional instructions | P01–P08 | Accommodates missing information, pending decisions and alternative workflow conditions without unsupported assumptions. |
-| Grounding and scope constraints | P01–P08 | Limits hallucination, unsupported conclusions and unauthorised decisions through explicit evidence and operational boundaries. |
+| Structured outputs and format constraints | P01–P09 | Standardises business outputs while reducing unnecessary content and editing. |
+| Conditional instructions | P01–P09 | Accommodates missing information, pending decisions and alternative workflow conditions without unsupported assumptions. |
+| Grounding and scope constraints | P01–P09 | Limits hallucination, unsupported conclusions and unauthorised decisions through explicit evidence and operational boundaries. |
 | Fixed classification taxonomies | P03, P05, P08 | Standardises KPI alignment, metric readiness and action-progress assessments. |
 | Evidence-status classification | P03–P05, P08 | Distinguishes confirmed findings, potential impacts and unverified information. |
-| Prioritisation and action constraints | P02–P08 | Focuses findings and actions on critical decisions, meaningful concerns and unresolved issues. |
+| Prioritisation and action constraints | P02–P09 | Focuses findings and actions on critical decisions, meaningful concerns and unresolved issues. |
 | Objective-level coverage assessment | P03 | Identifies campaign objectives without directly aligned, measurable KPIs. |
-| Selective information withholding | P05, P06 | Excludes unreliable or unverified metrics from downstream analysis while preserving validated information. |
-| Evidence-based interpretation | P06 | Distinguishes observed performance changes from unsupported causes and significance claims. |
-| Conditional output formatting | P07 | Adapts response plans to issue volume through a consolidated table or checklist. |
+| Selective information withholding | P05, P06, P09 | Excludes unreliable or unverified metrics from analysis and client reporting. |
+| Evidence-based interpretation | P06, P09 | Distinguishes verified performance findings from unsupported explanations and conclusions. |
+| Conditional output formatting | P07, P09 | Adapts outputs to issue volume, reporting requirements and supported document formats. |
 | Rule-based decision support and approval boundaries | P02, P04, P07, P08 | Applies supplied operational rules while reserving consequential decisions for authorised staff. |
 | Record preservation and assessment separation | P08 | Preserves original action records while generating independent evidence-based assessments. |
-| Unique-record counting constraints | P08 | Prevents duplicate counting and improves consistency between detailed findings and summary totals. |
+| Unique-record counting constraints | P08 | Prevents duplicate counting and improves consistency between findings and summary totals. |
+| Audience-adaptive generation | P09 | Adjusts language, detail and presentation to client knowledge and reporting preferences. |
+| Template-guided reporting | P09 | Preserves required report structures while allowing client-specific customisation. |
 
 # 3. Structured Ten-Prompt Library
+This section presents ten reusable AI prompts across four business workflows, documenting their design, intended tasks, operational problems, automation potential, risks and evaluation results.
 
-This section presents ten final tested prompts across four business workflows, documenting their intended tasks, operational problems, automation potential, risks and evaluation results. Detailed version histories and testing evidence are available in the individual prompt documentation.
+Each entry includes **the final prompt, operational requirements, business assessment, version-history summary and key testing findings**. The linked individual prompt documentation provides complete **historical prompt versions, detailed design rationales, evaluation criteria, testing procedures and recorded outputs.**
 
-> Usage instructions: Copy the selected prompt into an AI tool and replace its [PLACEHOLDERS] with relevant business information. Follow the input requirements and human verification procedures specified for each prompt.
+> Usage instructions: Copy the selected prompt into an AI tool and replace its [PLACEHOLDERS] with relevant business information. Follow the specified input requirements and human verification procedures.
 ---
 
 ### WF01 — Client Onboarding
@@ -1476,12 +1479,203 @@ Outdated records, unsupported completion claims and inconsistent status definiti
 
 **Final selection:** v1.2 (5.00/5) — demonstrated accurate reconciliation and portability across tested status systems; minor repetition remains.
 
+---
 
-## 4. Iterative Testing & Evaluation
+## 3.9. P09 — Client Report Generator
 
-### 4.1 Testing & Evaluation Methodology
+**Final version:** v1.2  
+**Workflow:** WF04 — Client Reporting & Follow-Up  
+**Prompt documentation:** [P09 — Full Documentation & Evaluation](prompts/04-client-reporting-followup/P09-client-report-generator.md)
 
-<!-- Explain the testing environment, model, synthetic scenarios, reference answers, evaluation criteria, scoring methods and iterative refinement process. -->
+### 01. Prompt Text
+
+```text
+Role:
+You are a Client Reporting Specialist at an Australian digital marketing agency.
+
+Action:
+Turn the verified campaign information for [CLIENT_NAME] into a clear, professional client performance report.
+
+Context:
+Use the supplied reporting brief, including verified metrics, reviewed insights, confirmed actions and reporting limitations. Adapt the report to the intended audience and reporting preferences.
+
+Expected Output:
+- Prepare the report in [OUTPUT_FORMAT]. If unsupported, provide an editable chat draft and explain the limitation separately.
+- Follow the supplied agency or client template; otherwise structure the report around results, business implications and next steps.
+- Adapt the language, detail and presentation to the audience and preferred length.
+- Use clear headings, compact tables and concise explanations.
+- Summarise results briefly, focus insights on business meaning, and present each action once without unsupported priorities or duplicate follow-up lists.
+
+Constraints:
+- Use only verified information; preserve supplied figures, dates and confirmed actions.
+- Do not invent metrics, causes, benchmarks, commitments or official status labels.
+- Exclude unverified results and disclose material limitations without unnecessary repetition.
+- Meet mandatory reporting requirements without including other-client information.
+- Output only the client-facing report, using the required sections without duplicate summaries, repeated limitations or internal drafting notes.
+
+Tone: Professional, clear and appropriate to the intended audience.
+
+Reporting Brief:
+[REPORTING_BRIEF]
+
+Client Reporting Preferences (enter "None" if unavailable):
+[REPORT_PREFERENCES]
+```
+
+**Placeholders & Input Requirements**
+
+| Placeholder | Source | Required |
+|---|---|---|
+| `[CLIENT_NAME]` | Client records | Yes |
+| `[REPORTING_BRIEF]` | Verified campaign results, reviewed insights, confirmed actions, reporting requirements and limitations | Yes |
+| `[REPORT_PREFERENCES]` | Agency templates, intended audience and client requirements | Enter `None` if unavailable |
+| `[OUTPUT_FORMAT]` | Client requirements or Account Manager | Enter `Editable chat draft` if no file is needed |
+
+Supply verified results and confirmed action updates, explicitly identifying prohibited metrics and reporting limitations. Document generation depends on the AI tool's supported capabilities.
+
+### 02. Intended Workflow or Task
+
+**Step:** 2 of 3 — WF04 Client Reporting & Follow-Up.
+
+- **Trigger:** Scheduled client reporting cycle with verified results and confirmed action updates.
+- **Actor:** Account Manager.
+- **Timing:** After campaign analysis and action review, before report approval.
+- **Output:** Client-facing report draft adapted to audience, template and format requirements.
+- **Next step:** Report draft and supporting evidence proceed to P10 — Report Evidence & Compliance Reviewer.
+
+**Workflow sequence:**
+
+```text
+Verified campaign findings (P05/P06 or equivalent)
+    + Confirmed action updates (P08 or equivalent)
+    + Reporting preferences
+    → [P09] → Account Manager review → [P10]
+```
+
+**Workflow boundary:** Independent data validation, root-cause confirmation, commitment approval and client report distribution remain outside its scope.
+
+### 03. Problem Being Solved
+
+Manual preparation of tailored client reports requires an estimated 60 minutes per report. At 24 reports monthly, this represents approximately **288 hours of annual workload**.
+
+Inconsistent presentation, unsupported interpretations and omitted reporting limitations may undermine client understanding, trust and evidence-based decision-making.
+
+**Pain points addressed:**
+
+- Repetitive preparation of client-specific reports.
+- Different audience knowledge levels and reporting requirements.
+- Inconsistent report structures and presentation quality.
+- Performance figures presented without meaningful business context.
+- Unsupported insights, omitted limitations and inaccurate action updates.
+
+### 04. Automation Potential
+
+**Level: High** — Report drafting involves recurring information synthesis, audience adaptation and structured document generation. Research demonstrates productivity and quality improvements in AI-assisted professional writing (Noy & Zhang, 2023), while factual verification and final approval remain human-led.
+
+| Dimension | Assessment |
+|---|---|
+| Repetitiveness | High — recurring client performance reports |
+| Data availability | Verified results, reviewed insights, confirmed actions and reporting preferences |
+| AI-supported activities | Report drafting, information synthesis, audience adaptation and document formatting |
+| Human judgement | Verification of accuracy, business relevance, completeness and presentation |
+| Integration potential | Reporting systems, agency templates and document-generation tools |
+| Estimated time saving | 75% — 60 to 15 minutes per report, including routine human verification |
+
+**Human-in-the-loop role:** The Account Manager verifies factual accuracy, audience suitability and reporting requirements. P10 provides a separate evidence and compliance review before final human approval.
+
+**Scaling potential:** At 288 reports annually, estimated preparation decreases from 288 to 72 hours, potentially releasing **216 staff hours annually (AUD $10,800)** at an illustrative rate of $50 per hour.
+
+**Business value:** Faster preparation of tailored reports, clearer communication of marketing results and stronger reporting consistency. Additional testing demonstrated adaptation across client audiences, reporting templates and Word document generation.
+
+**Success measures:** Report preparation time, factual correction rate, mandatory content coverage, template compliance and editing requirements.
+
+### 05. Risks and Limitations
+
+| Risk / Limitation | Level | Business Impact | Mitigation |
+|---|---|---|---|
+| Incorrect or invented performance information | High | Misleading client reports and decisions | Verify figures and claims against approved evidence |
+| Omitted requirements or limitations | High | Incomplete or misleading communication | Check mandatory content and disclose material limitations |
+| Incorrect actions or commitments | High | Misrepresentation of agreed activities | Include confirmed actions and commitments only |
+| Unsupported priorities or recommendations | Medium | Unapproved actions presented as agreed next steps | Verify recommendations against confirmed actions |
+| Inappropriate audience or template adaptation | Medium | Reduced readability and client satisfaction | Review against client preferences and requirements |
+| Unsupported document formats | Medium | Unusable or incorrectly formatted deliverables | Provide an editable draft and inspect generated files |
+| Automation bias | High | Unverified information released to clients | Require P10 review and independent human approval |
+| Privacy and cross-client information exposure | High | Confidentiality breaches and reputational damage | Minimise sensitive inputs, verify client identifiers and use approved AI tools (OAIC, 2024) |
+
+**Overall risk rating: High** — client-facing reporting creates material commercial, confidentiality and reputational risks requiring independent verification and explicit human approval.
+
+**Operational boundary:** AI generates report drafts; it does not independently validate campaign information, authorise commitments or distribute reports to clients.
+
+### 06. Version History & Audit Log
+
+**Full development history:** [P09 Version History & Audit Log](prompts/04-client-reporting-followup/P09-client-report-generator.md#6-version-history--audit-log).
+
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
+|---|---|---|---|
+| v1.0 | Initial RACE-inspired, audience-adaptive reporting prompt | Accurate reporting; excessive length, repetition and internal commentary | Accuracy alone does not ensure client-facing usability |
+| v1.1 | Added output-format control and stronger conciseness constraints | Improved readability and audience adaptation; repeated limitations and internal notes remained | Explicit output boundaries improve presentation |
+| **v1.2 (Final)** | Refined information prioritisation, action reporting and output boundaries | Improved usability and removed duplicate action lists; unsupported prioritisation remained | Targeted constraints improve reporting, but human verification remains necessary |
+
+### 07. Testing & Evaluation Results
+
+**Method:** Comparative testing using identical synthetic reporting information (WF04 — GlowCo Skincare Client Performance Report) and six evaluation criteria rated on a 1–5 scale.
+
+| Criterion | v1.0 | v1.1 | v1.2 |
+|---|---:|---:|---:|
+| Metric and factual accuracy | 5 | 5 | 5 |
+| Evidence-grounded interpretation | 5 | 5 | 5 |
+| Reporting completeness | 5 | 5 | 5 |
+| Audience adaptation | 4 | 5 | 5 |
+| Template and constraint compliance | 4 | 4 | 4 |
+| Actionability and usability | 4 | 4 | 5 |
+| **Overall average (/5)** | **4.50** | **4.67** | **4.83** |
+
+**Key findings:** Refined presentation requirements improved audience adaptation from 4 to 5/5, while focused action reporting and output boundaries improved usability from 4 to 5/5.
+
+**Quantitative validation:** In T01, v1.2 included all five confirmed action updates (5/5) and all four required report sections (4/4). One unsupported priority summary remained.
+
+**Additional validation:** Both tests achieved their primary objectives, demonstrating Word report generation and adaptation to an alternative client, audience and reporting template.
+
+**Final selection:** v1.2 (4.83/5) — suitable for supervised report drafting. Minor repetition and unsupported prioritisation require human correction; the subsequent wording adjustment has not been separately evaluated.
+
+**Supporting evaluation:** [Detailed Criteria & Testing Evidence](prompts/04-client-reporting-followup/P09-client-report-generator.md#7-iteration--testing-evidence).
+
+
+## 4.1 Testing & Evaluation Methodology
+
+The prompt library was evaluated through iterative testing using synthetic digital marketing agency scenarios, documented expected findings and task-specific evaluation criteria.
+
+### Testing Approach
+
+| Component | Evaluation Approach |
+|---|---|
+| Testing environment | ChatGPT using the documented model configuration |
+| Test inputs | Synthetic client, campaign and agency records |
+| Baseline testing | Comparative evaluation of successive prompt versions using consistent task scenarios |
+| Reference evidence | Supplied business records, expected findings and reporting requirements |
+| Additional validation | Alternative scenarios testing adaptability, uncertainty handling and operational constraints |
+| Iterative refinement | Identification of output weaknesses, targeted prompt revisions and comparative retesting |
+| Evidence documentation | Preserved prompt versions, recorded outputs, evaluation findings and revision histories |
+
+### Evaluation Framework
+
+Each prompt was assessed against six task-specific criteria using a consistent five-point scale.
+
+| Score | Rating | Interpretation |
+|---|---|---|
+| 1 | Poor | Major errors or failure to satisfy task requirements |
+| 2 | Fair | Substantial weaknesses requiring extensive correction |
+| 3 | Satisfactory | Partially effective output requiring meaningful correction |
+| 4 | Good | Effective output requiring minor correction |
+| 5 | Excellent | Meets the relevant criterion within the evaluated scenario |
+
+Overall scores represent the arithmetic mean of the six criteria. Criterion definitions vary by prompt to reflect its intended business task.
+
+Where expected outcomes were objectively countable, supplementary quantitative measures were used, including discrepancy detection, false positives, record preservation and mandatory reporting coverage.
+
+These evaluations assess performance within documented synthetic scenarios. Scores are not statistical estimates of production accuracy or directly comparable measures of performance across different business tasks.
+
+Detailed criterion definitions, test inputs and recorded outputs are available through the supporting evaluation links in Section 3 and the repository's evaluation records.
 
 ### 4.2 Consolidated Iteration Results
 
