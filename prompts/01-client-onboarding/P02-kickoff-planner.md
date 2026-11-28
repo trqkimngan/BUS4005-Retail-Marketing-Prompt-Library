@@ -9,6 +9,7 @@
 ## 1. Prompt Text (Current Version: v1.2)
 
 **Prompting strategies:** RACE-inspired structure, contextual prompting, task decomposition, prioritisation, grounding constraints and structured outputs.
+**Design rationale:** Reusable persona and structured output patterns support consistent, task-specific responses (White et al., 2023). P02 decomposes meeting preparation into discussion priorities, agenda development and follow-up planning, while conditional instructions, single-owner requirements and grounding constraints support practical coordination without assuming approval authority.
 > Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with relevant client and meeting information. Enter `None` if no standard agency agenda is available.
 
 ```text
@@ -104,13 +105,13 @@ P02 standardises meeting preparation while adapting discussion priorities and fo
 | Integration potential | CRM records, meeting templates and task-management systems |
 | Estimated time saving | 67% — from 45 to 15 minutes per meeting, including human review |
 
-**Human-in-the-loop role:** The Account Manager verifies discussion priorities, agenda timing, decision dependencies and proposed actions before approving the meeting plan.
+**Scaling potential:** At six kick-off meetings monthly (72 annually), estimated preparation decreases from 54 to 18 hours, potentially saving **36 staff hours annually**, equivalent to **AUD $1,800 in labour capacity** at an illustrative rate of $50 per hour. Reusable meeting templates and potential CRM integration support consistent preparation as client volumes increase.
 
-**Scaling potential:** At six kick-off meetings monthly (72 annually), estimated preparation decreases from 54 to 18 hours, potentially saving **36 hours annually**.
+**Business value:** Faster meeting preparation, more focused client discussions, clearer action accountability and reduced risk of campaign preparation delays.
 
-**Business value:** Faster meeting preparation, more focused client discussions, clearer accountability and reduced risk of delays in campaign preparation.
+**Success measures:** Preparation time, agenda completeness, action ownership accuracy and unresolved critical actions following kick-off.
 
-*Workload and time-saving figures are illustrative estimates, including input preparation and human review. Actual savings require operational pilot validation.*
+*Workload and labour capacity values are illustrative estimates, including input preparation and human review, rather than measured productivity gains or realised cost savings. Actual benefits require operational pilot validation.*
 
 
 ## 5. Risks and Limitations
