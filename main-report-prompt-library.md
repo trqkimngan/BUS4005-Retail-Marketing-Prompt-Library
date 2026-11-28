@@ -71,25 +71,29 @@ These are qualitative, task-specific assessments rather than measured automation
 
 ### 2.3 Workflow Architecture & Prompt Chaining
 
-<!-- Insert consolidated workflow architecture diagram showing prompt relationships, conditional execution and human checkpoints. -->
+The four workflows are organised around the digital marketing agency client-service lifecycle, connecting client requirements, campaign planning, performance monitoring and reporting. Prompt chaining enables reviewed outputs to inform subsequent tasks, supporting consistency and reducing repetitive information handling.
 
-| Workflow | Trigger | Workflow Owner | Expected Outcome |
-|---|---|---|---|
-| [WF01 — Client Onboarding](workflows/WF01-client-onboarding.md) | New-client enquiry or intake | Account Manager | |
-| [WF02 — Campaign Planning & Changes](workflows/WF02-campaign-planning.md) | Campaign proposal or change request | Digital Marketing Specialist | |
-| [WF03 — Campaign Monitoring & Issue Response](workflows/WF03-campaign-monitoring.md) | Scheduled review or identified issue | Digital Marketing Specialist | |
-| [WF04 — Client Reporting & Follow-Up](workflows/WF04-client-reporting-followup.md) | Reporting period or campaign closure | Account Manager | |
+**Figure 1. Prompt Chaining Architecture**
 
-**Workflow relationships:**
+```text
+WF01 — CLIENT ONBOARDING
+P01 (Onboarding Email) → P02 (Kick-Off Planning)
 
-<!-- Explain how reviewed information transfers between prompts and workflows. -->
+WF02 — CAMPAIGN PLANNING & CHANGES
+P03 (KPI Readiness) → P04 (Change & Budget Impact)
 
-**Conditional execution and operational boundaries:**
+WF03 — CAMPAIGN MONITORING & ISSUE RESPONSE
+P05 (Data Readiness) → P06 (Performance Interpretation) → P07 (Issue Response)
 
-<!-- Explain independent prompt use, conditional execution, external data preparation and human approval requirements. -->
+WF04 — CLIENT REPORTING & FOLLOW-UP
+P08 (Action Review) → P09 (Report Generation) → P10 (Compliance Review)
+```
 
-**Supporting documentation:** [Workflow Overview](workflows/README.md)
+**Workflow relationships:** The workflows represent a connected client-service lifecycle, where confirmed client requirements inform campaign planning, verified performance findings support reporting, and reporting outcomes inform future campaign decisions.
 
+**Operational boundaries:** Prompts can operate independently or sequentially, depending on business needs and input availability. Information transfers are subject to human verification, while data validation, authoritative calculations, operational decisions and approvals remain outside autonomous AI execution.
+
+**Supporting documentation:** [Workflow Overview](workflows) — detailed process maps, triggers, conditional logic, responsibilities and human approval checkpoints.
 ### 2.4 Prompting Strategies & Design Rationale
 
 | Prompting Strategy | Applicable Prompts | Application & Design Rationale |
