@@ -60,7 +60,7 @@ Reusable input placeholders, business-specific constraints and structured output
 | P02 | Client Kick-Off & Meeting Planner | WF01 — Client Onboarding | High — meeting preparation | Medium | v1.2 — Baseline and additional tests completed |
 | P03 | Campaign KPI & Measurement Readiness Checker | WF02 — Campaign Planning & Changes | High — preliminary alignment and readiness checks | Medium | v1.3 — Baseline and additional tests completed |
 | P04 | Campaign Change & Budget Impact Reviewer | WF02 — Campaign Planning & Changes | Medium — impact assessment and planning | High | v1.2 — Baseline and additional tests completed |
-| P05 | Campaign Data Quality & Readiness Reviewer | WF03 — Campaign Monitoring & Issue Response | Medium — data-readiness assessment | Medium | v1.3 — Tested |
+| P05 | Campaign Data Quality & Readiness Reviewer | WF03 — Campaign Monitoring & Issue Response | High — preliminary readiness classification | Medium | v1.3 — Baseline and additional tests completed |
 | P06 | Campaign Performance & Anomaly Interpreter | WF03 — Campaign Monitoring & Issue Response | High — interpretation and insight drafting | Medium | v1.3 — Tested |
 | P07 | Campaign Issue Response & Escalation Planner | WF03 — Campaign Monitoring & Issue Response | Medium — issue triage and response planning | High | v1.2 — Tested |
 | P08 | Action Follow-Up Reviewer | WF04 — Client Reporting & Follow-Up | Medium — action-status reconciliation | Medium | v1.2 — Tested |
@@ -114,21 +114,24 @@ The library adopts a structured zero-shot approach within a RACE-inspired framew
 
 | Prompting Strategy | Applicable Prompts | Application & Design Rationale |
 |---|---|---|
-| Role framing and contextual prompting | P01–P04 | Establishes agency-specific responsibilities and business context to produce relevant, professionally appropriate responses. |
-| Reusable variables and information extraction | P01–P04 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
-| Task decomposition | P01–P04 | Separates complex tasks into distinct components, improving output completeness, consistency and reviewability. |
-| Structured outputs and format constraints | P01–P04 | Standardises emails, agendas, assessment tables and follow-up actions while limiting unnecessary content and editing. |
-| Conditional instructions | P01–P04 | Accommodates missing information, pending decisions and alternative workflow conditions without unsupported assumptions. |
-| Grounding and scope constraints | P01–P04 | Reduces hallucination, unsupported forecasts and unauthorised commitments by defining evidence and decision boundaries. |
-| Fixed taxonomies and evidence-status labels | P03, P04 | Standardises KPI classifications and distinguishes confirmed, potential and unconfirmed impacts to support consistent assessment. |
-| Human-reviewed prompt chaining | P01 → P02; P03 → P04 (conditional) | Reuses verified information across complementary tasks while limiting the propagation of AI-generated errors. |
-| Prioritisation and action constraints | P02, P04 | Prioritises decision dependencies and critical follow-ups while defining action ownership or limiting recommendations to improve operational usefulness. |
+| Role framing and contextual prompting | P01–P05 | Establishes agency-specific responsibilities and business context to produce relevant, professionally appropriate responses. |
+| Reusable variables and information extraction | P01–P05 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
+| Task decomposition | P01–P05 | Separates complex tasks into distinct components, improving completeness, consistency and reviewability. |
+| Structured outputs and format constraints | P01–P05 | Standardises emails, agendas, assessment tables, follow-up actions and handovers while reducing unnecessary content and editing. |
+| Conditional instructions | P01–P05 | Accommodates missing information, pending decisions and alternative workflow conditions without unsupported assumptions. |
+| Grounding and scope constraints | P01–P05 | Limits hallucination, unsupported conclusions and unauthorised decisions by defining evidence and operational boundaries. |
+| Fixed classification taxonomies | P03, P05 | Standardises KPI alignment and metric-readiness classifications to improve analytical consistency. |
+| Evidence-status classification | P03–P05 | Distinguishes confirmed findings, potential impacts and unverified information to limit unsupported conclusions. |
+| Prioritisation and action constraints | P02–P05 | Focuses follow-up actions on critical decisions and unresolved issues while improving accountability and operational usability. |
+| Objective-level coverage assessment | P03 | Evaluates whether each campaign objective has a directly aligned, measurable KPI, identifying gaps in measurement coverage. |
+| Selective information withholding | P05 | Restricts unreliable or unverified metrics from downstream analysis while preserving independently validated metrics. |
 
 
 # 3. Structured Ten-Prompt Library
 
-This section presents the ten final tested prompts, organised by business workflow. Each entry documents the prompt text, intended task, operational problem, automation potential, risks and limitations, iterative development and evaluation results. Complete version histories, recorded AI outputs and supporting evidence are available in the individual prompt documentation.
+This section presents ten final tested prompts across four business workflows, documenting their intended tasks, operational problems, automation potential, risks and evaluation results. Detailed version histories and testing evidence are available in the individual prompt documentation.
 
+> Usage instructions: Copy the selected prompt into an AI tool and replace its [PLACEHOLDERS] with relevant business information. Follow the input requirements and human verification procedures specified for each prompt.
 ---
 
 ### WF01 — Client Onboarding
@@ -144,7 +147,6 @@ This section presents the ten final tested prompts, organised by business workfl
 **Prompt documentation:** [P01 — Full Documentation & Evaluation](prompts/01-client-onboarding/P01-onboarding-email-drafter.md)
 
 ### 01. Prompt Text
-> Copy the prompt below into an AI tool and replace both [PLACEHOLDERS] with the relevant client information. Enter `None` if no client updates are available.
 ```text
 Role:
 You are an Account Management Assistant at an Australian digital marketing agency.
@@ -294,9 +296,6 @@ P01 standardises information handling and communication preparation while retain
 **Prompt documentation:** [P02 — Full Documentation & Evaluation](prompts/01-client-onboarding/P02-kickoff-planner.md)
 
 ### 01. Prompt Text
-
-> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with relevant client and meeting information. Enter `None` if no standard agency agenda is available.
-
 ```text
 Role:
 You are an Account Management Assistant at an Australian digital marketing agency.
@@ -305,9 +304,7 @@ Action:
 Prepare a [MEETING_MINUTES]-minute kick-off meeting plan for [CLIENT_NAME], scheduled for [MEETING_DATE]. Identify discussion priorities, organise the agenda and propose follow-up actions.
 
 Context:
-Use the internal onboarding note and consider the meeting attendees: [ATTENDEES].
-
-Adapt the standard agency agenda if provided. Otherwise, create a suitable agenda.
+Use the internal onboarding note and consider the meeting attendees: [ATTENDEES]. Adapt the standard agency agenda if provided. Otherwise, create a suitable agenda.
 
 Expected Output:
 1. Discussion Priorities
@@ -331,8 +328,7 @@ Constraints:
 - Refer to the standard agency agenda without repeating its document metadata.
 - Keep the output within 550 words; avoid repeating details across sections.
 
-Tone:
-Professional, concise and action-oriented.
+Tone: Professional, concise and action-oriented.
 
 Internal Onboarding Note:
 [INTERNAL_NOTE]
@@ -473,8 +469,6 @@ P02 standardises meeting preparation while adapting priorities and actions to in
 **Prompt documentation:** [P03 — Full Documentation & Evaluation](prompts/02-campaign-planning/P03-kpi-alignment.md)
 
 ### 01. Prompt Text
-
-> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with relevant campaign and agency reference information.
 
 ```text
 Role:
@@ -649,9 +643,7 @@ P03 standardises preliminary KPI assessment, supporting earlier identification o
 
 **Additional validation:** Two additional tests demonstrated accurate KPI classification and appropriate uncertainty handling in the main review. However, missing reference information exposed a handover classification limitation.
 
-**Final version selection:** v1.3 achieved the highest baseline score (5.00/5) and is selected for supervised use, subject to specialist verification of handover classifications.
-
-**Testing limitations:** Future refinement should introduce an explicit Unverified handover category. Synthetic testing does not establish production reliability or measured operational savings.
+**Final selection:** v1.3 (5.00/5) — requires handover verification when measurement readiness is unconfirmed.
 
 ---
 
@@ -662,8 +654,6 @@ P03 standardises preliminary KPI assessment, supporting earlier identification o
 **Prompt documentation:** [P04 — Full Documentation & Evaluation](prompts/02-campaign-planning/P04-budget-impact-planner.md)
 
 ### 01. Prompt Text
-
-> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with relevant campaign information and agency rules.
 
 ```text
 Role:
@@ -678,12 +668,10 @@ Use the current campaign plan, proposed change, available impact information and
 Expected Output:
 1. Change Summary
 - Briefly state what is changing, why and whether the total budget changes.
-
 2. Impact Review
 - Provide one concise table covering budget, performance, timeline and operational impacts.
 - Clearly distinguish confirmed, potential and unconfirmed impacts.
 - Include only relevant findings from the previous KPI review without repeating the full assessment.
-
 3. Recommended Actions
 - List up to three distinct actions, prioritising mandatory approvals and unresolved checks.
 - Clearly distinguish confirmed requirements from optional recommendations.
@@ -827,7 +815,179 @@ P04 standardises preliminary change assessment, supporting informed decision-mak
 
 **Additional validation:** v1.2 demonstrated accurate budget interpretation across both additional tests involving a total budget increase and missing approval rules. Operational classification and approval-handling limitations remained.
 
-**Final version selection:** v1.2 achieved the highest baseline score (5.00/5), demonstrating improved assessment quality and usability, subject to mandatory financial and approval verification.
+**Final selection:** v1.2 (5.00/5) — suitable for supervised use, subject to financial verification and confirmation of approval requirements.
+
+
+---
+
+### WF03 — Campaign Monitoring & Issue Response
+
+**Workflow documentation:** [WF03 — Campaign Monitoring & Issue Response](workflows/WF03-campaign-monitoring.md)
+
+---
+
+## 3.5. P05 — Campaign Data Quality & Readiness Reviewer
+
+**Final version:** v1.3  
+**Workflow:** WF03 — Campaign Monitoring & Issue Response  
+**Prompt documentation:** [P05 — Full Documentation & Evaluation](prompts/03-campaign-monitoring/P05-data-readiness-reviewer.md)
+
+### 01. Prompt Text
+```text
+Role:
+You are a Campaign Data Quality Assistant at an Australian digital marketing agency.
+
+Action:
+Review the data-validation findings for [CAMPAIGN_NAME] for client [CLIENT_NAME]. Identify which campaign metrics are ready for performance analysis and which require further verification or correction.
+
+Context:
+Use the supplied reporting requirements, validation results and known data limitations. Data validation and KPI calculations have already been performed using external tools.
+
+Expected Output:
+1. Data Readiness Review
+- Provide a table showing each metric, its readiness status (Ready, Not Ready or Unverified) and a brief explanation.
+2. Outstanding Data Issues
+- Summarise unresolved issues, affected metrics and reporting implications without repeating the readiness classifications.
+3. Recommended Follow-Up
+- Suggest practical actions only for unresolved issues, including necessary revalidation.
+4. Overall Assessment
+- Briefly state overall readiness, which metrics can proceed to performance analysis and which must be withheld, without repeating detailed explanations.
+
+Constraints:
+- Use only supplied information; do not invent data, validation findings or approval requirements.
+- Do not calculate KPIs or interpret campaign performance.
+- Do not assume missing validation information means the data is ready.
+- Keep the response concise and practical.
+
+Tone: Professional, clear and evidence-based.
+
+Campaign Information:
+Reporting Scope: [REPORTING_SCOPE]
+Required Metrics: [REQUIRED_METRICS]
+
+Data Quality Reference:
+Validation Results: [VALIDATION_RESULTS]
+Known Data Limitations: [DATA_LIMITATIONS]
+```
+
+**Placeholders & Input Requirements**
+
+| Placeholder | Source | Required |
+|---|---|---|
+| `[CLIENT_NAME]` | Campaign records | Yes |
+| `[CAMPAIGN_NAME]` | Campaign records | Yes |
+| `[REPORTING_SCOPE]` | Campaign reporting brief | Yes |
+| `[REQUIRED_METRICS]` | Approved reporting requirements | Yes |
+| `[VALIDATION_RESULTS]` | External validation tools or Marketing Analyst | Yes — enter `None` if unavailable |
+| `[DATA_LIMITATIONS]` | Data-quality register or analyst notes | Enter `None` if no known limitations |
+
+Supply externally prepared validation findings. Missing validation evidence must be treated as unverified rather than assumed reliable.
+
+### 02. Intended Workflow or Task
+
+**Step:** 1 of 3 — WF03 Campaign Monitoring & Issue Response.
+
+- **Trigger:** Scheduled campaign review or reporting-data issue.
+- **Actor:** Marketing Analyst.
+- **Timing:** After external validation and KPI calculations.
+- **Output:** Metric-readiness assessment, outstanding issues and follow-up actions.
+- **Next step:** Verified metrics proceed to P06; significant unresolved issues may inform P07.
+
+**Workflow sequence:**
+
+```text
+Validation findings + Reporting requirements → [P05] → Analyst verification
+                                                     ├─ Ready → [P06]
+                                                     └─ Not Ready / Unverified
+                                                        → Correct and revalidate
+                                                        → [P07, if escalation required]
+```
+
+**Workflow boundary:** Raw-data validation, KPI calculations, final readiness confirmation and performance interpretation remain outside its scope.
+
+### 03. Problem Being Solved
+
+Manual review of validation findings and reporting restrictions requires an estimated 20 minutes per campaign review. At 12 reviews weekly, this represents approximately **208 hours of annual workload**.
+
+Missing data, tracking errors and cross-client contamination can undermine reporting reliability, mislead campaign decisions and damage client confidence.
+
+**Pain points addressed:**
+
+- Repetitive review of validation findings.
+- Inconsistent identification of affected metrics.
+- Missing validation evidence overlooked before analysis.
+- Unclear corrective actions and reporting restrictions.
+
+
+### 04. Automation Potential
+
+**Level: High** — Recurring evidence comparison, classification and documentation are suitable for AI assistance, while technical validation and final readiness decisions remain human-led.
+
+| Dimension | Assessment |
+|---|---|
+| Repetitiveness | High — recurring readiness reviews |
+| Data availability | Validation registers and reporting requirements |
+| AI-supported activities | Readiness classification, issue identification and follow-up preparation |
+| Human judgement | Evidence and readiness verification |
+| Integration potential | Validation reports and campaign monitoring systems |
+| Estimated time saving | 50% — 20 to 10 minutes per review, including human verification |
+
+**Human-in-the-loop role:** The Marketing Analyst verifies classifications against original validation records before releasing metrics for analysis.
+
+**Scaling potential:** At 624 reviews annually, preparation decreases from 208 to 104 hours, potentially releasing **104 staff hours annually (AUD $5,200)** at an illustrative rate of $50 per hour.
+
+**Business value:** Improved reporting integrity, reduced rework and earlier identification of data-quality risks. Additional testing successfully withheld a contaminated AUD $73,608 expenditure figure.
+
+**Success measures:** Review time, readiness accuracy, incorrect metric releases and reporting rework.
+
+
+### 05. Risks and Limitations
+
+| Risk / Limitation | Level | Business Impact | Mitigation |
+|---|---|---|---|
+| Incorrect readiness classification | High | Unreliable performance interpretation | Verify classifications against original validation records |
+| Missing validation evidence | High | Unverified metrics treated as reliable | Withhold affected metrics pending validation |
+| Cross-client data contamination | High | Incorrect reporting and confidentiality breaches | Verify client identifiers, isolate and revalidate affected records |
+| Misinterpretation of validation scope | Medium | Valid metrics excluded or unreliable metrics retained | Distinguish affected and independently validated metrics |
+| Hallucinated causes or corrective actions | Medium | Unnecessary investigation or corrective work | Restrict findings to supplied evidence and verify proposed actions |
+| Automation bias | Medium | Excessive reliance on AI classifications | Require independent analyst verification |
+| Privacy and data security | High | Exposure of confidential client information | Minimise sensitive inputs, restrict access and use approved AI tools (OAIC, 2024) |
+
+**Overall risk rating: Medium** — subject to mandatory analyst verification and approved data-handling controls.
+
+**Operational boundary:** AI reviews prepared validation findings; it does not independently validate datasets, certify KPI accuracy or authorise metrics for analysis.
+
+### 06. Version History & Audit Log
+
+**Full development history:** [P05 Version History & Audit Log](prompts/03-campaign-monitoring/P05-data-readiness-reviewer.md#6-version-history--audit-log).
+
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
+|---|---|---|---|
+| v1.0 | Initial RACE-inspired readiness review | Accurate classifications; repetitive findings and actions | Consolidate related issues |
+| v1.1 | Simplified issue reporting and follow-ups | Reduced repetition; limited revalidation detail | Balance conciseness with practicality |
+| v1.2 | Added reporting implications, revalidation and overall assessment | Improved actionability; unnecessary actions and unsupported approval wording remained | Focus actions on unresolved issues |
+| **v1.3 (Final)** | Refined follow-ups, grounding and handover | Accurate classifications, focused actions and concise handover | Explicit constraints improve operational usability |
+
+### 07. Testing & Evaluation Results
+
+**Method:** Comparative testing using identical synthetic validation findings (WF03 — GlowCo Skincare Campaign Data Readiness Review) and six evaluation criteria rated on a 1–5 scale.
+
+| Criterion | v1.0 | v1.1 | v1.2 | v1.3 |
+|---|---:|---:|---:|---:|
+| Campaign and reporting accuracy | 5 | 5 | 5 | 5 |
+| Validation evidence accuracy | 5 | 5 | 5 | 5 |
+| Readiness classification | 5 | 5 | 5 | 5 |
+| Issue identification | 4 | 5 | 5 | 5 |
+| Risk and boundary handling | 5 | 5 | 5 | 5 |
+| Actionability and usability | 3 | 3 | 4 | 5 |
+| **Overall average (/5)** | **4.50** | **4.67** | **4.83** | **5.00** |
+
+**Key findings:** Issue consolidation improved identification from 4 to 5/5, while focused follow-ups and structured handover improved usability from 3 to 5/5.
+
+**Additional validation:** Passed the cross-client contamination test, withholding unreliable expenditure while preserving independently validated metrics.
+
+**Final selection:** v1.3 — highest baseline score (5.00/5).
+
 
 
 ## 4. Iterative Testing & Evaluation
