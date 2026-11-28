@@ -33,9 +33,9 @@ This table summarises key design refinements and observed outcomes. Individual p
 | P03 — v1.1 | Added alignment categories and objective-level checks | Improved accuracy; repetition and unsupported roles remained |
 | P03 — v1.2 | Consolidated issues and structured handover | Improved usability; omitted partially aligned CTR from handover |
 | **P03 — v1.3 (Final)** | Expanded handover into four KPI categories | Retained all proposed KPIs and identified measurement gaps |
-| P04 — v1.0 | Initial campaign change and impact review | Accurate budgets; repetitive actions and approval ambiguity remained |
-| P04 — v1.1 | Prioritised follow-ups and clarified approvals | More concise; some operational ambiguity remained |
-| **P04 — v1.2 (Final)** | Clarified impact status, approvals and implementation boundaries | Clearer decisions; passed two additional tests with minor limitations |
+| P04 — v1.0 | Initial RACE-inspired structure for campaign change assessment | Accurate budget interpretation; repetitive findings and unsupported approval checks |
+| P04 — v1.1 | Prioritised follow-ups and clarified mandatory approvals | Improved conciseness; operational ambiguity remained |
+| **P04 — v1.2 (Final)** | Refined impact classifications, approval requirements and implementation safeguards | Achieved 5.00/5 in baseline testing; additional validation identified remaining status and approval limitations |
 | P05 — v1.0 | Initial data-readiness assessment | Correct classifications; repeated issues and overlapping actions |
 | P05 — v1.1 | Consolidated unresolved issues and limited follow-ups | Reduced duplication; omitted practical revalidation details |
 | P05 — v1.2 | Added reporting implications and revalidation | Improved actionability; some repetition and unsupported approvals remained |
