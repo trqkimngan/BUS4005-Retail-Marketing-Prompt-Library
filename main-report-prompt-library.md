@@ -1,4 +1,4 @@
-# AI Prompt Library — Digital Marketing Agency Operations
+# Main Assessment Report — AI Prompt Library for Digital Marketing Agency Operations
 
 > **BUS4005 | Assessment 1 — Prompt Library & Consultancy Pitch**  
 > **Student:** Quy Kim Ngan Tran  
@@ -6,9 +6,8 @@
 > **Organisation type:** Small-to-medium Australian digital marketing agency  
 > **Model tested on:** OpenAI GPT-5.6 Luna
 > **Last updated:** 28 November 2026  
-> **Portfolio:** [GitHub Repository](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library)
+> **Supporting portfolio:** [GitHub Repository](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library)
 
----
 
 ## Table of Contents
 
@@ -21,25 +20,15 @@
 7. [Implementation Recommendation & Conclusion](#7-implementation-recommendation--conclusion)
 8. [References](#references)
 
----
 
-## 1. Business Context & Purpose
+## 1. Introduction
 
-### 1.1 Business Context
+Delivering effective digital marketing requires more than campaign strategy and creative execution. Behind every client engagement are recurring tasks involving information clarification, campaign assessment, performance interpretation and reporting (Wildali, 2025). Although essential to service delivery, these activities consume staff time that could otherwise be directed towards strategic and client-focused work. Generative AI offers opportunities to streamline such activities and improve marketing productivity (Harkness et al., 2023).
 
-<!-- Introduce the business field, organisation type and illustrative agency scenario. -->
+Against this backdrop, this report proposes a library of **10 reusable, tested and iteratively refined AI prompts across four business workflows**, designed for a small-to-medium Australian digital marketing agency managing multiple retainer clients.
 
-### 1.2 Operational Problem
+Rather than replacing professional judgement, the proposed solution integrates AI-assisted drafting, analysis and verification into existing business processes to improve operational efficiency, consistency and evidence-based decision-making while retaining human oversight and accountability.
 
-<!-- Explain operational challenges, existing workload, business consequences and supporting industry evidence. -->
-
-### 1.3 Proposal Objective
-
-<!-- Establish the purpose, scope and expected outcomes of the proposed AI-assisted solution. -->
-
-**Supporting evidence:** [Research & Evidence](research/README.md)
-
----
 
 ## 2. Proposed AI Solution & Prompt Library Design
 
