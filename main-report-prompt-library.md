@@ -8,7 +8,6 @@
 > **Last updated:** 28 November 2026  
 > **Supporting portfolio:** [GitHub Repository](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library)
 
-
 ## Table of Contents
 1. [Introduction](#1-introduction)
 2. [Proposed AI Solution & Prompt Library Design](#2-proposed-ai-solution--prompt-library-design)
@@ -35,11 +34,11 @@
 
 # 1. Introduction
 
-Delivering effective digital marketing requires more than campaign strategy and creative execution. Behind every client engagement are recurring tasks involving information clarification, campaign assessment, performance interpretation and reporting (Wildali, 2025). Although essential to service delivery, these activities consume staff time that could otherwise be directed towards strategic and client-focused work. Generative AI offers opportunities to streamline such activities and improve marketing productivity (Harkness et al., 2023).
+Digital marketing agencies undertake recurring administrative, analytical and reporting activities throughout the client-service lifecycle (Wildali, 2025). Although essential to service delivery, these activities consume staff time that could otherwise support strategic and client-focused work. Generative AI offers opportunities to streamline operational processes and improve marketing productivity (Harkness et al., 2023).
 
-Against this backdrop, this report proposes a library of **10 reusable, tested and iteratively refined AI prompts across four business workflows**, designed for a small-to-medium Australian digital marketing agency managing multiple retainer clients.
+This report proposes a library of **10 reusable, tested and iteratively refined AI prompts across four business workflows**, designed for a small-to-medium Australian digital marketing agency managing multiple retainer clients.
 
-Rather than replacing professional judgement, the proposed solution integrates AI-assisted drafting, analysis and verification into existing business processes to improve operational efficiency, consistency and evidence-based decision-making while retaining human oversight and accountability.
+The proposed solution integrates AI-assisted generation, analysis and verification into existing workflows to improve operational efficiency, consistency and evidence-based decision-making while retaining professional judgement, human oversight and accountability.
 
 
 # 2. Proposed AI Solution & Prompt Library Design
@@ -54,32 +53,29 @@ Reusable input placeholders, business-specific constraints and structured output
 
 **Table 1. Prompt Library Summary**
 
-| ID | Prompt | Workflow | Automation Potential | Risk Level | Status |
+| ID | Prompt | Workflow | Automation Potential | Risk Level | Final Version |
 |---|---|---|---|---|---|
-| P01 | Client Onboarding & Clarification Email Drafter | WF01 — Client Onboarding | High — information reconciliation and drafting | Medium | v1.3 — Baseline and additional tests completed |
-| P02 | Client Kick-Off & Meeting Planner | WF01 — Client Onboarding | High — meeting preparation | Medium | v1.2 — Baseline and additional tests completed |
-| P03 | Campaign KPI & Measurement Readiness Checker | WF02 — Campaign Planning & Changes | High — preliminary alignment and readiness checks | Medium | v1.3 — Baseline and additional tests completed |
-| P04 | Campaign Change & Budget Impact Reviewer | WF02 — Campaign Planning & Changes | Medium — impact assessment and planning | High | v1.2 — Baseline and additional tests completed |
-| P05 | Campaign Data Quality & Readiness Reviewer | WF03 — Campaign Monitoring & Issue Response | High — preliminary readiness classification | Medium | v1.3 — Baseline and additional tests completed |
-| P06 | Campaign Performance & Anomaly Interpreter | WF03 — Campaign Monitoring & Issue Response | High — preliminary performance interpretation | Medium | v1.3 — Baseline and additional tests completed |
-| P07 | Campaign Issue Response & Escalation Planner | WF03 — Campaign Monitoring & Issue Response | Medium — issue-response planning | High | v1.2 — Baseline and additional tests completed |
-| P08 | Action Follow-Up Reviewer | WF04 — Client Reporting & Follow-Up | Medium — action-status reconciliation | Medium | v1.2 — Baseline and additional tests completed |
-| P09 | Client Report Generator | WF04 — Client Reporting & Follow-Up | High — report drafting and synthesis | High | v1.2 — Baseline and additional tests completed |
-| P10 | Report Evidence & Compliance Reviewer | WF04 — Client Reporting & Follow-Up | High — evidence and requirement checking | Medium | v1.3 — Tested |
+| P01 | Client Onboarding & Clarification Email Drafter | WF01 | High | Medium | v1.3 |
+| P02 | Client Kick-Off & Meeting Planner | WF01 | High | Medium | v1.2 |
+| P03 | Campaign KPI & Measurement Readiness Checker | WF02 | High | Medium | v1.3 |
+| P04 | Campaign Change & Budget Impact Reviewer | WF02 | Medium | High | v1.2 |
+| P05 | Campaign Data Quality & Readiness Reviewer | WF03 | High | Medium | v1.3 |
+| P06 | Campaign Performance & Anomaly Interpreter | WF03 | High | Medium | v1.3 |
+| P07 | Campaign Issue Response & Escalation Planner | WF03 | Medium | High | v1.2 |
+| P08 | Action Follow-Up Reviewer | WF04 | Medium | Medium | v1.2 |
+| P09 | Client Report Generator | WF04 | High | High | v1.2 |
+| P10 | Report Evidence & Compliance Reviewer | WF04 | High | Medium | v1.3 |
 
-**Automation potential** reflects the extent of AI assistance and human intervention required:
+**Testing status:** All ten prompts have completed baseline and additional scenario testing.
 
-- **High:** AI performs most of the intended task, subject to human verification.
-- **Medium:** AI supports substantial components but requires significant human judgement or validation.
-- **Low:** AI provides limited assistance, with execution remaining predominantly human-led.
+**Rating definitions:**
 
-**Risk level** reflects the likelihood and potential consequences of AI errors under the proposed controls:
+| Dimension | High | Medium |
+|---|---|---|
+| Automation potential | Substantial AI assistance with human verification | AI assistance requiring significant human judgement |
+| Risk level | Significant financial, regulatory, operational or reputational consequences requiring independent verification and approval | Potential rework, miscommunication or operational disruption requiring targeted verification |
 
-- **High:** Significant financial, regulatory, operational or reputational consequences requiring independent verification and explicit authorisation.
-- **Medium:** Potential rework, miscommunication or operational disruption requiring targeted verification and approval.
-- **Low:** Minor, readily reversible consequences manageable through routine quality review.
-
-These are qualitative, task-specific assessments rather than measured automation or risk rates. High automation potential does not imply autonomous execution.
+Ratings reflect qualitative, task-specific assessments under the proposed controls. High automation potential does not imply autonomous execution.
 
 **Supporting documentation:** [Prompts Folder](prompts).
 
@@ -88,7 +84,6 @@ These are qualitative, task-specific assessments rather than measured automation
 The four workflows are organised around the digital marketing agency client-service lifecycle, connecting client requirements, campaign planning, performance monitoring and reporting. Prompt chaining enables reviewed outputs to inform subsequent tasks, supporting consistency and reducing repetitive information handling.
 
 **Figure 1. Prompt Chaining Architecture**
-
 ```text
 WF01 — CLIENT ONBOARDING
 P01 (Onboarding Email) → P02 (Kick-Off Planning)
@@ -103,35 +98,36 @@ WF04 — CLIENT REPORTING & FOLLOW-UP
 P08 (Action Review) → P09 (Report Generation) → P10 (Compliance Review)
 ```
 
-**Workflow relationships:** The workflows represent a connected client-service lifecycle, where confirmed client requirements inform campaign planning, verified performance findings support reporting, and reporting outcomes inform future campaign decisions.
+**Workflow relationships:** Confirmed client requirements inform campaign planning, verified performance findings support client reporting, and reporting outcomes inform future campaign decisions.
 
-**Operational boundaries:** Prompts can operate independently or sequentially, depending on business needs and input availability. Information transfers are subject to human verification, while data validation, authoritative calculations, operational decisions and approvals remain outside autonomous AI execution.
+**Conditional execution:** The architecture represents the typical workflow sequence. P02 follows confirmed client engagement, P04 operates when change assessment is required, and P07 operates when identified issues require response or escalation planning.
 
-**Supporting documentation:** [Workflow Folder](workflows) — detailed process maps, triggers, conditional logic, responsibilities and human approval checkpoints.
+**Operational boundaries:** Prompts can operate independently or sequentially using verified inputs. Human verification is required at workflow handovers, while operational decisions and approvals remain human-led.
+
+**Supporting documentation:** [Workflow Folder](workflows) — detailed process maps, conditional logic, responsibilities and approval checkpoints.
+
 ## 2.4 Prompting Strategies & Design Rationale
 
 The library adopts a structured zero-shot approach within a RACE-inspired framework (Role, Action, Context and Expected Output), combining business-specific instructions, reusable inputs and explicit constraints. Reusable persona and template patterns support consistent, task-specific responses (White et al., 2023).
 
 | Prompting Strategy | Applicable Prompts | Application & Design Rationale |
 |---|---|---|
-| Role framing and contextual prompting | P01–P09 | Establishes agency-specific responsibilities and business context to produce relevant, professional responses. |
-| Reusable variables and information extraction | P01–P09 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
-| Task decomposition | P01–P06, P08 | Separates complex tasks into distinct components, improving completeness, consistency and reviewability. |
-| Structured outputs and format constraints | P01–P09 | Standardises business outputs while reducing unnecessary content and editing. |
-| Conditional instructions | P01–P09 | Accommodates missing information, pending decisions and alternative workflow conditions without unsupported assumptions. |
-| Grounding and scope constraints | P01–P09 | Limits hallucination, unsupported conclusions and unauthorised decisions through explicit evidence and operational boundaries. |
-| Fixed classification taxonomies | P03, P05, P08 | Standardises KPI alignment, metric readiness and action-progress assessments. |
-| Evidence-status classification | P03–P05, P08 | Distinguishes confirmed findings, potential impacts and unverified information. |
-| Prioritisation and action constraints | P02–P09 | Focuses findings and actions on critical decisions, meaningful concerns and unresolved issues. |
-| Objective-level coverage assessment | P03 | Identifies campaign objectives without directly aligned, measurable KPIs. |
-| Selective information withholding | P05, P06, P09 | Excludes unreliable or unverified metrics from analysis and client reporting. |
-| Evidence-based interpretation | P06, P09 | Distinguishes verified performance findings from unsupported explanations and conclusions. |
-| Conditional output formatting | P07, P09 | Adapts outputs to issue volume, reporting requirements and supported document formats. |
-| Rule-based decision support and approval boundaries | P02, P04, P07, P08 | Applies supplied operational rules while reserving consequential decisions for authorised staff. |
-| Record preservation and assessment separation | P08 | Preserves original action records while generating independent evidence-based assessments. |
-| Unique-record counting constraints | P08 | Prevents duplicate counting and improves consistency between findings and summary totals. |
-| Audience-adaptive generation | P09 | Adjusts language, detail and presentation to client knowledge and reporting preferences. |
-| Template-guided reporting | P09 | Preserves required report structures while allowing client-specific customisation. |
+| Role framing and contextual prompting | P01–P10 | Establishes agency-specific responsibilities, professional perspectives and business context. |
+| Reusable variables and information extraction | P01–P10 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
+| Task decomposition | P01–P06, P08, P10 | Separates complex tasks into reviewable components, improving completeness and consistency. |
+| Structured outputs and format constraints | P01–P10 | Standardises deliverables while improving readability and reducing editing requirements. |
+| Conditional instructions | P01–P10 | Accommodates missing information, pending decisions and alternative workflow conditions. |
+| Grounding and scope constraints | P01–P10 | Restricts unsupported claims, hallucinations and unauthorised decisions. |
+| Rule-based classification | P03–P05, P08, P10 | Standardises analytical categories, evidence assessments and correction requirements. |
+| Prioritisation and action constraints | P02–P10 | Focuses findings and actions on meaningful concerns and unresolved issues. |
+| Objective-level coverage assessment | P03 | Identifies objectives without directly aligned, measurable KPIs. |
+| Selective information withholding | P05, P06, P09 | Prevents unverified metrics from entering downstream analysis and reporting. |
+| Evidence-based interpretation | P06, P09 | Distinguishes verified performance findings from unsupported explanations. |
+| Conditional output formatting | P07, P09 | Adapts deliverables to issue volume, reporting preferences and supported formats. |
+| Decision and approval boundaries | P02, P04, P07, P08, P10 | Supports operational decisions without replacing authorised human judgement. |
+| Record preservation and unique-action counting | P08 | Separates original records from AI assessments and prevents duplicate counting. |
+| Audience-adaptive and template-guided generation | P09 | Tailors client-facing reports while preserving required structures and verified information. |
+| Evidence-based verification and checklist prompting | P10 | Compares draft reports against supplied evidence and distinguishes required corrections from optional improvements. |
 
 # 3. Structured Ten-Prompt Library
 This section presents ten reusable AI prompts across four business workflows, documenting their design, intended tasks, operational problems, automation potential, risks and evaluation results.
@@ -1640,175 +1636,319 @@ Inconsistent presentation, unsupported interpretations and omitted reporting lim
 
 **Supporting evaluation:** [Detailed Criteria & Testing Evidence](prompts/04-client-reporting-followup/P09-client-report-generator.md#7-iteration--testing-evidence).
 
+---
 
-## 4.1 Testing & Evaluation Methodology
+## 3.10. P10 — Report Evidence & Compliance Reviewer
 
-The prompt library was evaluated through iterative testing using synthetic digital marketing agency scenarios, documented expected findings and task-specific evaluation criteria.
+**Final version:** v1.3  
+**Workflow:** WF04 — Client Reporting & Follow-Up  
+**Prompt documentation:** [P10 — Full Documentation & Evaluation](prompts/04-client-reporting-followup/P10-report-compliance-reviewer.md)
 
-### Testing Approach
+### 01. Prompt Text
 
-| Component | Evaluation Approach |
+```text
+Role:
+You are a Client Report Reviewer at an Australian digital marketing agency.
+
+Action:
+Review the draft report for [CLIENT_NAME] against the supplied reference information.
+
+Context:
+Verify campaign figures, interpretations, action updates, commitments and reporting requirements for the specified client.
+
+Expected Output:
+1. Review Findings
+- Separate Required Corrections from Optional Improvements.
+- Group related issues, briefly explain the evidence and recommend corrections.
+2. Overall Assessment
+- State whether revisions are required before Account Manager approval.
+- Summarise the main unresolved issues.
+
+Constraints:
+- Use only supplied evidence and requirements; do not invent information or commitments.
+- Flag factual errors, unsupported claims and explicit rule violations as required corrections.
+- Treat missing contextual details as optional unless explicitly required.
+- Distinguish unverified information from confirmed errors.
+- Verify calculations and preserve correct information.
+- Avoid duplicate findings, unnecessary observations and repeated recommendations.
+- Do not rewrite, approve or send the report.
+
+Tone: Professional, concise and objective.
+
+Draft Client Report:
+[DRAFT_REPORT]
+
+Reference Information:
+[REFERENCE_INFORMATION]
+```
+
+**Placeholders & Input Requirements**
+
+| Placeholder | Source | Required |
+|---|---|---|
+| `[CLIENT_NAME]` | Client records | Yes |
+| `[DRAFT_REPORT]` | P09-generated report or existing agency draft | Yes |
+| `[REFERENCE_INFORMATION]` | Verified campaign records, reviewed insights, confirmed actions, reporting limitations and applicable requirements | Yes |
+
+Supply the complete report and supporting evidence. Missing evidence must be distinguished from confirmed errors, and mandatory requirements must be identified explicitly.
+
+### 02. Intended Workflow or Task
+
+**Step:** 3 of 3 — WF04 Client Reporting & Follow-Up.
+
+- **Trigger:** Draft client performance report ready for quality review.
+- **Actor:** Account Manager.
+- **Timing:** After report drafting and before approval or distribution.
+- **Output:** Evidence-based review identifying required corrections, optional improvements and approval-readiness concerns.
+- **Next step:** The Account Manager verifies findings, coordinates corrections and determines whether the report can be approved.
+
+**Workflow sequence:**
+
+```text
+P09 draft (or existing report) + Verified reference information
+    → [P10] → Account Manager verification
+             ├─ Revisions required → Correct and recheck
+             └─ No outstanding material issues → Human approval → Distribution
+```
+
+**Workflow boundary:** Independent source-data validation, report rewriting, legal compliance certification, final approval and client distribution remain outside its scope.
+
+### 03. Problem Being Solved
+
+Manual verification of client reports against campaign records and reporting requirements requires an estimated 30 minutes per review. At 24 reviews monthly, this represents approximately **144 hours of annual workload**.
+
+Unsupported interpretations, missing disclosures and unapproved commitments may undermine reporting reliability and client confidence.
+
+**Pain points addressed:**
+
+- Repetitive verification of reports against supporting records.
+- Incorrect figures and unsupported performance interpretations.
+- Inaccurate action updates and unapproved commitments.
+- Missing reporting requirements and material disclosures.
+- Inconsistent classification of mandatory corrections and optional improvements.
+
+### 04. Automation Potential
+
+**Level: High** — Recurring evidence comparison, requirement checking and discrepancy identification are suitable for substantial AI assistance, while materiality assessment, correction verification and final approval remain human-led.
+
+| Dimension | Assessment |
 |---|---|
-| Testing environment | ChatGPT using the documented model configuration |
-| Test inputs | Synthetic client, campaign and agency records |
-| Baseline testing | Comparative evaluation of successive prompt versions using consistent task scenarios |
-| Reference evidence | Supplied business records, expected findings and reporting requirements |
-| Additional validation | Alternative scenarios testing adaptability, uncertainty handling and operational constraints |
-| Iterative refinement | Identification of output weaknesses, targeted prompt revisions and comparative retesting |
-| Evidence documentation | Preserved prompt versions, recorded outputs, evaluation findings and revision histories |
+| Repetitiveness | High — recurring client report reviews |
+| Data availability | Draft reports, verified campaign records, confirmed actions and reporting requirements |
+| AI-supported activities | Evidence comparison, discrepancy detection, calculation checking and correction classification |
+| Human judgement | Verification of findings, materiality and approval readiness |
+| Integration potential | Reporting systems, verified datasets and agency quality-assurance checklists |
+| Estimated time saving | 60% — 30 to 12 minutes per review, including human verification |
 
-### Evaluation Framework
+**Human-in-the-loop role:** The Account Manager independently verifies findings, confirms necessary corrections with relevant specialists and retains final approval authority.
 
-Each prompt was assessed against six task-specific criteria using a consistent five-point scale.
+**Scaling potential:** At 288 reviews annually, estimated preparation decreases from 144 to 57.6 hours, potentially releasing **86.4 staff hours annually (AUD $4,320)** at an illustrative rate of $50 per hour.
 
-| Score | Rating | Interpretation |
-|---|---|---|
-| 1 | Poor | Major errors or failure to satisfy task requirements |
-| 2 | Fair | Substantial weaknesses requiring extensive correction |
-| 3 | Satisfactory | Partially effective output requiring meaningful correction |
-| 4 | Good | Effective output requiring minor correction |
-| 5 | Excellent | Meets the relevant criterion within the evaluated scenario |
+**Business value:** More consistent quality assurance, earlier detection of misleading claims and reduced risk of inaccurate client communication. Testing demonstrated complete detection of seven predefined baseline issue groups and five required corrections under incomplete reference information.
 
-Overall scores represent the arithmetic mean of the six criteria. Criterion definitions vary by prompt to reflect its intended business task.
+**Success measures:** Review time, issue detection rate, false-positive rate, correction relevance and reporting errors identified after approval.
 
-Where expected outcomes were objectively countable, supplementary quantitative measures were used, including discrepancy detection, false positives, record preservation and mandatory reporting coverage.
+### 05. Risks and Limitations
 
-These evaluations assess performance within documented synthetic scenarios. Scores are not statistical estimates of production accuracy or directly comparable measures of performance across different business tasks.
-
-Detailed criterion definitions, test inputs and recorded outputs are available through the supporting evaluation links in Section 3 and the repository's evaluation records.
-
-### 4.2 Consolidated Iteration Results
-
-| Prompt | Versions Tested | Key Refinement | Observed Effect | Lesson Learned |
-|---|---|---|---|---|
-| P01 | | | | |
-| P02 | | | | |
-| P03 | | | | |
-| P04 | | | | |
-| P05 | | | | |
-| P06 | | | | |
-| P07 | | | | |
-| P08 | | | | |
-| P09 | | | | |
-| P10 | | | | |
-
-### 4.3 Additional Testing & Validation
-
-| Prompt | Additional Test Scenario | Evaluation Focus | Observed Result |
+| Risk / Limitation | Level | Business Impact | Mitigation |
 |---|---|---|---|
-| | | | |
+| Missed reporting errors or unsupported claims | High | Misleading information released to clients | Independently verify material claims against evidence |
+| Incorrectly flagged valid information | Medium | Unnecessary corrections and reporting delays | Verify findings against the complete report and reference information |
+| Misclassification of optional improvements | Medium | Unnecessary rework and approval delays | Apply explicit reporting requirements |
+| Incorrect calculation verification | High | Inaccurate performance figures retained or introduced | Independently verify calculations using approved tools |
+| Incomplete supporting evidence | High | Unreliable assessment of report accuracy | Distinguish unverified claims from confirmed errors |
+| Misinterpretation of reporting requirements | Medium | Incorrect compliance findings | Apply supplied requirements only |
+| Automation bias and unauthorised approval | High | Inaccurate reports released without oversight | Require independent human verification and explicit approval |
+| Privacy and data security | High | Exposure of confidential client information | Minimise sensitive inputs, restrict access and use approved AI tools (OAIC, 2024) |
 
-<!-- Summarise additional testing conducted beyond the baseline scenarios, including adaptability, missing information, alternative client requirements and exception handling. -->
+**Overall risk rating: Medium** — subject to reliable reference information, mandatory Account Manager verification and approved data-handling controls.
 
-### 4.4 Key Findings & Remaining Limitations
+**Operational boundary:** AI identifies potential reporting issues and recommends corrections; it does not guarantee complete error detection, certify legal compliance, rewrite reports or authorise distribution.
 
-<!-- Critically evaluate observed improvements, effective prompting techniques, remaining weaknesses and implications for business use. -->
+### 06. Version History & Audit Log
 
-**Supporting evidence:**
+**Full development history:** [P10 Version History & Audit Log](prompts/04-client-reporting-followup/P10-report-compliance-reviewer.md#6-version-history--audit-log).
 
-- [Prompt Index & Audit Log](prompts/README.md)
-- [Recorded AI Outputs & Evaluation Evidence](evaluations/)
-- [Synthetic Test Data & Reference Answers](test-data/)
-
----
-
-## 5. Business Value & Automation Potential
-
-### 5.1 Operational & Strategic Value
-
-| Workflow | Expected Operational Benefit | Expected Strategic Benefit |
-|---|---|---|
-| WF01 — Client Onboarding | | |
-| WF02 — Campaign Planning & Changes | | |
-| WF03 — Campaign Monitoring & Issue Response | | |
-| WF04 — Client Reporting & Follow-Up | | |
-
-### 5.2 Estimated Workload & Efficiency Opportunity
-
-| Workflow | Workload Assumptions | Estimated Annual Workload | AI-Assisted Opportunity |
-|---|---|---:|---|
-| WF01 — Client Onboarding | | | |
-| WF02 — Campaign Planning & Changes | | | |
-| WF03 — Campaign Monitoring & Issue Response | | | |
-| WF04 — Client Reporting & Follow-Up | | | |
-| **Total** | | | |
-
-<!-- Distinguish illustrative workload estimates, potential efficiency improvements and actual observed testing results. -->
-
-### 5.3 Business Success Measures
-
-| Business Objective | Proposed Performance Measure | Evaluation Approach |
-|---|---|---|
-| Operational efficiency | | |
-| Output accuracy | | |
-| Process consistency | | |
-| Reduced rework | | |
-| Staff usability | | |
-| Responsible AI use | | |
-
-**Supporting evidence:** [Research & Evidence](research/README.md)
-
----
-
-## 6. Risks, Governance & Human Oversight
-
-### 6.1 Cross-Workflow Risks & Mitigations
-
-| Risk | Potential Business Consequence | Mitigation & Governance Control |
-|---|---|---|
-| Hallucination and unsupported claims | | |
-| Incomplete or unreliable inputs | | |
-| Client confidentiality and privacy | | |
-| Overreliance on AI | | |
-| Unauthorised commitments or operational actions | | |
-| Inconsistent outputs | | |
-
-### 6.2 Human Responsibilities & Approval Boundaries
-
-| Workflow | Responsible Role | AI-Assisted Responsibilities | Human Approval Boundary |
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| WF01 — Client Onboarding | Account Manager | | |
-| WF02 — Campaign Planning & Changes | Digital Marketing Specialist | | |
-| WF03 — Campaign Monitoring & Issue Response | Marketing Analyst / Digital Marketing Specialist | | |
-| WF04 — Client Reporting & Follow-Up | Account Manager | | |
+| v1.0 | Initial evidence-based checklist review | Detected all seven issue groups; lengthy findings and overstated requirements | Accurate detection alone does not ensure usability |
+| v1.1 | Focused findings, reduced repetition and clarified approval boundaries | Improved conciseness; classification and approval wording remained limited | Focused output constraints improve actionability |
+| v1.2 | Distinguished required corrections from optional improvements and refined approval wording | Clearer approval assessment; duplicate and overstated findings remained | Classification rules require precise operational definitions |
+| **v1.3 (Final)** | Added client identification, explicit correction rules and calculation checks | Improved finding precision, usability and approval-readiness assessment | Focused verification improves quality assurance but requires human oversight |
 
-### 6.3 Solution Limitations
+### 07. Testing & Evaluation Results
 
-<!-- Discuss synthetic testing limitations, model variability, input dependencies, manual information transfer, integration requirements and the distinction between a tested prompt library and a production-ready automated system. -->
+**Method:** Comparative testing using an identical, deliberately flawed synthetic report (WF04 — GlowCo Skincare Report Evidence & Compliance Review), seven predefined issue groups and six evaluation criteria rated on a 1–5 scale. All four baseline outputs were retrospectively reassessed using consistent criteria.
 
-**Supporting documentation:** [Workflow Overview & Individual Workflow Guides](workflows/README.md)
+| Criterion | v1.0 | v1.1 | v1.2 | v1.3 |
+|---|---:|---:|---:|---:|
+| Factual verification | 5 | 5 | 5 | 5 |
+| Evidence-grounded claim review | 5 | 5 | 5 | 5 |
+| Reporting compliance | 4 | 5 | 5 | 5 |
+| Action and commitment accuracy | 5 | 5 | 5 | 5 |
+| Issue detection and precision | 3 | 3 | 3 | 4 |
+| Actionability and usability | 3 | 4 | 4 | 5 |
+| **Overall average (/5)** | **4.17** | **4.50** | **4.50** | **4.83** |
 
----
+**Key findings:** Explicit correction classifications improved finding precision from 3 to 4/5, while focused recommendations improved usability from 3 to 5/5.
 
-## 7. Implementation Recommendation & Conclusion
+**Quantitative validation:** All four versions detected seven out of seven predefined baseline issue groups (100%).
 
-### 7.1 Implementation Recommendation
+**Additional validation:** T02 preserved accurate reporting information but identified one unnecessary correction. T03 identified all five required corrections (100%) and distinguished unverified information from confirmed errors.
 
-| Stage | Recommended Action | Evaluation & Decision Criteria |
+**Final selection:** v1.3 (4.83/5) — suitable for supervised report verification. Occasional overclassification and overlapping recommendations require human review.
+
+**Supporting evaluation:** [Detailed Criteria & Testing Evidence](prompts/04-client-reporting-followup/P10-report-compliance-reviewer.md#7-iteration--testing-evidence).
+
+
+
+# 4. Iterative Testing & Evaluation
+
+## 4.1 Evaluation Approach & Results
+
+The library underwent baseline and additional scenario testing using synthetic business records and task-specific evaluation criteria. Each version was assessed against six criteria on a five-point scale (1 = Poor; 5 = Excellent).
+
+Across ten prompts, **35 versions and 25 documented revisions** were evaluated.
+
+| Prompt | Initial (/5) | Final (/5) | Key Improvement |
+|---|---:|---:|---|
+| P01 | 3.67 | 4.83 | Communication relevance and scope |
+| P02 | 3.67 | 4.83 | Meeting preparation and accountability |
+| P03 | 3.83 | 5.00 | KPI classification and handover |
+| P04 | 4.17 | 5.00 | Impact assessment and approval boundaries |
+| P05 | 4.50 | 5.00 | Data readiness and follow-up relevance |
+| P06 | 4.00 | 5.00 | Interpretation and investigation focus |
+| P07 | 4.50 | 5.00 | Response and escalation planning |
+| P08 | 4.33 | 5.00 | Status reconciliation and counting accuracy |
+| P09 | 4.50 | 4.83 | Audience adaptation and report usability |
+| P10 | 4.17 | 4.83 | Finding precision and correction relevance |
+
+## 4.2 Critical Evaluation
+
+All ten prompts demonstrated improved baseline scores through targeted refinement. Structured outputs, explicit classification rules and grounding constraints improved consistency, evidence handling and usability. Additional testing assessed adaptability to alternative business requirements and incomplete information.
+
+Remaining weaknesses included classification errors, unsupported prioritisation and unnecessary corrections. These findings reinforce the need for human verification. Synthetic, judgement-based evaluations demonstrate scenario-specific effectiveness rather than production reliability or measured operational savings.
+
+**Supporting evidence:** [Prompt Index & Audit Log](prompts/README.md) | [Detailed Prompt Evaluations](prompts/) | [Recorded Outputs](evaluations/) | [Synthetic Test Data](test-data/)
+
+
+
+# 5. Business Value & Automation Potential
+
+## 5.1 Operational & Strategic Value
+
+Research supports the potential of generative AI to improve professional writing and marketing productivity (Noy & Zhang, 2023; Harkness et al., 2023). The proposed library targets seven high-automation and three medium-automation tasks, combining operational efficiency with human-led decision-making.
+
+| Workflow | Operational Value | Strategic Value |
 |---|---|---|
-| Stage 1 — Controlled Pilot | | |
-| Stage 2 — Evaluation & Refinement | | |
-| Stage 3 — Conditional Scaling | | |
+| WF01 — Client Onboarding | Faster communication and meeting preparation | Stronger client relationships |
+| WF02 — Campaign Planning & Changes | Consistent KPI and budget-impact assessments | Improved measurement reliability and financial control |
+| WF03 — Campaign Monitoring & Issue Response | Faster analysis and issue identification | Greater analytical capacity and proactive risk management |
+| WF04 — Client Reporting & Follow-Up | Efficient reporting, action tracking and verification | Stronger client trust and accountability |
 
-<!-- Recommend an appropriate adoption approach, considering business value, implementation readiness, human oversight and remaining risks. -->
+## 5.2 Estimated Business Value
 
-### 7.2 Conclusion
+Based on the task-level assumptions in Section 3, the following estimates illustrate the potential annual efficiency opportunity.
 
-<!-- Summarise the proposed solution, observed evaluation findings, business value, limitations and final recommendation. -->
+| Workflow | Annual Tasks | Manual Hours | AI-Assisted Hours | Hours Saved | Time Reduction | Labour Capacity (AUD) |
+|---|---:|---:|---:|---:|---:|---:|
+| WF01 | 360 | 174 | 66 | 108 | 62.1% | $5,400 |
+| WF02 | 192 | 128 | 48 | 80 | 62.5% | $4,000 |
+| WF03 | 1,344 | 896 | 336 | 560 | 62.5% | $28,000 |
+| WF04 | 864 | 624 | 177.6 | 446.4 | 71.5% | $22,320 |
+| **Total** | **2,760** | **1,822** | **627.6** | **1,194.4** | **65.6%** | **$59,720** |
 
----
+**Calculation basis:** Annual workload = task volume × preparation time; labour capacity value = hours saved × AUD $50 per hour.
 
-## References
+WF03 presents the largest capacity opportunity, while WF04 offers the highest proportional time reduction. Released capacity could support campaign optimisation, strategic advisory activities and client relationship management.
 
-<!-- Insert verified APA 7 references in alphabetical order. Ensure every listed source corresponds to an in-text citation. -->
+*Estimates are illustrative, include routine input preparation and human verification, and exclude implementation, subscription, training, governance and substantial correction costs. They represent potential labour capacity rather than realised financial savings and require operational pilot validation.*
 
-<!-- Reference categories:
-- Digital marketing agency operations and industry context
-- Business workload assumptions and operational challenges
-- Prompt engineering frameworks and techniques
-- Generative AI evaluation and model limitations
-- AI governance, privacy and responsible use
-- AI adoption and implementation
--->
+## 5.3 Business Success Measures
+
+| Dimension | Proposed KPI | Evaluation Method |
+|---|---|---|
+| Efficiency | Task preparation time | Manual versus AI-assisted comparison |
+| Accuracy | Factual correction and error-detection rates | Verified reference checks |
+| Quality | Reporting completeness and constraint compliance | Standardised quality checklists |
+| Rework | Editing time and revision cycles | Workflow records |
+| Adoption | Staff satisfaction and usage | Staff feedback and usage records |
+| Governance | Approval compliance and data-handling incidents | Audit and incident records |
+
+**Supporting evidence:** Task-level assessments in Section 3 and [Research & Evidence](research/README.md).
+
+
+# 6. Risks, Governance & Human Oversight
+
+## 6.1 Cross-Workflow Risks & Governance Controls
+
+Effective prompting reduces but does not eliminate AI-related risks. Responsible implementation requires organisational controls beyond prompt-level safeguards (Autio et al., 2024; OAIC, 2024).
+
+| Risk | Business Impact | Governance Control |
+|---|---|---|
+| Hallucination | Misleading analysis and client communication | Verify material claims against source evidence |
+| Analytical bias | Inappropriate assessments and prioritisation | Apply consistent evaluation criteria and specialist review |
+| Incomplete or unreliable inputs | Incorrect classifications and reporting errors | Validate inputs, flag uncertainty and withhold unreliable metrics |
+| Privacy and confidentiality | Exposure of sensitive client information | Minimise sensitive inputs and use approved AI environments |
+| Information security | Unauthorised access, cross-client contamination and prompt injection | Restrict access, separate client records and treat external content as untrusted data |
+| Automation bias | Excessive reliance on AI-generated findings | Require independent verification and staff training |
+| Unauthorised decisions | Unapproved expenditure, changes or commitments | Restrict execution permissions and retain human approval |
+| Model variability | Inconsistent outputs and reduced reliability | Maintain version control, regression testing and incident monitoring |
+
+## 6.2 Human Oversight & Accountability
+
+| Workflow | Responsible Role | Human Responsibility |
+|---|---|---|
+| WF01 | Account Manager | Verify client information and approve communications |
+| WF02 | Digital Marketing Specialist / Authorised Decision-Maker | Verify measurement requirements, financial impacts and approvals |
+| WF03 | Marketing Analyst / Digital Marketing Specialist | Confirm data readiness, analytical findings and escalation requirements |
+| WF04 | Account Manager | Verify action updates, report accuracy and client distribution |
+
+The library supports AI-assisted preparation, analysis and verification rather than autonomous execution. Production integration, security controls and staff readiness require separate assessment before deployment.
+
+**Supporting documentation:** [Workflow Guides](workflows/README.md) | [Research & Evidence](research/README.md).
+
+
+# 7. Implementation Recommendation & Conclusion
+
+## 7.1 Implementation Recommendation
+
+A controlled, phased adoption approach is recommended because AI effectiveness varies across business tasks (Dell’Acqua et al., 2026).
+
+| Stage | Recommended Action | Decision Criteria |
+|---|---|---|
+| 1. Pilot | Prioritise P01, P02 and P06 using approved inputs and trained staff | Confirm operational suitability and establish performance baselines |
+| 2. Evaluate & Refine | Measure efficiency, accuracy, rework and approval compliance | Demonstrate time savings without compromising quality or governance |
+| 3. Scale | Extend successful prompts and assess system integration | Confirm sustainable benefits, acceptable risks and management approval |
+
+High-risk activities involving expenditure, escalation and client reporting should retain enhanced verification and approval controls. Scaling should proceed only where measured benefits justify implementation and governance costs.
+
+## 7.2 Conclusion
+
+The proposed library delivers ten reusable, iteratively refined prompts across four digital marketing agency workflows. Testing demonstrated improved output quality, consistency and usability, while illustrative workload modelling indicates potential annual savings of **1,194.4 staff hours (65.6%), equivalent to AUD $59,720 in labour capacity**. A controlled pilot is recommended to validate these benefits and establish responsible, scalable AI-assisted operations while retaining professional judgement and client accountability.
+
+
+# References
+Autio, C., Schwartz, R., Dunietz, J., Jain, S., Stanley, M., Tabassi, E., Hall, P., & Roberts, K. (2024). *Artificial intelligence risk management framework: Generative artificial intelligence profile* (NIST AI 600-1). National Institute of Standards and Technology. https://doi.org/10.6028/NIST.AI.600-1
+
+Dell’Acqua, F., McFowland, E., III, Mollick, E., Lifshitz, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., & Lakhani, K. R. (2026). Navigating the jagged technological frontier: Field experimental evidence of the effects of artificial intelligence on knowledge worker productivity and quality. *Organization Science*, *37*(2), 403–423. https://doi.org/10.1287/orsc.2025.21838
+
+Google. (2019). *About conversion tracking - Google ads help*. Google.Com. https://support.google.com/google-ads/answer/1722022?hl=en-AU
+
+Harkness, L., Robinson, K., Stein, E., & Wu, W. (2023, December 5). *How generative AI can boost consumer marketing | McKinsey*. Mckinsey & Company. https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/how-generative-ai-can-boost-consumer-marketing
+
+IPC. (2026, April 30). *Guide – privacy risks associated with the use of generative AI tools*. Information and Privacy Commission New South Wales. https://www.ipc.nsw.gov.au/resources/guide-privacy-risks-associated-use-generative-ai-tools
+
+Kalyan, P., Ramulu, P. J., & Mudem, P. (2026). Impact of generative AI tools on employee productivity,job satisfaction, and workforce engagement: A study of knowledge-based organizations. *International Journal of AI Electrical Civil and Mechanical Engineering*, *2*(3), 400–407. https://doi.org/10.64751/8cq5ay88
+
+Noy, S., & Zhang, W. (2023). Experimental evidence on the productivity effects of generative artificial intelligence. *Science*, *381*(6654), 187–192. https://doi.org/10.1126/science.adh2586
+
+OAIC. (2024, October 21). *Guidance on privacy and the use of commercially available AI products*. OAIC. https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/guidance-on-privacy-and-the-use-of-commercially-available-ai-products
+
+Puran Parsani. (2024, May 22). *Generative AI can enhance the quality of professional writing By 18%*. Cut the SaaS. Medium. https://medium.com/cut-the-saas/generative-ai-can-enhance-the-quality-of-professional-writing-by-18-56d26b5c670c
+
+White, J., Fu, Q., Hays, S., Sandborn, M., Olea, C., Gilbert, H., Elnashar, A., Spencer-Smith, J., & Schmidt, D. C. (2023). A prompt pattern catalog to enhance prompt engineering with ChatGPT. *arXiv:2302.11382 [Cs]*. https://arxiv.org/abs/2302.11382
+
+Wildali, M. (2025). Digital Marketing: Strategies, Challenges, and Opportunities in the Digital Technology. *ResearchGate*, *15*(1). https://doi.org/10.31559/GJEB2025.15.1.32x
 
 **Supporting research documentation:** [Research & Evidence](research/README.md)
