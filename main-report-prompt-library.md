@@ -10,18 +10,30 @@
 
 
 ## Table of Contents
-
-1. [Business Context & Purpose](#1-business-context--purpose)
+1. [Introduction](#1-introduction)
 2. [Proposed AI Solution & Prompt Library Design](#2-proposed-ai-solution--prompt-library-design)
 3. [Structured Ten-Prompt Library](#3-structured-ten-prompt-library)
+   - **WF01 — Client Onboarding**
+     - [3.1. P01 — Client Onboarding & Clarification Email Drafter](#31-p01--client-onboarding--clarification-email-drafter)
+     - [3.2. P02 — Client Kick-Off & Meeting Planner](#32-p02--client-kick-off--meeting-planner)
+   - **WF02 — Campaign Planning & Changes**
+     - [3.3. P03 — Campaign KPI & Measurement Readiness Checker](#33-p03--campaign-kpi--measurement-readiness-checker)
+     - [3.4. P04 — Campaign Change & Budget Impact Reviewer](#34-p04--campaign-change--budget-impact-reviewer)
+   - **WF03 — Campaign Monitoring & Issue Response**
+     - [3.5. P05 — Campaign Data Quality & Readiness Reviewer](#35-p05--campaign-data-quality--readiness-reviewer)
+     - [3.6. P06 — Campaign Performance & Anomaly Interpreter](#36-p06--campaign-performance--anomaly-interpreter)
+     - [3.7. P07 — Campaign Issue Response & Escalation Planner](#37-p07--campaign-issue-response--escalation-planner)
+   - **WF04 — Client Reporting & Follow-Up**
+     - [3.8. P08 — Action Follow-Up Reviewer](#38-p08--action-follow-up-reviewer)
+     - [3.9. P09 — Client Report Generator](#39-p09--client-report-generator)
+     - [3.10. P10 — Report Evidence & Compliance Reviewer](#310-p10--report-evidence--compliance-reviewer)
 4. [Iterative Testing & Evaluation](#4-iterative-testing--evaluation)
 5. [Business Value & Automation Potential](#5-business-value--automation-potential)
 6. [Risks, Governance & Human Oversight](#6-risks-governance--human-oversight)
 7. [Implementation Recommendation & Conclusion](#7-implementation-recommendation--conclusion)
 8. [References](#references)
 
-
-## 1. Introduction
+# 1. Introduction
 
 Delivering effective digital marketing requires more than campaign strategy and creative execution. Behind every client engagement are recurring tasks involving information clarification, campaign assessment, performance interpretation and reporting (Wildali, 2025). Although essential to service delivery, these activities consume staff time that could otherwise be directed towards strategic and client-focused work. Generative AI offers opportunities to streamline such activities and improve marketing productivity (Harkness et al., 2023).
 
@@ -30,13 +42,15 @@ Against this backdrop, this report proposes a library of **10 reusable, tested a
 Rather than replacing professional judgement, the proposed solution integrates AI-assisted drafting, analysis and verification into existing business processes to improve operational efficiency, consistency and evidence-based decision-making while retaining human oversight and accountability.
 
 
-### 2.1 Solution Overview
+# 2. Proposed AI Solution & Prompt Library Design
+
+## 2.1 Solution Overview
 
 The proposed library supports three complementary capabilities across the digital marketing client-service lifecycle: **generation, analysis and verification**. Its ten prompts can operate independently or through structured prompt chaining, enabling reviewed outputs to inform subsequent tasks.
 
 Reusable input placeholders, business-specific constraints and structured output requirements support consistency and adaptability across clients. The solution focuses on AI-assisted workflow automation rather than autonomous execution, retaining human verification, professional judgement and operational approval.
 
-### 2.2 Library Summary
+## 2.2 Library Summary
 
 **Table 1. Prompt Library Summary**
 
@@ -69,7 +83,7 @@ These are qualitative, task-specific assessments rather than measured automation
 
 **Supporting documentation:** [Prompts Folder](prompts).
 
-### 2.3 Workflow Architecture & Prompt Chaining
+## 2.3 Workflow Architecture & Prompt Chaining
 
 The four workflows are organised around the digital marketing agency client-service lifecycle, connecting client requirements, campaign planning, performance monitoring and reporting. Prompt chaining enables reviewed outputs to inform subsequent tasks, supporting consistency and reducing repetitive information handling.
 
@@ -94,7 +108,7 @@ P08 (Action Review) → P09 (Report Generation) → P10 (Compliance Review)
 **Operational boundaries:** Prompts can operate independently or sequentially, depending on business needs and input availability. Information transfers are subject to human verification, while data validation, authoritative calculations, operational decisions and approvals remain outside autonomous AI execution.
 
 **Supporting documentation:** [Workflow Folder](workflows) — detailed process maps, triggers, conditional logic, responsibilities and human approval checkpoints.
-### 2.4 Prompting Strategies & Design Rationale
+## 2.4 Prompting Strategies & Design Rationale
 
 The library adopts a structured zero-shot approach within a RACE-inspired framework (Role, Action, Context and Expected Output), combining business-specific instructions, reusable inputs and explicit constraints. Reusable persona and template patterns support consistent, task-specific responses (White et al., 2023).
 
@@ -111,20 +125,25 @@ The library adopts a structured zero-shot approach within a RACE-inspired framew
 | Prioritisation and action constraints | P02, P04 | Prioritises decision dependencies and critical follow-ups while defining action ownership or limiting recommendations to improve operational usefulness. |
 
 
-## 3. Structured Ten-Prompt Library
+# 3. Structured Ten-Prompt Library
 
-This section presents the ten final tested prompts, organised by business workflow. Each entry documents the prompt text, intended task, operational problem, automation potential and associated risks. Detailed version histories, testing evidence and supporting analysis are provided in the individual prompt documentation.
+This section presents the ten final tested prompts, organised by business workflow. Each entry documents the prompt text, intended task, operational problem, automation potential, risks and limitations, iterative development and evaluation results. Complete version histories, recorded AI outputs and supporting evidence are available in the individual prompt documentation.
 
-### WF01 — Client Onboarding
+---
+
+## WF01 — Client Onboarding
 
 **Workflow documentation:** [WF01 — Client Onboarding](workflows/WF01-client-onboarding.md)
 
-### 3.1. P01 — Client Onboarding & Clarification Email Drafter
+---
+## 3.1. P01 — Client Onboarding & Clarification Email Drafter
+
+
 **Final version:** v1.3  
 **Workflow:** WF01 — Client Onboarding  
 **Prompt documentation:** [P01 — Full Documentation & Evaluation](prompts/01-client-onboarding/P01-onboarding-email-drafter.md)
 
-#### 01. Prompt Text
+### 01. Prompt Text
 > Copy the prompt below into an AI tool and replace both [PLACEHOLDERS] with the relevant client information. Enter `None` if no client updates are available.
 ```text
 Role:
@@ -163,7 +182,7 @@ Additional or Updated Client Information:
 
 Include dates for subsequent client updates to support accurate information reconciliation.
 
-#### 02. Intended Workflow or Task
+### 02. Intended Workflow or Task
 
 P01 is **Step 1 of 2** in WF01 — Client Onboarding.
 
@@ -185,7 +204,7 @@ P01 reconciles client information, responds to enquiries and identifies outstand
 
 **Workflow boundary:** Campaign planning, advertising account status, platform access and technical setup are deferred to kick-off or subsequent campaign planning.
 
-#### 03. Problem Being Solved
+### 03. Problem Being Solved
 
 Manual client information review, requirement reconciliation and personalised email preparation are time-consuming activities, requiring an estimated **25 minutes per substantive communication**. With AI-assisted drafting and human verification, preparation time could decrease to **10 minutes — a 60% reduction**.
 For an illustrative agency handling six prospective clients monthly, with four substantive communications per prospect, this represents **72 hours of potential annual time savings**, equivalent to **AUD $3,600 in labour capacity**.
@@ -220,7 +239,7 @@ P01 standardises information handling and communication preparation while retain
 **Success measures:** Preparation time, factual correction rate and client response turnaround.
 
 
-#### 05. Risks and Limitations
+### 05. Risks and Limitations
 
 | Risk / Limitation | Level | Business Impact | Mitigation |
 |---|---|---|---|
@@ -235,7 +254,7 @@ P01 standardises information handling and communication preparation while retain
 
 **Operational boundary:** AI prepares drafts and identifies outstanding matters; it does not independently verify client claims, send emails or authorise commitments.
 
-#### 06. Version History & Audit Log
+### 06. Version History & Audit Log
 **Full development history:** [P01 Version History & Audit Log](prompts/01-client-onboarding/P01-onboarding-email-drafter.md#6-version-history--audit-log).
 | Version | Revision & Rationale | Observed Effect | Lesson Learned |
 |---|---|---|---|
@@ -244,7 +263,7 @@ P01 standardises information handling and communication preparation while retain
 | v1.2 | Defined workflow boundaries and strengthened update handling | Improved scope discipline and next-step guidance; note repetition remained | Task decomposition improves workflow alignment |
 | **v1.3 (Final)** | Improved enquiry responsiveness, note requirements and approval safeguards | More informative, accurate and concise output | Balance factual grounding, usability and human oversight |
 
-#### 07. Testing & Evaluation Results
+### 07. Testing & Evaluation Results
 
 **Method:** Comparative testing using identical synthetic client inputs (WF01-T01 — GlowCo Skincare) and six evaluation criteria rated on a 1–5 scale.
 
@@ -266,14 +285,15 @@ P01 standardises information handling and communication preparation while retain
 
 **Testing limitations:** Minor internal-note repetition remains. Synthetic testing does not establish production reliability or measured operational savings.
 
+---
 
-### 3.2. P02 — Client Kick-Off & Meeting Planner
+## 3.2. P02 — Client Kick-Off & Meeting Planner
 
 **Final version:** v1.2  
 **Workflow:** WF01 — Client Onboarding  
 **Prompt documentation:** [P02 — Full Documentation & Evaluation](prompts/01-client-onboarding/P02-kickoff-planner.md)
 
-#### 01. Prompt Text
+### 01. Prompt Text
 
 > Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with relevant client and meeting information. Enter `None` if no standard agency agenda is available.
 
@@ -334,7 +354,7 @@ Standard Agency Agenda:
 
 Reuse the reviewed P01 internal note, incorporating material developments following client confirmation, meeting details and known approval responsibilities.
 
-#### 02. Intended Workflow or Task
+### 02. Intended Workflow or Task
 
 P02 is **Step 2 of 2** in WF01 — Client Onboarding.
 
@@ -356,7 +376,7 @@ P02 converts onboarding information into a client-specific meeting plan, ensurin
 
 **Workflow boundary:** P02 supports meeting preparation and follow-up planning. Campaign strategy, advertising execution and formal client approvals remain outside its scope.
 
-#### 03. Problem Being Solved
+### 03. Problem Being Solved
 
 Manual review of onboarding information, identification of outstanding decisions and preparation of client-specific meeting agendas require an estimated **45 minutes per kick-off meeting**. With AI-assisted preparation and human verification, this could decrease to **15 minutes — approximately a 67% reduction**.
 
@@ -373,7 +393,7 @@ Beyond efficiency, inadequate kick-off preparation creates coordination and serv
 
 P02 standardises meeting preparation while adapting priorities and actions to individual client requirements, supporting focused discussions, clearer accountability and a more reliable transition to campaign planning.
 
-#### 04. Automation Potential
+### 04. Automation Potential
 
 **Level: High** — Meeting preparation involves recurring information synthesis, prioritisation and document-generation tasks supported by existing onboarding records and structured agenda requirements. Research demonstrates that generative AI can improve productivity and output quality in suitable knowledge-based tasks (Kalyan et al., 2026).
 
@@ -394,7 +414,7 @@ P02 standardises meeting preparation while adapting priorities and actions to in
 
 **Success measures:** Preparation time, agenda completeness, action ownership accuracy and unresolved critical actions following kick-off.
 
-#### 05. Risks and Limitations
+### 05. Risks and Limitations
 
 | Risk / Limitation | Level | Business Impact | Mitigation |
 |---|---|---|---|
@@ -409,7 +429,7 @@ P02 standardises meeting preparation while adapting priorities and actions to in
 
 **Operational boundary:** AI prepares meeting plans and proposes follow-up actions; it does not make client decisions, confirm approval authority, authorise expenditure or commit meeting participants to actions.
 
-#### 06. Version History & Audit Log
+### 06. Version History & Audit Log
 
 **Full development history:** [P02 Version History & Audit Log](prompts/01-client-onboarding/P02-kickoff-planner.md#6-version-history--audit-log).
 
@@ -419,7 +439,7 @@ P02 standardises meeting preparation while adapting priorities and actions to in
 | v1.1 | Added prioritisation, ownership, deadline guidance and output constraints | Improved decision awareness and accountability; limited talking points and unsupported deadlines remained | Balance conciseness with practical guidance and factual grounding |
 | **v1.2 (Final)** | Refined talking points, deadline grounding, approval boundaries and review safeguards | Improved agenda usability, action accountability and deadline accuracy | Explicit decision boundaries and structured outputs improve operational usefulness |
 
-#### 07. Testing & Evaluation Results
+### 07. Testing & Evaluation Results
 
 **Method:** Comparative testing using a consistent synthetic client scenario (WF01 — GlowCo Skincare Kick-Off) and six evaluation criteria rated on a 1–5 scale, accounting for minor test-data refinements.
 
@@ -439,169 +459,199 @@ P02 standardises meeting preparation while adapting priorities and actions to in
 
 **Final version selection:** v1.2 achieved the highest baseline score (4.83/5), demonstrating improved agenda quality, accountability and adaptability.
 
+---
+
 ### WF02 — Campaign Planning & Changes
 
 **Workflow documentation:** [WF02 — Campaign Planning & Changes](workflows/WF02-campaign-planning.md)
 
-### 3.3 P03 — Campaign KPI & Measurement Readiness Checker
+---
 
+## 3.3. P03 — Campaign KPI & Measurement Readiness Checker
 **Final version:** v1.3  
-**Workflow:** WF02 — Campaign Planning & Changes
+**Workflow:** WF02 — Campaign Planning & Changes  
+**Prompt documentation:** [P03 — Full Documentation & Evaluation](prompts/02-campaign-planning/P03-kpi-alignment.md)
 
-#### 01. Prompt Text
+### 01. Prompt Text
 
-#### 02. Intended Workflow or Task
+> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with relevant campaign and agency reference information.
 
-#### 03. Problem Being Solved
+```text
+Role:
+You are a Marketing Analytics Assistant at an Australian digital marketing agency, specialising in campaign KPI evaluation and measurement readiness.
 
-#### 04. Automation Potential
+Action:
+Review the proposed KPIs for [CAMPAIGN_NAME] for client [CLIENT_NAME]. Check whether they align with the client's objectives, appear on the agency-approved KPI list and can be measured using available data.
 
-#### 05. Risks and Limitations
+Context:
+Use the supplied campaign objectives, proposed KPIs and agency reference information. A KPI can be approved and measurable without providing evidence of progress towards its assigned objective.
 
-**Supporting evidence:** [P03 — Full Prompt Documentation, Version History & Evaluation](prompts/02-campaign-planning/P03-kpi-alignment.md)
+Expected Output:
+1. KPI Review
+- Provide a table showing each proposed KPI, objective alignment, approved-list status, data availability and key findings.
+- Classify objective alignment as:
+  - Aligned: Movement in the KPI directly indicates progress towards the objective.
+  - Partially aligned: Movement provides indirect supporting evidence but cannot demonstrate achievement of the objective.
+  - Misaligned: Movement provides no meaningful evidence of progress towards the objective.
+- Check approved-list membership against the agency KPI list and data availability against required fields.
+- For each objective, state whether at least one directly aligned, measurable KPI exists and flag objectives without one.
 
----
+2. Outstanding Issues
+- Report only confirmed unresolved problems requiring action.
+- Do not list supporting indicators solely because they are partially aligned.
+- Combine KPI-level and objective-level findings with the same cause, stating the objective-level consequence first.
+- For unmeasurable KPIs, state "NOT_MEASURABLE_FROM_AVAILABLE_DATA" and identify the missing data or tracking.
+- If no issues exist, state "No outstanding issues".
 
-### 3.4 P04 — Campaign Change & Budget Impact Reviewer
+3. Specialist Follow-Up
+- Provide one actionable follow-up per distinct unresolved issue.
+- Do not assign actions to unspecified specialist roles; otherwise, direct actions to the reviewing Digital Marketing Specialist.
+- If no action is needed, state "No follow-up required".
 
-**Final version:** v1.2  
-**Workflow:** WF02 — Campaign Planning & Changes
+4. Handover Summary
+- Summarise every proposed KPI exactly once under four categories: Measurable & Aligned; Measurable & Partially Aligned; Measurable & Misaligned; Not Measurable (include missing data).
+- Use "None" where applicable.
 
-#### 01. Prompt Text
+Constraints:
+- Use only supplied information; do not invent KPIs, targets, definitions, data or approvals.
+- Assess KPIs against supplied agency definitions and required fields; avoid unsupported assumptions.
+- Do not calculate KPI values, develop campaign strategies or suggest substitute KPIs for missing measurement data.
+- Do not treat approved-list membership as formal campaign approval.
+- If approved KPIs or data columns are "None", mark affected checks as "Unverified" rather than assuming approval or measurability.
+- Keep the output within 400 words, excluding tables; avoid repetition and unsupported issues.
 
-#### 02. Intended Workflow or Task
+Tone: Professional, clear and evidence-based.
 
-#### 03. Problem Being Solved
+Campaign Information:
+Objectives: [CAMPAIGN_OBJECTIVES]
+Proposed KPIs: [PROPOSED_KPIS]
 
-#### 04. Automation Potential
+Agency Reference Information:
+Approved KPIs: [APPROVED_KPIS]
+Available Data Columns: [DATA_COLUMNS]
+```
 
-#### 05. Risks and Limitations
+**Placeholders & Input Requirements**
 
-**Supporting evidence:** [P04 — Full Prompt Documentation, Version History & Evaluation](prompts/02-campaign-planning/P04-budget-impact-planner.md)
+| Placeholder | Source | Required |
+|---|---|---|
+| `[CLIENT_NAME]` | Campaign brief | Yes |
+| `[CAMPAIGN_NAME]` | Campaign brief | Yes |
+| `[CAMPAIGN_OBJECTIVES]` | Campaign brief or planning records | Yes |
+| `[PROPOSED_KPIS]` | Draft measurement plan | Yes |
+| `[APPROVED_KPIS]` | Agency KPI definitions and required data fields | Yes — enter `None` if unavailable |
+| `[DATA_COLUMNS]` | Reporting system or data inventory | Yes — enter `None` if unavailable |
 
----
+Provide all six inputs for a complete assessment. Where reference information is unavailable, the specialist must verify affected checks and reconcile handover classifications before downstream use.
 
-### WF03 — Campaign Monitoring & Issue Response
+### 02. Intended Workflow or Task
 
-**Workflow documentation:** [WF03 — Campaign Monitoring & Issue Response](workflows/WF03-campaign-monitoring.md)
+P03 is **Step 1 of 2** in WF02 — Campaign Planning & Changes.
 
-### 3.5 P05 — Campaign Data Quality & Readiness Reviewer
+- **Trigger:** New campaign proposal or proposed changes to campaign objectives, KPIs or measurement requirements.
+- **Actor:** Digital Marketing Specialist — verifies classifications and measurement readiness.
+- **Timing:** During campaign planning or before proposed measurement changes are implemented.
+- **Output:** KPI assessment, outstanding measurement issues, specialist follow-up actions and structured handover.
+- **Next step:** Verified findings inform measurement preparation and [P04 — Campaign Change & Budget Impact Reviewer](prompts/02-campaign-planning/P04-budget-impact-planner.md) when an impact assessment is required.
 
-**Final version:** v1.3  
-**Workflow:** WF03 — Campaign Monitoring & Issue Response
+**Workflow sequence:**
 
-#### 01. Prompt Text
+```text
+Campaign objectives + Proposed KPIs + Agency references
+    → [P03 runs] → Specialist review
+                 ├─ Verified KPI assessment → Measurement preparation
+                 └─ Reviewed handover → [P04, if change assessment is required]
+```
 
-#### 02. Intended Workflow or Task
+P03 evaluates KPI alignment, approved-list membership and measurement readiness before campaign requirements are confirmed, supporting consistent and evidence-based campaign planning.
 
-#### 03. Problem Being Solved
+**Workflow boundary:** KPI calculations, tracking implementation, formal approvals and campaign decisions remain outside its scope.
 
-#### 04. Automation Potential
+### 03. Problem Being Solved
 
-#### 05. Risks and Limitations
+Manual assessment of KPI alignment, agency definitions and measurement readiness requires an estimated **40 minutes per campaign review**. With AI-assisted classification and human verification, this could decrease to **15 minutes — a 62.5% reduction**.
 
-**Supporting evidence:** [P05 — Full Prompt Documentation, Version History & Evaluation](prompts/03-campaign-monitoring/P05-data-readiness-reviewer.md)
+For an illustrative agency conducting six new-client campaign reviews and six existing-campaign measurement reviews monthly, this represents **60 hours of potential annual time savings**, equivalent to **AUD $3,000 in labour capacity**.
 
----
+Beyond efficiency, inappropriate KPIs and incomplete tracking create significant measurement and decision-making risks. Effective conversion measurement helps connect advertising activity with meaningful business outcomes (Google, 2019). Without suitable and measurable KPIs, agencies may misinterpret campaign performance, overlook underperformance and provide misleading evidence of client value.
 
-### 3.6 P06 — Campaign Performance & Anomaly Interpreter
+**Pain points addressed:**
 
-**Final version:** v1.3  
-**Workflow:** WF03 — Campaign Monitoring & Issue Response
+- Repetitive KPI alignment and measurement-readiness checks.
+- Inconsistent classification of direct and supporting performance indicators.
+- Missing data or tracking requirements discovered after campaign launch.
+- Unclear documentation of measurement gaps and follow-up actions.
 
-#### 01. Prompt Text
+P03 standardises preliminary KPI assessment, supporting earlier identification of measurement gaps, more reliable campaign evaluation and stronger accountability for marketing outcomes.
 
-#### 02. Intended Workflow or Task
+### 04. Automation Potential
 
-#### 03. Problem Being Solved
+**Level: High** — KPI review involves recurring information comparison, classification and documentation supported by defined agency standards and structured campaign inputs. Explicit classification rules and output templates support consistent preliminary assessments while retaining specialist judgement.
 
-#### 04. Automation Potential
+| Dimension | Assessment |
+|---|---|
+| Repetitiveness | High — recurring reviews for new campaigns and measurement changes |
+| Data availability | Campaign briefs, KPI definitions and reporting-data inventories |
+| AI-supported activities | KPI classification, measurement-coverage assessment, gap identification and structured handover |
+| Human judgement | Verification of KPI relevance, tracking availability and handover consistency |
+| Integration potential | Campaign planning systems, KPI reference libraries and reporting metadata |
+| Estimated time saving | 62.5% — from 40 to 15 minutes per review, including human verification |
 
-#### 05. Risks and Limitations
+**Human-in-the-loop role:** The Digital Marketing Specialist verifies KPI classifications, confirms actual tracking availability and reconciles handover classifications before confirming measurement requirements or transferring findings to P04.
 
-**Supporting evidence:** [P06 — Full Prompt Documentation, Version History & Evaluation](prompts/03-campaign-monitoring/P06-performance-interpreter.md)
+**Scaling potential:** At 12 KPI reviews monthly (144 annually), estimated preparation decreases from 96 to 36 hours, potentially saving **60 staff hours annually**, equivalent to **AUD $3,000 in labour capacity** at an illustrative rate of $50 per hour. Standardised KPI references and reporting metadata support consistent assessment across multiple clients and campaigns.
 
----
+**Business value:** Faster campaign preparation, more consistent KPI assessments, reduced reporting rework and earlier identification of measurement risks. Baseline testing demonstrated improvements in alignment assessment from 3 to 5/5 and outstanding issue accuracy from 2 to 5/5.
 
-### 3.7 P07 — Campaign Issue Response & Escalation Planner
+**Success measures:** Review time, KPI classification accuracy, pre-launch measurement-gap detection and avoidable reporting rework.
 
-**Final version:** v1.2  
-**Workflow:** WF03 — Campaign Monitoring & Issue Response
+### 05. Risks and Limitations
 
-#### 01. Prompt Text
+| Risk / Limitation | Level | Business Impact | Mitigation |
+|---|---|---|---|
+| Incorrect KPI alignment or analytical bias | Medium | Supporting indicators may be mistaken for direct evidence of campaign success | Verify KPI classifications against client objectives and agency definitions |
+| Incomplete or inaccurate data inventory | Medium | Incorrect measurement-readiness assessment | Confirm required fields and tracking availability against actual systems |
+| Unverified measurability misclassified in handover | Medium | Unknown measurement readiness may be treated as confirmed non-measurability | Reconcile handover classifications against the KPI review before downstream use |
+| Hallucinated information or unsupported follow-ups | Medium | Incorrect requirements and unnecessary corrective work | Restrict assessments to supplied evidence and verify findings |
+| Misleading approval statements | Medium | Proposed KPIs may be mistaken for approved commitments | Distinguish approved-list membership from formal approval |
+| Privacy and data security | Medium | Unauthorised exposure of client or campaign information | Minimise sensitive inputs, restrict access and use approved AI tools (OAIC, 2024) |
 
-#### 02. Intended Workflow or Task
+**Overall risk rating: Medium** — suitable for substantial AI assistance, subject to reliable inputs, approved data-handling controls and mandatory specialist verification.
 
-#### 03. Problem Being Solved
+**Operational boundary:** AI prepares preliminary KPI assessments; it does not independently verify tracking accuracy, calculate performance, authorise KPIs or implement measurement changes.
 
-#### 04. Automation Potential
+### 06. Version History & Audit Log
 
-#### 05. Risks and Limitations
+**Full development history:** [P03 Version History & Audit Log](prompts/02-campaign-planning/P03-kpi-alignment.md#6-version-history--audit-log).
 
-**Supporting evidence:** [P07 — Full Prompt Documentation, Version History & Evaluation](prompts/03-campaign-monitoring/P07-issue-escalation-planner.md)
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
+|---|---|---|---|
+| v1.0 | Initial RACE-inspired structure for KPI review | Identified missing purchase data; misclassified CTR and introduced unsupported follow-ups | Define classification, grounding and approval boundaries |
+| v1.1 | Added alignment categories, objective-level checks and approval safeguards | Improved classification; repetition and unsupported role assignments remained | Consolidate related issues and restrict unsupported responsibilities |
+| v1.2 | Refined classification definitions, consolidated issues and introduced structured handover | Improved actionability; partially aligned CTR was omitted | Handover categories must preserve all relevant KPI information |
+| **v1.3 (Final)** | Expanded handover into four KPI categories | Retained all KPIs in baseline and additional classification testing; uncertainty-handling limitation remained | Structured handovers improve completeness but must accommodate uncertainty |
 
----
+### 07. Testing & Evaluation Results
 
-### WF04 — Client Reporting & Follow-Up
+**Method:** Comparative testing using identical synthetic campaign inputs (WF02 — GlowCo Skincare KPI Review) and six evaluation criteria rated on a 1–5 scale.
 
-**Workflow documentation:** [WF04 — Client Reporting & Follow-Up](workflows/WF04-client-reporting-followup.md)
+| Criterion | v1.0 | v1.1 | v1.2 | v1.3 |
+|---|---:|---:|---:|---:|
+| Client/objective accuracy | 5 | 5 | 5 | 5 |
+| Approved KPI checking | 5 | 5 | 5 | 5 |
+| Measurement readiness | 4 | 5 | 5 | 5 |
+| Alignment assessment | 3 | 5 | 5 | 5 |
+| Outstanding issue accuracy | 2 | 4 | 5 | 5 |
+| Actionability and usability | 4 | 4 | 4 | 5 |
+| **Overall average (/5)** | **3.83** | **4.67** | **4.83** | **5.00** |
 
-### 3.8 P08 — Action Follow-Up Reviewer
+**Key findings:** Explicit alignment definitions improved classification from 3 to 5/5, while objective-level checks and issue consolidation improved outstanding issue accuracy from 2 to 5/5. The four-category handover resolved baseline KPI omissions.
 
-**Final version:** v1.2  
-**Workflow:** WF04 — Client Reporting & Follow-Up
+**Additional validation:** Two additional tests demonstrated accurate KPI classification and appropriate uncertainty handling in the main review. However, missing reference information exposed a handover classification limitation.
 
-#### 01. Prompt Text
+**Final version selection:** v1.3 achieved the highest baseline score (5.00/5) and is selected for supervised use, subject to specialist verification of handover classifications.
 
-#### 02. Intended Workflow or Task
-
-#### 03. Problem Being Solved
-
-#### 04. Automation Potential
-
-#### 05. Risks and Limitations
-
-**Supporting evidence:** [P08 — Full Prompt Documentation, Version History & Evaluation](prompts/04-client-reporting-followup/P08-action-followup-reviewer.md)
-
----
-
-### 3.9 P09 — Client Report Generator
-
-**Final version:** v1.2  
-**Workflow:** WF04 — Client Reporting & Follow-Up
-
-#### 01. Prompt Text
-
-#### 02. Intended Workflow or Task
-
-#### 03. Problem Being Solved
-
-#### 04. Automation Potential
-
-#### 05. Risks and Limitations
-
-**Supporting evidence:** [P09 — Full Prompt Documentation, Version History & Evaluation](prompts/04-client-reporting-followup/P09-client-report-generator.md)
-
----
-
-### 3.10 P10 — Report Evidence & Compliance Reviewer
-
-**Final version:** v1.3  
-**Workflow:** WF04 — Client Reporting & Follow-Up
-
-#### 01. Prompt Text
-
-#### 02. Intended Workflow or Task
-
-#### 03. Problem Being Solved
-
-#### 04. Automation Potential
-
-#### 05. Risks and Limitations
-
-**Supporting evidence:** [P10 — Full Prompt Documentation, Version History & Evaluation](prompts/04-client-reporting-followup/P10-report-compliance-reviewer.md)
-
----
+**Testing limitations:** Future refinement should introduce an explicit Unverified handover category. Synthetic testing does not establish production reliability or measured operational savings.
 
 ## 4. Iterative Testing & Evaluation
 
