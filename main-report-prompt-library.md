@@ -67,7 +67,7 @@ Reusable input placeholders, business-specific constraints and structured output
 
 These are qualitative, task-specific assessments rather than measured automation or risk rates. High automation potential does not imply autonomous execution; all prompts remain subject to defined human review and approval requirements.
 
-**Supporting documentation:** [Prompt Index & Audit Log](prompts/README.md).
+**Supporting documentation:** [Prompts Folder](prompts).
 
 ### 2.3 Workflow Architecture & Prompt Chaining
 
@@ -93,7 +93,7 @@ P08 (Action Review) → P09 (Report Generation) → P10 (Compliance Review)
 
 **Operational boundaries:** Prompts can operate independently or sequentially, depending on business needs and input availability. Information transfers are subject to human verification, while data validation, authoritative calculations, operational decisions and approvals remain outside autonomous AI execution.
 
-**Supporting documentation:** [Workflow Overview](workflows) — detailed process maps, triggers, conditional logic, responsibilities and human approval checkpoints.
+**Supporting documentation:** [Workflow Folder](workflows) — detailed process maps, triggers, conditional logic, responsibilities and human approval checkpoints.
 ### 2.4 Prompting Strategies & Design Rationale
 
 | Prompting Strategy | Applicable Prompts | Application & Design Rationale |
@@ -110,7 +110,6 @@ P08 (Action Review) → P09 (Report Generation) → P10 (Compliance Review)
 
 <!-- Explain why these prompting techniques are appropriate for the selected business workflows, supported by relevant references. -->
 
----
 
 ## 3. Structured Ten-Prompt Library
 
@@ -139,7 +138,7 @@ This section presents the ten final tested prompts, organised by business workfl
 
 **Supporting evidence:** [P01 — Full Prompt Documentation, Version History & Evaluation](prompts/01-client-onboarding/P01-onboarding-email-drafter.md)
 
----
+
 
 ### 3.2 P02 — Client Kick-Off & Meeting Planner
 
