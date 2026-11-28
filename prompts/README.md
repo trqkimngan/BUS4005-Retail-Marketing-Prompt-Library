@@ -6,8 +6,8 @@ This folder contains **10 reusable, tested and iteratively refined AI prompts ac
 ## 1. Prompt Index
 | Prompt | Workflow | Current Version | Status |
 |---|---|---|---|
-| [P01 — Onboarding Email Drafter](01-client-onboarding/P01-onboarding-email-drafter.md) | WF01 | v1.3 | Final — baseline and additional tests completed |
-| [P02 — Kick-Off Planner](01-client-onboarding/P02-kickoff-planner.md) | WF01 | v1.2 | Final — baseline and additional tests completed |
+| [P01 — Client Onboarding & Clarification Email Drafter](01-client-onboarding/P01-onboarding-email-drafter.md) | WF01 | v1.3 | Final — baseline and additional tests completed |
+| [P02 — Client Kick-Off & Meeting Planner](01-client-onboarding/P02-kickoff-planner.md) | WF01 | v1.2 | Final — baseline and additional tests completed |
 | [P03 — Campaign KPI & Measurement Readiness Checker](02-campaign-planning/P03-kpi-alignment.md) | WF02 | v1.3 | Final — baseline tested |
 | [P04 — Campaign Change & Budget Impact Reviewer](02-campaign-planning/P04-budget-impact-planner.md) | WF02 | v1.2 | Final — baseline and additional tests completed |
 | [P05 — Campaign Data Quality & Readiness Reviewer](03-campaign-monitoring/P05-data-readiness-reviewer.md) | WF03 | v1.3 | Final — baseline and additional tests completed |
@@ -18,16 +18,17 @@ This folder contains **10 reusable, tested and iteratively refined AI prompts ac
 | [P10 — Report Evidence & Compliance Reviewer](04-client-reporting-followup/P10-report-compliance-reviewer.md) | WF04 | v1.3 | Final — baseline tested |
 
 ## 2. Consolidated Prompt Audit Log
-This table summarises key revisions and outcomes. Refer to each individual prompt file for complete version histories, observed results and testing evidence.
-| Prompt Version | Key Change | Observed Effect / Lesson |
+
+This table summarises key design refinements and observed outcomes. Individual prompt files contain complete version histories, lessons learned, evaluation results and testing evidence.
+| Prompt Version | Revision & Rationale | Observed Effect |
 |---|---|---|
-| P01 — v1.0 | Initial RACE prompt | Established email and internal-note structure; clearer grounding needed |
-| P01 — v1.1 | Improved information handling | Improved clarity; separated confirmed and missing details |
-| P01 — v1.2 | Refined client-update handling | Improved consistency; prioritised updated information |
-| **P01 — v1.3 (Final)** | Strengthened communication and safeguards | Passed three additional tests covering incomplete, unstructured and updated inputs |
-| P02 — v1.0 | Initial RACE meeting planner | Prioritisation and ownership needed improvement |
-| P02 — v1.1 | Added priorities and accountability | Improved structure; deadline grounding needed refinement |
-| **P02 — v1.2 (Final)** | Refined agenda, deadlines and approval handling | Clearer planning; passed two additional validation tests |
+| P01 — v1.0 | Initial RACE-inspired structure for client communication | Accurate information handling; premature questions and lengthy notes |
+| P01 — v1.1 | Refined subject guidance, questions and note requirements | Improved relevance and conciseness; technical questions remained |
+| P01 — v1.2 | Defined workflow boundaries and strengthened update handling | Improved scope discipline and next-step guidance; note repetition remained |
+| **P01 — v1.3 (Final)** | Improved enquiry responsiveness, note requirements and approval safeguards | Improved baseline score to 4.83/5; passed three additional tests |
+| P02 — v1.0 | Initial RACE-inspired structure for meeting preparation | Relevant agenda and decision awareness; unclear priorities and action ownership |
+| P02 — v1.1 | Added prioritisation, ownership, deadline guidance and output constraints | Improved accountability; limited talking points and unsupported deadlines remained |
+| **P02 — v1.2 (Final)** | Refined agenda guidance, deadline grounding and approval boundaries | Improved baseline score to 4.83/5; passed two additional tests |
 | P03 — v1.0 | Initial RACE-based KPI review | Misclassified CTR and introduced unsupported follow-ups |
 | P03 — v1.1 | Added alignment categories and objective-level checks | Improved accuracy; repetition and unsupported roles remained |
 | P03 — v1.2 | Consolidated issues and structured handover | Improved usability; omitted partially aligned CTR from handover |
@@ -60,7 +61,7 @@ This table summarises key revisions and outcomes. Refer to each individual promp
 
 ## 3. Evaluation & Supporting Evidence
 
-Prompts were iteratively refined against task-specific evaluation criteria, including accuracy, evidence grounding, instruction compliance, completeness and usability. Additional scenarios assessed adaptability and exception handling beyond baseline tests.
+Prompts were iteratively refined through comparative testing against task-specific evaluation criteria, including accuracy, evidence grounding, instruction compliance and usability. Selected prompts underwent additional validation to assess adaptability and exception handling.
 
 **Supporting evidence:**
 
@@ -69,6 +70,6 @@ Prompts were iteratively refined against task-specific evaluation criteria, incl
 - **[Evaluation Evidence](../evaluations/):** Recorded AI outputs and version comparisons.
 - **[GitHub Commit History](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/commits/main/):** Chronological record of prompt development and revisions.
 
-Testing demonstrates performance under synthetic scenarios, rather than production readiness or measured operational savings. Human verification remains essential before operational use.
+**Testing limitation:** Synthetic testing demonstrates performance under the tested conditions, rather than production reliability or measured operational savings. Human verification remains essential before operational use.
 
 **Consolidated assessment:** [Main Assessment Report](../main-report-prompt-library.md).
