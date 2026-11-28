@@ -30,30 +30,44 @@ Against this backdrop, this report proposes a library of **10 reusable, tested a
 Rather than replacing professional judgement, the proposed solution integrates AI-assisted drafting, analysis and verification into existing business processes to improve operational efficiency, consistency and evidence-based decision-making while retaining human oversight and accountability.
 
 
-## 2. Proposed AI Solution & Prompt Library Design
-
 ### 2.1 Solution Overview
 
-<!-- Introduce the ten-prompt library, four workflows and primary capabilities: generation, analysis and verification. -->
+The proposed library supports three complementary capabilities across the digital marketing client-service lifecycle: **generation, analysis and verification**. Its ten prompts can operate independently or through structured prompt chaining, enabling reviewed outputs to inform subsequent tasks.
+
+Reusable input placeholders, business-specific constraints and structured output requirements support consistency and adaptability across clients. The solution focuses on AI-assisted workflow automation rather than autonomous execution, retaining human verification, professional judgement and operational approval.
 
 ### 2.2 Library Summary
 
-| ID | Prompt | Workflow | Automation Potential | Risk Level | Final Version |
+**Table 1. Prompt Library Summary**
+
+| ID | Prompt | Workflow | Automation Potential | Risk Level | Status |
 |---|---|---|---|---|---|
-| P01 | Client Onboarding & Clarification Email Drafter | WF01 | | | v1.3 |
-| P02 | Client Kick-Off & Meeting Planner | WF01 | | | v1.2 |
-| P03 | Campaign KPI & Measurement Readiness Checker | WF02 | | | v1.3 |
-| P04 | Campaign Change & Budget Impact Reviewer | WF02 | | | v1.2 |
-| P05 | Campaign Data Quality & Readiness Reviewer | WF03 | | | v1.3 |
-| P06 | Campaign Performance & Anomaly Interpreter | WF03 | | | v1.3 |
-| P07 | Campaign Issue Response & Escalation Planner | WF03 | | | v1.2 |
-| P08 | Action Follow-Up Reviewer | WF04 | | | v1.2 |
-| P09 | Client Report Generator | WF04 | | | v1.2 |
-| P10 | Report Evidence & Compliance Reviewer | WF04 | | | v1.3 |
+| P01 | Client Onboarding & Clarification Email Drafter | WF01 — Client Onboarding | High — drafting and information extraction | Medium | v1.3 — Tested |
+| P02 | Client Kick-Off & Meeting Planner | WF01 — Client Onboarding | High — meeting preparation | Medium | v1.2 — Tested |
+| P03 | Campaign KPI & Measurement Readiness Checker | WF02 — Campaign Planning & Changes | High — initial alignment and readiness checks | Medium | v1.3 — Tested |
+| P04 | Campaign Change & Budget Impact Reviewer | WF02 — Campaign Planning & Changes | Medium — impact assessment and planning | High | v1.2 — Tested |
+| P05 | Campaign Data Quality & Readiness Reviewer | WF03 — Campaign Monitoring & Issue Response | Medium — data-readiness assessment | Medium | v1.3 — Tested |
+| P06 | Campaign Performance & Anomaly Interpreter | WF03 — Campaign Monitoring & Issue Response | High — interpretation and insight drafting | Medium | v1.3 — Tested |
+| P07 | Campaign Issue Response & Escalation Planner | WF03 — Campaign Monitoring & Issue Response | Medium — issue triage and response planning | High | v1.2 — Tested |
+| P08 | Action Follow-Up Reviewer | WF04 — Client Reporting & Follow-Up | Medium — action-status reconciliation | Medium | v1.2 — Tested |
+| P09 | Client Report Generator | WF04 — Client Reporting & Follow-Up | High — report drafting and synthesis | High | v1.2 — Tested |
+| P10 | Report Evidence & Compliance Reviewer | WF04 — Client Reporting & Follow-Up | High — evidence and requirement checking | Medium | v1.3 — Tested |
 
-**Automation potential:** 
+**Automation potential** reflects the extent of AI assistance and human intervention required:
 
-**Risk levels:** 
+- **High:** AI performs most of the intended task, subject to human verification.
+- **Medium:** AI supports substantial components but requires human judgement or validation.
+- **Low:** AI provides limited assistance, with execution remaining predominantly human-led.
+
+**Risk level** reflects the likelihood and potential business consequences of AI output errors:
+
+- **High:** Significant financial, operational or reputational consequences.
+- **Medium:** Moderate consequences, including rework or operational disruption.
+- **Low:** Limited and readily reversible consequences.
+
+These are qualitative, task-specific assessments rather than measured automation or risk rates. High automation potential does not imply autonomous execution; all prompts remain subject to defined human review and approval requirements.
+
+**Supporting documentation:** [Prompt Index & Audit Log](prompts/README.md).
 
 ### 2.3 Workflow Architecture & Prompt Chaining
 
