@@ -307,7 +307,7 @@ P01 v1.3 was tested against three additional synthetic scenarios to assess adapt
 
 **Testing limitation:** Synthetic scenario results do not establish production reliability or measured operational savings.
 
-**Evidence:** [Additional Test Outputs](../../evaluations/P01/v1.3-additional-test-output.md).
+**Evidence:** [Additional Test Outputs](../../evaluations/P01/v1.3-additional-tests-output.md).
 
 ## Related Prompts & Navigation
 - **Next prompt:** [P02 — Client Kick-Off & Meeting Planner](P02-kickoff-planner.md)
