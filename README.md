@@ -1,50 +1,49 @@
 # AI Prompt Library — Digital Marketing Agency Operations
 
-> **BUS4005 | Assessment 1 — Prompt Library Portfolio**  
-> **Prepared by:** Quy Kim Ngan Tran - 22615908  
+> **BUS4005 | Assessment 1 — Prompt Library & Consultancy Pitch**  
+> **Student:** Quy Kim Ngan Tran  
 > **Business field:** Digital Marketing Agency Operations  
 > **Organisation type:** Small-to-medium Australian digital marketing agency  
-> **Project started:** 20 November 2026  
-> **Last updated:** 21 November 2026  
-> **Portfolio status:** In development
+> **Model tested on:** OpenAI GPT-5.6 Luna (Instant mode)
+> **Portfolio status:** Completed — 10 prompts developed and tested  
+> **Last updated:** 28 November 2026
 
 
 ## 1. What This Library Does
 
-This library contains **10 reusable generative AI prompts across four digital marketing agency workflows**, supporting recurring and event-triggered business tasks:
+This library contains **10 reusable, tested and iteratively refined generative AI prompts across four digital marketing agency workflows**, supporting recurring and event-triggered business tasks:
 
-1. **Client Onboarding:** Review client intake information and updates, identify missing or inconsistent details, draft personalised onboarding emails, and prepare tailored kick-off meetings.
-2. **Campaign Planning & Changes:** Assess objective–KPI alignment and plan campaign changes within approved constraints.
-3. **Campaign Monitoring & Issue Response:** Review data-validation results, interpret verified performance and support issue escalation.
-4. **Client Reporting & Follow-Up:** Track previous actions, draft client reports and review evidence and reporting requirements.
+1. **Client Onboarding:** Review client information, identify missing or inconsistent details, draft onboarding communications and prepare kick-off meetings.
+2. **Campaign Planning & Changes:** Assess objective–KPI alignment and evaluate campaign changes within approved constraints.
+3. **Campaign Monitoring & Issue Response:** Review data readiness, interpret verified performance and support issue escalation.
+4. **Client Reporting & Follow-Up:** Review previous actions, generate client reports and verify evidence and reporting requirements.
 
-The library aims to reduce repetitive work, improve consistency and support reliable client service delivery while retaining human oversight.
+Each prompt includes the exact reusable prompt text, intended workflow, problem being solved, automation potential, risks and limitations, alongside version histories and evaluation results.
 
-### Business Problem
+The library aims to reduce repetitive work, improve operational consistency and support evidence-based decision-making while retaining human verification and approval.
 
-Digital marketing agencies face repetitive client onboarding, campaign management and reporting tasks. This library proposes AI-assisted workflows to improve efficiency, consistency and decision support.
+## 2. Repository Structure & Navigation
 
-The illustrative agency manages **12 retainer clients**, with an estimated **339 hours of annual work** across four selected activities.
+### [Main Assessment Report — Structured 10-Prompt Library](main-report-prompt-library.md)
 
-*Workload assumptions and supporting industry research are documented in the [Evidence Matrix](research/evidence-matrix.md).*
+The primary assessment document presenting all ten final prompts, the five required documentation fields, design rationale, iterative evaluation findings and business implications.
 
-
-## 2. Folder Structure
+### Folder Structure
 
 ```text
-BUS4005-Marketing-Agency-Prompt-Library/
+BUS4005-Retail-Marketing-Prompt-Library/
 │
-├── README.md                         ← Main library overview and index (you are here)
-├── main-report-prompt-library.md     ← Main assessment report: 10 final prompts and evaluations
+├── README.md                         ← Portfolio overview and navigation (you are here)
+├── main-report-prompt-library.md     ← Main assessment report and final prompt library
 │
-├── workflows/
-│   ├── README.md                     ← Workflow summary and navigation
+├── workflows/                        ← Detailed workflow design, triggers and approval boundaries
+│   ├── README.md                     ← Workflow overview and prompt chaining
 │   ├── WF01-client-onboarding.md
 │   ├── WF02-campaign-planning.md
 │   ├── WF03-campaign-monitoring.md
 │   └── WF04-client-reporting-followup.md
 │
-├── prompts/
+├── prompts/                          ← Full prompt documentation, version histories and evaluations
 │   ├── README.md                     ← Prompt index and consolidated audit log
 │   ├── 01-client-onboarding/
 │   │   ├── P01-onboarding-email-drafter.md
@@ -61,20 +60,13 @@ BUS4005-Marketing-Agency-Prompt-Library/
 │       ├── P09-client-report-generator.md
 │       └── P10-report-compliance-reviewer.md
 │
-├── evaluations/                      ← Actual AI outputs and versioned testing evidence
-│
-├── test-data/                        ← Synthetic test inputs and predefined answer keys
-│
+├── evaluations/                      ← Recorded AI outputs and versioned testing evidence
+├── test-data/                        ← Synthetic test scenarios and predefined answer keys
 └── research/
-    └── evidence-matrix.md           ← Industry research, assumptions and references
+    └── README.md                     ← Industry research, workload assumptions and references
 ```
 
-**Documentation:** The [Workflow Index](workflows/README.md) explains the four business processes. The [Prompt Index & Audit Log](prompts/README.md) summarises all ten prompts and their development history. Individual prompt files contain the five required assessment elements, version histories and evaluation summaries. Supporting test inputs, actual AI outputs and research evidence are maintained separately.
-
-
-
-**Documentation:** Individual prompt files contain complete reusable instructions, design details and version audit logs. The [Main Assessment Report](main-report-prompt-library.md) consolidates the selected final prompts and five required assessment fields. Synthetic test inputs and actual evaluation outputs are stored separately.
-
+**Documentation:** Each individual prompt file contains the complete reusable prompt, four additional required assessment fields, full version history, evaluation criteria, test results, observed improvements and lessons learned. Supporting test inputs and recorded AI outputs are maintained separately for verification.
 
 ## 3. Library Summary
 
