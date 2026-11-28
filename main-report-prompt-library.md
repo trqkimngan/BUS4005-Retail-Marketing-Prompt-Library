@@ -63,7 +63,7 @@ Reusable input placeholders, business-specific constraints and structured output
 | P05 | Campaign Data Quality & Readiness Reviewer | WF03 — Campaign Monitoring & Issue Response | High — preliminary readiness classification | Medium | v1.3 — Baseline and additional tests completed |
 | P06 | Campaign Performance & Anomaly Interpreter | WF03 — Campaign Monitoring & Issue Response | High — preliminary performance interpretation | Medium | v1.3 — Baseline and additional tests completed |
 | P07 | Campaign Issue Response & Escalation Planner | WF03 — Campaign Monitoring & Issue Response | Medium — issue-response planning | High | v1.2 — Baseline and additional tests completed |
-| P08 | Action Follow-Up Reviewer | WF04 — Client Reporting & Follow-Up | Medium — action-status reconciliation | Medium | v1.2 — Tested |
+| P08 | Action Follow-Up Reviewer | WF04 — Client Reporting & Follow-Up | Medium — action-status reconciliation | Medium | v1.2 — Baseline and additional tests completed |
 | P09 | Client Report Generator | WF04 — Client Reporting & Follow-Up | High — report drafting and synthesis | High | v1.2 — Tested |
 | P10 | Report Evidence & Compliance Reviewer | WF04 — Client Reporting & Follow-Up | High — evidence and requirement checking | Medium | v1.3 — Tested |
 
@@ -114,20 +114,22 @@ The library adopts a structured zero-shot approach within a RACE-inspired framew
 
 | Prompting Strategy | Applicable Prompts | Application & Design Rationale |
 |---|---|---|
-| Role framing and contextual prompting | P01–P07 | Establishes agency-specific responsibilities and business context to produce relevant, professional responses. |
-| Reusable variables and information extraction | P01–P07 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
-| Task decomposition | P01–P06 | Separates complex tasks into distinct components, improving completeness, consistency and reviewability. |
-| Structured outputs and format constraints | P01–P07 | Standardises business outputs while reducing unnecessary content and editing. |
-| Conditional instructions | P01–P07 | Accommodates missing information, pending decisions and alternative workflow conditions without unsupported assumptions. |
-| Grounding and scope constraints | P01–P07 | Limits hallucination, unsupported conclusions and unauthorised decisions through explicit evidence and operational boundaries. |
-| Fixed classification taxonomies | P03, P05 | Standardises KPI alignment and metric-readiness classifications to improve analytical consistency. |
-| Evidence-status classification | P03–P05 | Distinguishes confirmed findings, potential impacts and unverified information. |
-| Prioritisation and action constraints | P02–P07 | Focuses findings and actions on critical decisions, meaningful concerns and unresolved issues. |
+| Role framing and contextual prompting | P01–P08 | Establishes agency-specific responsibilities and business context to produce relevant, professional responses. |
+| Reusable variables and information extraction | P01–P08 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
+| Task decomposition | P01–P06, P08 | Separates complex tasks into distinct components, improving completeness, consistency and reviewability. |
+| Structured outputs and format constraints | P01–P08 | Standardises business outputs while reducing unnecessary content and editing. |
+| Conditional instructions | P01–P08 | Accommodates missing information, pending decisions and alternative workflow conditions without unsupported assumptions. |
+| Grounding and scope constraints | P01–P08 | Limits hallucination, unsupported conclusions and unauthorised decisions through explicit evidence and operational boundaries. |
+| Fixed classification taxonomies | P03, P05, P08 | Standardises KPI alignment, metric readiness and action-progress assessments. |
+| Evidence-status classification | P03–P05, P08 | Distinguishes confirmed findings, potential impacts and unverified information. |
+| Prioritisation and action constraints | P02–P08 | Focuses findings and actions on critical decisions, meaningful concerns and unresolved issues. |
 | Objective-level coverage assessment | P03 | Identifies campaign objectives without directly aligned, measurable KPIs. |
 | Selective information withholding | P05, P06 | Excludes unreliable or unverified metrics from downstream analysis while preserving validated information. |
 | Evidence-based interpretation | P06 | Distinguishes observed performance changes from unsupported causes and significance claims. |
 | Conditional output formatting | P07 | Adapts response plans to issue volume through a consolidated table or checklist. |
-| Rule-based decision support and approval boundaries | P02, P04, P07 | Applies supplied responsibilities and approval requirements while reserving consequential decisions for authorised staff. |
+| Rule-based decision support and approval boundaries | P02, P04, P07, P08 | Applies supplied operational rules while reserving consequential decisions for authorised staff. |
+| Record preservation and assessment separation | P08 | Preserves original action records while generating independent evidence-based assessments. |
+| Unique-record counting constraints | P08 | Prevents duplicate counting and improves consistency between detailed findings and summary totals. |
 
 # 3. Structured Ten-Prompt Library
 
@@ -1293,6 +1295,187 @@ Inconsistent response planning may delay corrective actions, weaken accountabili
 **Additional validation:** Maintained escalation safeguards when ownership, deadlines and procedures were unavailable; single-issue checklist formatting required correction.
 
 **Final selection:** v1.2 (5.00/5) — suitable for supervised use, subject to verification of responsibilities, escalation conditions and decision wording.
+
+---
+
+### WF04 — Client Reporting & Follow-Up
+
+**Workflow documentation:** [WF04 — Client Reporting & Follow-Up](workflows/WF04-client-reporting-followup.md)
+
+---
+
+## 3.8. P08 — Action Follow-Up Reviewer
+
+**Final version:** v1.2  
+**Workflow:** WF04 — Client Reporting & Follow-Up  
+**Prompt documentation:** [P08 — Full Documentation & Evaluation](prompts/04-client-reporting-followup/P08-action-followup-reviewer.md)
+
+### 01. Prompt Text
+
+```text
+Role:
+You are an Account Operations Assistant at an Australian digital marketing agency.
+
+Action:
+Review the action register for [CLIENT_NAME]. Compare recorded statuses with documented progress, identify discrepancies and recommend necessary follow-ups.
+
+Context:
+Assess action progress as of [REVIEW_DATE], using the supplied action register, supporting evidence and agency status definitions.
+Status Rules:
+- Preserve the agency's recorded status categories and their meanings where supplied. Do not introduce or replace agency status categories.
+- Keep recorded statuses separate from AI assessments.
+- Use these evidence-based assessment labels regardless of the agency's status system:
+  - COMPLETED: Documented evidence confirms the action is finished.
+  - ON_TRACK: The action remains open, its deadline has not passed and no delay is documented.
+  - OVERDUE: The action remains open and its confirmed deadline is earlier than the review date.
+  - CANNOT_DETERMINE: Evidence is insufficient or contradictory, including an open action without a confirmed deadline.
+- Where no agency status definitions are supplied, apply the same assessment rules without assuming the meaning of undefined recorded statuses.
+- Preserve the original recorded status regardless of the AI assessment.
+
+Expected Output:
+1. Action Follow-Up Review
+- Provide one concise table showing each action ID, action, recorded status, AI assessment, owner, deadline and required follow-up.
+- Explain discrepancies briefly within the AI assessment column.
+- Use "None required" where no specific follow-up is necessary.
+2. Follow-Up Priorities
+- Briefly summarise overdue actions, unsupported completion claims and missing information requiring confirmation.
+- End with a short summary identifying the unique action IDs requiring attention and those without identified issues. Ensure the counts match the listed IDs.
+- Do not repeat every action or create a separate assessment table.
+
+Constraints:
+- Use only supplied records, evidence and status definitions; do not invent information or commitments.
+- Preserve original action IDs, statuses, owners and deadlines without modifying records or approving changes.
+- Explain unsupported or contradictory statuses using available evidence and identify what needs confirmation.
+- Use "NEEDS CONFIRMATION" in the follow-up column when evidence is insufficient or contradictory; do not guess. This is a review flag, not an agency status.
+- Flag overdue actions only when a confirmed deadline is earlier than the review date.
+- Recommend follow-ups only for identified issues; avoid routine monitoring, repetition and duplicate recommendations.
+- Count each action only once in the overall summary, even if it has multiple issues.
+
+Tone: Professional, concise and evidence-based.
+
+Action Register:
+[ACTION_REGISTER]
+
+Status Definitions (enter "None" if unavailable):
+[STATUS_DEFINITIONS]
+```
+
+**Placeholders & Input Requirements**
+
+| Placeholder | Source | Required |
+|---|---|---|
+| `[CLIENT_NAME]` | Client records | Yes |
+| `[REVIEW_DATE]` | Reporting schedule or Account Manager | Yes |
+| `[ACTION_REGISTER]` | Action registers, meeting records and supporting progress evidence | Yes |
+| `[STATUS_DEFINITIONS]` | Agency procedures or action-register guidelines | Enter `None` if unavailable |
+
+Supply original action records and available progress evidence. Recorded statuses must remain separate from AI assessments; `NEEDS CONFIRMATION` is a follow-up flag, not an agency status.
+
+### 02. Intended Workflow or Task
+
+**Step:** 1 of 3 — WF04 Client Reporting & Follow-Up.
+
+- **Trigger:** Scheduled client reporting cycle or review of previously agreed actions.
+- **Actor:** Account Manager.
+- **Timing:** Before client report preparation.
+- **Output:** Evidence-based action assessments, identified discrepancies and prioritised follow-ups.
+- **Next step:** Verified action updates inform P09 — Client Report Generator.
+
+**Workflow sequence:**
+
+```text
+Action register + Progress evidence + Status definitions
+    → [P08] → Account Manager verification
+             ├─ Verified action updates → [P09]
+             └─ Unresolved discrepancies → Clarify and reassess
+```
+
+**Workflow boundary:** Independent completion verification, record modification, responsibility reassignment, new commitments and client communication remain outside its scope.
+
+### 03. Problem Being Solved
+
+Manual reconciliation of action statuses, progress evidence and deadlines requires an estimated 40 minutes per review. At 24 reviews monthly, this represents approximately **192 hours of annual workload**.
+
+Outdated records, unsupported completion claims and inconsistent status definitions may lead to misleading client reporting, overlooked commitments and reduced accountability.
+
+**Pain points addressed:**
+
+- Repetitive comparison of action records and progress evidence.
+- Unsupported completion claims and overlooked overdue actions.
+- Missing or contradictory action information.
+- Inconsistent status terminology across agencies and clients.
+
+### 04. Automation Potential
+
+**Level: Medium** — AI supports recurring evidence comparison and status reconciliation, while actual progress confirmation and operational commitments require human judgement.
+
+| Dimension | Assessment |
+|---|---|
+| Repetitiveness | High — recurring action-register reviews |
+| Data availability | Action registers, progress evidence and status definitions |
+| AI-supported activities | Status reconciliation, discrepancy detection, deadline assessment and follow-up preparation |
+| Human judgement | Verification of actual progress, discrepancies and follow-up requirements |
+| Integration potential | Action registers, spreadsheets and task-management systems |
+| Estimated time saving | 75% — 40 to 10 minutes per review, including human verification |
+
+**Human-in-the-loop role:** The Account Manager verifies findings, confirms actual action progress and approves necessary follow-ups before updating records or preparing client reports.
+
+**Scaling potential:** At 288 reviews annually, estimated preparation decreases from 192 to 48 hours, potentially releasing **144 staff hours annually (AUD $7,200)** at an illustrative rate of $50 per hour.
+
+**Business value:** More reliable action tracking, clearer accountability and reduced reporting rework. Baseline testing correctly identified all four actions requiring attention without incorrectly flagging the remaining four.
+
+**Success measures:** Review time, discrepancy detection rate, false-positive rate, record preservation accuracy and overdue-action identification.
+
+### 05. Risks and Limitations
+
+| Risk / Limitation | Level | Business Impact | Mitigation |
+|---|---|---|---|
+| Incorrect status interpretation | High | Misrepresentation of action progress | Preserve recorded statuses and separate AI assessments |
+| Unsupported completion claims | High | Unfinished work reported as completed | Require documented completion evidence |
+| Missed discrepancies | High | Outstanding commitments overlooked | Compare statuses, deadlines and progress evidence |
+| Missing or contradictory information | Medium | Incorrect progress assumptions | Flag `NEEDS CONFIRMATION` and identify missing evidence |
+| Incorrect deadline assessment | Medium | Incorrect overdue classifications | Compare confirmed deadlines against the review date |
+| Incorrect summary counts | Medium | Misleading follow-up priorities | Reconcile unique action IDs against summary counts |
+| Invented progress or commitments | High | Misleading updates or unauthorised commitments | Restrict assessments to supplied evidence |
+| Automation bias | Medium | Excessive reliance on AI assessments | Require independent Account Manager verification |
+| Privacy and data security | High | Exposure of confidential client information | Minimise sensitive inputs, restrict access and use approved AI tools (OAIC, 2024) |
+
+**Overall risk rating: Medium** — subject to reliable supporting evidence, mandatory Account Manager verification and approved data-handling controls.
+
+**Operational boundary:** AI reconciles action records; it does not independently confirm completion, modify records, reassign responsibilities or approve commitments.
+
+### 06. Version History & Audit Log
+
+**Full development history:** [P08 Version History & Audit Log](prompts/04-client-reporting-followup/P08-action-followup-reviewer.md#6-version-history--audit-log).
+
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
+|---|---|---|---|
+| v1.0 | Initial RACE-inspired action reconciliation | Accurate discrepancy detection; repetitive findings and unnecessary follow-ups | Consolidate findings and restrict follow-ups |
+| v1.1 | Consolidated discrepancy explanations and focused follow-ups | Improved conciseness; assessment terminology and summary clarity remained limited | Separate recorded statuses from AI assessments |
+| **v1.2 (Final)** | Standardised assessment labels, confirmation flags and unique-action counting | Accurate reconciliation, focused follow-ups and consistent summary counts | Explicit classification and counting rules improve reliability |
+
+### 07. Testing & Evaluation Results
+
+**Method:** Comparative testing using identical synthetic action-register data (WF04 — GlowCo Skincare Action Follow-Up Reconciliation) and six evaluation criteria rated on a 1–5 scale.
+
+| Criterion | v1.0 | v1.1 | v1.2 |
+|---|---:|---:|---:|
+| Record accuracy | 5 | 5 | 5 |
+| Status reconciliation | 4 | 4 | 5 |
+| Discrepancy detection | 5 | 5 | 5 |
+| Deadline and missing-data handling | 5 | 5 | 5 |
+| Follow-up relevance | 4 | 5 | 5 |
+| Actionability and usability | 3 | 4 | 5 |
+| **Overall average (/5)** | **4.33** | **4.67** | **5.00** |
+
+**Key findings:** Explicit assessment labels improved status reconciliation from 4 to 5/5, while focused follow-ups and counting constraints improved usability from 3 to 5/5.
+
+**Quantitative validation:** In T01, v1.2 identified all four actions requiring attention (100%), produced no false positives (0/4), preserved all eight original records (100%) and correctly reconciled summary counts.
+
+**Additional validation:** Passed both tests involving alternative status definitions and missing definitions, correctly assessing all ten additional actions and identifying six requiring attention.
+
+**Final selection:** v1.2 (5.00/5) — demonstrated accurate reconciliation and portability across tested status systems; minor repetition remains.
+
 
 ## 4. Iterative Testing & Evaluation
 
