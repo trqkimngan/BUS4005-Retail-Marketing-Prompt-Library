@@ -4,36 +4,59 @@ This section documents **four AI-assisted workflows and ten reusable prompts** s
 
 ## 1. Workflow Summary
 
-| Workflow | Trigger | Prompts | Documentation |
-|---|---|---|---|
-| WF01 — Client Onboarding | New-client enquiry or intake | P01–P02 | [View WF01](WF01-client-onboarding.md) |
-| WF02 — Campaign Planning & Changes | New campaign proposal or change request | P03–P04 | [View WF02](WF02-campaign-planning.md) |
-| WF03 — Campaign Monitoring & Issue Response | Scheduled performance review or identified issue | P05–P07 | [View WF03](WF03-campaign-monitoring.md) |
-| WF04 — Client Reporting & Follow-Up | Scheduled reporting period or campaign closure | P08–P10 | [View WF04](WF04-client-reporting-followup.md) |
+| Workflow | Trigger | Workflow Owner | Prompts | Documentation |
+|---|---|---|---|---|
+| WF01 — Client Onboarding | New-client enquiry or intake | Account Manager | P01–P02 | [View WF01](WF01-client-onboarding.md) |
+| WF02 — Campaign Planning & Changes | Campaign proposal or change request | Digital Marketing Specialist | P03–P04 | [View WF02](WF02-campaign-planning.md) |
+| WF03 — Campaign Monitoring & Issue Response | Scheduled performance review or identified issue | Digital Marketing Specialist | P05–P07 | [View WF03](WF03-campaign-monitoring.md) |
+| WF04 — Client Reporting & Follow-Up | Scheduled reporting period or campaign closure | Account Manager | P08–P10 | [View WF04](WF04-client-reporting-followup.md) |
 
-## 2. How the Workflows Connect
+## 2. Workflow Architecture & Prompt Chaining
+
+### 2.1 Client-Service Lifecycle
+
+The four workflows represent connected stages of digital marketing agency operations, with verified information supporting subsequent activities.
 
 ```text
 WF01 — Client Onboarding
-           ↓
+           │
+           │ Confirmed client requirements
+           ▼
 WF02 — Campaign Planning & Changes
-           ↓
+           │
+           │ Approved objectives, KPIs and campaign parameters
+           ▼
 WF03 — Campaign Monitoring & Issue Response
-           ↓
+           │
+           │ Verified performance findings and issue updates
+           ▼
 WF04 — Client Reporting & Follow-Up
-           ↺
-   Findings inform future planning
+           │
+           └── Reporting outcomes inform future campaign planning
 ```
 
-The diagram illustrates a typical client-service lifecycle. **Workflows may also operate independently** when triggered and when their required inputs are available. Prompt outputs are reviewed at defined human checkpoints before being used in subsequent activities.
+### 2.2 Prompt Chaining & Information Transfer
 
-Each workflow guide documents its business purpose, trigger, prompt sequence, human-in-the-loop responsibilities and links to individual prompt files.
+| Workflow | Prompt Chain | Information Transfer |
+|---|---|---|
+| WF01 | P01 → P02 | Reviewed internal notes, confirmed client information and outstanding questions inform kick-off planning. |
+| WF02 | P03 → P04 | Specialist-reviewed KPI findings and measurement gaps support campaign change and budget impact assessments, where relevant. |
+| WF03 | P05 → P06 → P07 | Confirmed data-readiness findings support performance interpretation; documented issues inform response and escalation planning. |
+| WF04 | P08 → P09 → P10 | Verified action statuses inform report generation, followed by evidence and reporting-requirement checks. |
 
+### 2.3 Workflow Flexibility & Operational Boundaries
+
+- **Flexible execution:** Workflows and prompts can operate independently, sequentially or conditionally, depending on business needs and available inputs.
+- **External processing:** Data validation and authoritative KPI calculations remain outside the AI prompts.
+- **Human oversight:** Staff verify outputs, confirm information transfers and retain authority over budgets, campaign changes, escalation and client communications.
+
+The architecture represents a proposed AI-assisted workflow design rather than an implemented autonomous system. Individual workflow guides document detailed processes, conditional logic and approval checkpoints.
 
 ## 3. Business Value & Automation Approach
 
-The four workflows form an AI-assisted client and campaign operations framework for digital marketing agencies. They aim to reduce repetitive administrative work, improve reporting consistency, identify campaign issues earlier and support evidence-based decisions.
+The workflows aim to reduce repetitive work, improve operational consistency and support evidence-based decisions while retaining human accountability.
 
-Prompts automate preliminary drafting, analysis and review tasks rather than operational decisions. Account Managers and Marketing Specialists verify outputs, approve actions and provide confirmed information to subsequent workflows.
+A controlled pilot is recommended to assess task completion time, output accuracy, correction rates, staff usability and approval compliance before wider adoption.
+**Further evaluation:** [Main Assessment Report](../main-report-prompt-library.md).
 
-The proposed approach can be piloted using task completion time, output accuracy, correction rates and staff feedback before wider adoption.
+**Prompt documentation and testing:** [Prompt Documents](../prompts).
