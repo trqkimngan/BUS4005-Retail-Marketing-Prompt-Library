@@ -1,10 +1,9 @@
 
 # Prompt Index & Audit Log
 
-This folder contains **10 reusable AI prompts across four digital marketing agency workflows**. Each prompt file documents its instructions, intended business application, automation potential, risks, all version history and testing evidence.
+This folder contains **10 reusable, tested and iteratively refined AI prompts across four digital marketing agency workflows**. Each prompt file documents the exact prompt text, intended workflow, problem being solved, automation potential, risks and limitations, alongside complete version histories and evaluation evidence.
 
 ## 1. Prompt Index
-
 | Prompt | Workflow | Current Version | Status |
 |---|---|---|---|
 | [P01 — Onboarding Email Drafter](01-client-onboarding/P01-onboarding-email-drafter.md) | WF01 | v1.3 | Final — baseline and additional tests completed |
@@ -18,12 +17,8 @@ This folder contains **10 reusable AI prompts across four digital marketing agen
 | [P09 — Client Report Generator](04-client-reporting-followup/P09-client-report-generator.md) | WF04 | v1.2 | Final — baseline and additional tests completed |
 | [P10 — Report Evidence & Compliance Reviewer](04-client-reporting-followup/P10-report-compliance-reviewer.md) | WF04 | v1.3 | Final — baseline tested |
 
-
 ## 2. Consolidated Prompt Audit Log
-
 This table summarises key revisions and outcomes. Refer to each individual prompt file for complete version histories, observed results and testing evidence.
-
-
 | Prompt Version | Key Change | Observed Effect / Lesson |
 |---|---|---|
 | P01 — v1.0 | Initial RACE prompt | Established email and internal-note structure; clearer grounding needed |
@@ -63,13 +58,17 @@ This table summarises key revisions and outcomes. Refer to each individual promp
 | **P10 — v1.3 (Final)** | Added client-specific review and stronger verification rules | Detected all seven issue groups; improved usability with minor classification limitations |
 
 
+## 3. Evaluation & Supporting Evidence
 
+Prompts were iteratively refined against task-specific evaluation criteria, including accuracy, evidence grounding, instruction compliance, completeness and usability. Additional scenarios assessed adaptability and exception handling beyond baseline tests.
 
-### Evidence Organisation
+**Supporting evidence:**
 
-- **Individual prompt files:** Complete prompt instructions, business evaluations, version histories and testing comparisons.
-- **[`test-data/`](../test-data/):** Synthetic client information and test scenarios.
-- **[`evaluations/`](../evaluations/):** Recorded AI-generated outputs and evaluation findings.
-- **GitHub commit history:** Chronological record of prompt development and revisions.
+- **Individual prompt files:** Complete prompt documentation, version histories, evaluation criteria, results and lessons learned.
+- **[Synthetic Test Data](../test-data/):** Business scenarios, test inputs and reference answers.
+- **[Evaluation Evidence](../evaluations/):** Recorded AI outputs and version comparisons.
+- **[GitHub Commit History](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/commits/main/):** Chronological record of prompt development and revisions.
 
-**Evaluation approach:** Prompts are developed iteratively, with outputs reviewed for accuracy, relevance, usability and business risks. Additional validation scenarios assess performance beyond the primary test case. Human review remains required before operational use.
+Testing demonstrates performance under synthetic scenarios, rather than production readiness or measured operational savings. Human verification remains essential before operational use.
+
+**Consolidated assessment:** [Main Assessment Report](../main-report-prompt-library.md).
