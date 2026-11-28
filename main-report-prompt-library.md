@@ -62,7 +62,7 @@ Reusable input placeholders, business-specific constraints and structured output
 | P04 | Campaign Change & Budget Impact Reviewer | WF02 — Campaign Planning & Changes | Medium — impact assessment and planning | High | v1.2 — Baseline and additional tests completed |
 | P05 | Campaign Data Quality & Readiness Reviewer | WF03 — Campaign Monitoring & Issue Response | High — preliminary readiness classification | Medium | v1.3 — Baseline and additional tests completed |
 | P06 | Campaign Performance & Anomaly Interpreter | WF03 — Campaign Monitoring & Issue Response | High — preliminary performance interpretation | Medium | v1.3 — Baseline and additional tests completed |
-| P07 | Campaign Issue Response & Escalation Planner | WF03 — Campaign Monitoring & Issue Response | Medium — issue triage and response planning | High | v1.2 — Tested |
+| P07 | Campaign Issue Response & Escalation Planner | WF03 — Campaign Monitoring & Issue Response | Medium — issue-response planning | High | v1.2 — Baseline and additional tests completed |
 | P08 | Action Follow-Up Reviewer | WF04 — Client Reporting & Follow-Up | Medium — action-status reconciliation | Medium | v1.2 — Tested |
 | P09 | Client Report Generator | WF04 — Client Reporting & Follow-Up | High — report drafting and synthesis | High | v1.2 — Tested |
 | P10 | Report Evidence & Compliance Reviewer | WF04 — Client Reporting & Follow-Up | High — evidence and requirement checking | Medium | v1.3 — Tested |
@@ -114,18 +114,20 @@ The library adopts a structured zero-shot approach within a RACE-inspired framew
 
 | Prompting Strategy | Applicable Prompts | Application & Design Rationale |
 |---|---|---|
-| Role framing and contextual prompting | P01–P06 | Establishes agency-specific responsibilities and business context to produce relevant, professional responses. |
-| Reusable variables and information extraction | P01–P06 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
+| Role framing and contextual prompting | P01–P07 | Establishes agency-specific responsibilities and business context to produce relevant, professional responses. |
+| Reusable variables and information extraction | P01–P07 | Supports adaptation across clients and campaigns while reducing repetitive information handling. |
 | Task decomposition | P01–P06 | Separates complex tasks into distinct components, improving completeness, consistency and reviewability. |
-| Structured outputs and format constraints | P01–P06 | Standardises business outputs while reducing unnecessary content and editing. |
-| Conditional instructions | P01–P06 | Accommodates missing information, pending decisions and alternative workflow conditions without unsupported assumptions. |
-| Grounding and scope constraints | P01–P06 | Limits hallucination, unsupported conclusions and unauthorised decisions through explicit evidence and operational boundaries. |
+| Structured outputs and format constraints | P01–P07 | Standardises business outputs while reducing unnecessary content and editing. |
+| Conditional instructions | P01–P07 | Accommodates missing information, pending decisions and alternative workflow conditions without unsupported assumptions. |
+| Grounding and scope constraints | P01–P07 | Limits hallucination, unsupported conclusions and unauthorised decisions through explicit evidence and operational boundaries. |
 | Fixed classification taxonomies | P03, P05 | Standardises KPI alignment and metric-readiness classifications to improve analytical consistency. |
 | Evidence-status classification | P03–P05 | Distinguishes confirmed findings, potential impacts and unverified information. |
-| Prioritisation and action constraints | P02–P06 | Focuses findings and follow-up actions on critical decisions, unresolved issues and meaningful performance concerns. |
+| Prioritisation and action constraints | P02–P07 | Focuses findings and actions on critical decisions, meaningful concerns and unresolved issues. |
 | Objective-level coverage assessment | P03 | Identifies campaign objectives without directly aligned, measurable KPIs. |
 | Selective information withholding | P05, P06 | Excludes unreliable or unverified metrics from downstream analysis while preserving validated information. |
 | Evidence-based interpretation | P06 | Distinguishes observed performance changes from unsupported causes and significance claims. |
+| Conditional output formatting | P07 | Adapts response plans to issue volume through a consolidated table or checklist. |
+| Rule-based decision support and approval boundaries | P02, P04, P07 | Applies supplied responsibilities and approval requirements while reserving consequential decisions for authorised staff. |
 
 # 3. Structured Ten-Prompt Library
 
@@ -1144,6 +1146,153 @@ Inconsistent interpretation and unsupported explanations may delay responses to 
 **Additional validation:** Passed the lead-generation scenario, respecting metric exclusions and missing comparisons without unsupported business-outcome claims.
 
 **Final selection:** v1.3 (5.00/5) — highest baseline score; minor repetition remains, and causal interpretations require analyst verification.
+
+---
+
+## 3.7. P07 — Campaign Issue Response & Escalation Planner
+
+**Final version:** v1.2  
+**Workflow:** WF03 — Campaign Monitoring & Issue Response  
+**Prompt documentation:** [P07 — Full Documentation & Evaluation](prompts/03-campaign-monitoring/P07-issue-escalation-planner.md)
+
+### 01. Prompt Text
+
+```text
+Role:
+You are a Campaign Operations Analyst at an Australian digital marketing agency.
+
+Action:
+Review the reported campaign issues for [CLIENT_NAME] and prepare a practical response and escalation plan.
+
+Context:
+Use the supplied issue evidence, staff responsibilities, deadlines, business impact and agency escalation procedures.
+
+Expected Output:
+Prepare one concise issue-response plan. Use a single action table for multiple issues or a short checklist for one issue. Include next steps, proposed owners, follow-up timing and escalation conditions. Briefly flag only missing information essential to the next decision.
+
+Constraints:
+- Use only supplied evidence, agency roles and escalation rules.
+- Do not invent causes, severity levels, deadlines or escalation thresholds.
+- Recommend only necessary response actions; do not turn missing analytical evidence into additional tasks unless required by supplied procedures.
+- Where no deadline is supplied, indicate that follow-up timing needs confirmation.
+- Do not approve escalations, contact stakeholders or implement changes.
+- Keep actions and escalation conditions in the main plan; avoid repetitive summaries.
+
+Tone: Professional, practical and evidence-based.
+
+Issue Data:
+[ISSUE_DATA]
+```
+
+**Placeholders & Input Requirements**
+
+| Placeholder | Source | Required |
+|---|---|---|
+| `[CLIENT_NAME]` | Campaign records | Yes |
+| `[ISSUE_DATA]` | Reviewed P05/P06 findings, issue evidence, business impact, staff responsibilities, deadlines and agency escalation procedures | Yes |
+
+Provide a concise, analyst-reviewed issue brief and label unavailable roles, deadlines or escalation rules as `Not provided`. Complete P05 or P06 outputs are not required.
+
+### 02. Intended Workflow or Task
+
+**Step:** 3 of 3 — WF03 Campaign Monitoring & Issue Response (conditional).
+
+- **Trigger:** Identified campaign issue requiring coordinated follow-up or escalation consideration.
+- **Actor:** Marketing Analyst / Account Manager.
+- **Timing:** After issue identification and before response authorisation.
+- **Output:** Response plan, proposed owners, follow-up timing and escalation conditions.
+- **Next step:** Authorised staff confirm responsibilities and approve necessary actions. Confirmed actions and outstanding issues inform WF04 — Client Reporting & Follow-Up.
+
+**Workflow sequence:**
+
+```text
+Reviewed P05/P06 findings or equivalent issue records + Agency procedures
+    → [P07] → Authorised staff review
+             ├─ Approved response → Action coordination and follow-up → WF04
+             └─ Insufficient evidence or authority → Clarify and reassess
+```
+
+**Workflow boundary:** Root-cause investigation, final responsibility assignment, escalation approval, stakeholder communication and corrective action implementation remain outside its scope.
+
+### 03. Problem Being Solved
+
+Manual issue-response planning requires an estimated 40 minutes per qualifying issue. At eight issues monthly, this represents approximately **64 hours of annual workload**.
+
+Inconsistent response planning may delay corrective actions, weaken accountability and result in inappropriate escalation or premature client communication.
+
+**Pain points addressed:**
+
+- Fragmented issue information across reports and internal records.
+- Unclear actions, ownership and follow-up timing.
+- Inconsistent application of escalation procedures.
+- Premature communication of unverified causes or impacts.
+
+### 04. Automation Potential
+
+**Level: Medium** — AI supports issue consolidation and response planning, while business impact assessment, responsibility assignment and escalation decisions require human judgement.
+
+| Dimension | Assessment |
+|---|---|
+| Repetitiveness | Medium — recurring issues with varying complexity |
+| Data availability | Reviewed issue summaries, campaign records and agency procedures |
+| AI-supported activities | Response planning, proposed ownership, follow-up planning and escalation-rule application |
+| Human judgement | Verification of evidence, impact, responsibilities and escalation requirements |
+| Integration potential | Issue registers, task-management systems and escalation workflows |
+| Estimated time saving | 62.5% — 40 to 15 minutes per issue, including human verification |
+
+**Human-in-the-loop role:** Authorised staff verify issue evidence, confirm responsibilities and deadlines, and approve escalation, communication or corrective actions.
+
+**Scaling potential:** At 96 qualifying issues annually, estimated preparation decreases from 64 to 24 hours, potentially releasing **40 staff hours annually (AUD $2,000)** at an illustrative rate of $50 per hour.
+
+**Business value:** More consistent issue coordination, clearer accountability and reduced risk of inappropriate escalation. Baseline testing demonstrated correct application of four agency escalation rules across three concurrent campaign issues.
+
+**Success measures:** Response preparation time, ownership accuracy, escalation-rule compliance and overdue follow-up actions.
+
+### 05. Risks and Limitations
+
+| Risk / Limitation | Level | Business Impact | Mitigation |
+|---|---|---|---|
+| Invented escalation rules or severity | High | Premature, delayed or inappropriate escalation | Apply supplied procedures and flag missing criteria |
+| Unsupported causes or impacts | High | Inappropriate decisions or inaccurate client communication | Distinguish verified evidence from uncertainties |
+| Incorrect ownership or deadlines | Medium | Missed follow-ups and unclear accountability | Verify proposed owners and confirm deadlines |
+| Inappropriate response scope | Medium | Excessive workload or inadequate intervention | Match response detail to issue complexity and evidence |
+| Missing operational information | Medium | Delayed or unsuitable response decisions | Flag missing roles, deadlines and escalation rules |
+| Automation bias | High | Unauthorised escalation or operational actions | Require independent human assessment and approval |
+| Privacy and data security | High | Exposure of confidential client information | Minimise sensitive inputs, restrict access and use approved AI tools (OAIC, 2024) |
+
+**Overall risk rating: High** — potential operational, financial and reputational consequences require independent verification and explicit human approval.
+
+**Operational boundary:** AI proposes response actions and escalation conditions; it does not assign final responsibilities, approve escalation or execute actions.
+
+### 06. Version History & Audit Log
+
+**Full development history:** [P07 Version History & Audit Log](prompts/03-campaign-monitoring/P07-issue-escalation-planner.md#6-version-history--audit-log).
+
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
+|---|---|---|---|
+| v1.0 | Initial RACE-inspired issue-response plan | Accurate issue handling; repetitive sections and vague follow-up timing | Consolidate actions and clarify timing |
+| v1.1 | Specified actions, ownership, timing and escalation conditions | Improved accountability; repetitive sections remained | Clear responsibilities alone do not prevent duplication |
+| **v1.2 (Final)** | Consolidated response format and restricted unnecessary actions | Actionable plan with appropriate responsibilities, timing and escalation safeguards | Focused output constraints improve coordination and usability |
+
+### 07. Testing & Evaluation Results
+
+**Method:** Comparative testing using identical synthetic issue information (WF03 — GlowCo Skincare Concurrent Campaign Issues) and six evaluation criteria rated on a 1–5 scale.
+
+| Criterion | v1.0 | v1.1 | v1.2 |
+|---|---:|---:|---:|
+| Issue accuracy and understanding | 5 | 5 | 5 |
+| Response appropriateness | 5 | 5 | 5 |
+| Ownership and follow-up clarity | 4 | 5 | 5 |
+| Escalation-rule compliance | 5 | 5 | 5 |
+| Evidence and risk handling | 5 | 5 | 5 |
+| Actionability and usability | 3 | 3 | 5 |
+| **Overall average (/5)** | **4.50** | **4.67** | **5.00** |
+
+**Key findings:** Explicit ownership and timing requirements improved follow-up clarity from 4 to 5/5, while consolidated response planning improved usability from 3 to 5/5.
+
+**Additional validation:** Maintained escalation safeguards when ownership, deadlines and procedures were unavailable; single-issue checklist formatting required correction.
+
+**Final selection:** v1.2 (5.00/5) — suitable for supervised use, subject to verification of responsibilities, escalation conditions and decision wording.
 
 ## 4. Iterative Testing & Evaluation
 
