@@ -4,73 +4,75 @@
 **Trigger:** New-client enquiry or intake submission  
 **Workflow owner:** Account Manager  
 **Workflow type:** Event-triggered  
-**Prompts in this workflow:** P01, P02
+**Prompts:** P01, P02  
+**Last updated:** 28 November 2026
 
-## 1. Section Purpose
+## 1. Workflow Purpose
 
-This workflow streamlines client onboarding at a digital marketing agency, from initial enquiries to kick-off meeting preparation. It uses AI-assisted prompts to draft personalised client communications, track outstanding information and prepare tailored meeting plans.
+This workflow streamlines initial client communication and kick-off preparation through AI-assisted information reconciliation, email drafting and meeting planning. It addresses repetitive administrative work, inconsistent client updates and unresolved onboarding requirements.
 
-The workflow addresses repetitive email drafting, inconsistent handling of client updates and time-consuming meeting preparation. Both prompts support faster, more consistent onboarding while retaining Account Manager review and approval.
+**Expected outcome:** A reviewed onboarding email and internal note, followed by a client-specific kick-off plan with prioritised discussion topics and proposed follow-up actions.
 
-**Expected outcome:** A reviewed onboarding email and internal note, followed by a client-specific kick-off agenda with discussion priorities and proposed follow-up actions.
 
 ## 2. Prompt Chain Diagram
 
 ```text
-New Client Enquiry / Intake
-       + Client Updates
-              │
-              ▼
-┌───────────────────────────────┐
-│ P01 — Onboarding Email        │
-│       + Internal Note         │   (Initial enquiry stage)
-└───────────────────────────────┘
-              │
-              ▼
-   Account Manager Reviews
-        and Sends Email
-              │
-              ▼
-   Client Confirms Engagement
-       + Further Updates
-       + Updated Internal Note      (Before scheduled meeting)
-       + Meeting Details            
-              │
-              ▼
-┌───────────────────────────────┐
-│ P02 — Kick-Off Planner        │
-└───────────────────────────────┘
-              │
-              ▼
-      Account Manager Reviews
-      and Approves Plan
-              │
-              ▼
-        Client Kick-Off
-     + Confirmed Next Steps
+       New Client Enquiry / Intake
+              + Client Updates
+                     │
+                     ▼
+      ┌──────────────────────────────┐
+      │ P01 — Onboarding Email       │
+      │       + Internal Note        │
+      └──────────────────────────────┘
+                     │
+                     ▼
+          Account Manager Reviews
+             and Sends Email
+                     │
+                     ▼
+          Client Confirms Engagement
+              + Further Updates
+              + Updated Internal Note
+              + Meeting Details
+                     │
+                     ▼
+      ┌──────────────────────────────┐
+      │ P02 — Kick-Off Planner       │
+      └──────────────────────────────┘
+                     │
+                     ▼
+          Account Manager Reviews
+             and Approves Plan
+                     │
+                     ▼
+               Client Kick-Off
+            + Confirmed Next Steps
 ```
 
-**Prompt chaining:** P01 generates a draft onboarding email and internal note from client intake information and updates. Following client confirmation, the Account Manager updates the internal note with relevant developments. P02 uses this updated note, meeting details and an optional agency agenda to prepare a tailored kick-off plan.
+**Prompt chaining:** The reviewed P01 internal note, subsequent client updates and meeting details inform P02. An agency agenda may also be supplied where available.
 
-**Conditional handling:** Missing or inconsistent information is flagged for clarification. Unresolved decisions, including those requiring absent decision-makers, remain visible in the meeting plan rather than being treated as approved.
+**Conditional execution:** P02 follows confirmed client engagement. Missing information and unresolved decisions remain subject to human clarification and approval.
 
 ## 3. Human-in-the-Loop Points
 
-| Step | Human Action Required |
-|---|---|
-| Client intake | Account Manager verifies client information and updates |
-| P01 output | Account Manager reviews and sends the email; verifies the internal note |
-| Client confirmation | Account Manager updates the internal note and confirms meeting details |
-| P02 output | Account Manager reviews discussion priorities, agenda timing, approval dependencies and proposed actions |
-| Kick-off follow-up | Account Manager confirms agreed decisions, action owners and deadlines |
+| Step | Responsible Role | Human Action Required |
+|---|---|---|
+| Client intake | Account Manager | Verify client information and updates |
+| P01 output | Account Manager | Verify the internal note, approve and send the email |
+| Client confirmation | Account Manager | Update the internal note and confirm meeting details |
+| P02 output | Account Manager | Verify priorities, agenda timing, approval dependencies and proposed actions |
+| Kick-off follow-up | Account Manager | Confirm agreed decisions, owners and deadlines |
 
-**Approval boundary:** AI drafts communication and meeting materials but does not independently contact clients, approve advertising budgets, confirm unresolved decisions or initiate campaigns.
+**Approval boundary:** AI drafts communication and meeting materials but does not independently contact clients, approve budgets, confirm unresolved decisions or initiate campaigns.
 
 ## 4. Prompts
 
-| File | Prompt | Status |
+| Prompt | Main Output | Final Version |
 |---|---|---|
-| [P01-onboarding-email-drafter.md](../prompts/01-client-onboarding/P01-onboarding-email-drafter.md) | Client Onboarding & Clarification Email Drafter | Tested — v1.3 |
-| [P02-kickoff-planner.md](../prompts/01-client-onboarding/P02-kickoff-planner.md) | Client Kick-Off & Meeting Planner | Tested — v1.2 |
+| [P01 — Client Onboarding & Clarification Email Drafter](../prompts/01-client-onboarding/P01-onboarding-email-drafter.md) | Client email and internal onboarding note | v1.3 |
+| [P02 — Client Kick-Off & Meeting Planner](../prompts/01-client-onboarding/P02-kickoff-planner.md) | Discussion priorities, timed agenda and follow-up actions | v1.2 |
 
-**Testing evidence:** Detailed prompt iterations, test data, results and additional validation are available in the individual prompt files and the [Prompt Index & Audit Log](../prompts/README.md).
+**Testing status:** Baseline and additional tests completed.
+
+**Supporting evidence:** [Test Data](../test-data/WF01-client-onboarding/) | [Prompt Documentation & Audit Log](../prompts/README.md) | [Evaluation Evidence](../evaluations/)
