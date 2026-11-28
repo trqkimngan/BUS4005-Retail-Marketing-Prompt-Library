@@ -108,6 +108,7 @@ The library adopts a structured zero-shot approach within a RACE-inspired framew
 | Grounding and scope constraints | P01–P04 | Reduces hallucination, unsupported forecasts and unauthorised commitments by defining evidence and decision boundaries. |
 | Fixed taxonomies and evidence-status labels | P03, P04 | Standardises KPI classifications and distinguishes confirmed, potential and unconfirmed impacts to support consistent assessment. |
 | Human-reviewed prompt chaining | P01 → P02; P03 → P04 (conditional) | Reuses verified information across complementary tasks while limiting the propagation of AI-generated errors. |
+| Prioritisation and action constraints | P02, P04 | Prioritises decision dependencies and critical follow-ups while defining action ownership or limiting recommendations to improve operational usefulness. |
 
 
 ## 3. Structured Ten-Prompt Library
@@ -118,14 +119,13 @@ This section presents the ten final tested prompts, organised by business workfl
 
 **Workflow documentation:** [WF01 — Client Onboarding](workflows/WF01-client-onboarding.md)
 
-### 3.1 P01 — Client Onboarding & Clarification Email Drafter
-
+### 3.1. P01 — Client Onboarding & Clarification Email Drafter
 **Final version:** v1.3  
 **Workflow:** WF01 — Client Onboarding  
 **Prompt documentation:** [P01 — Full Documentation & Evaluation](prompts/01-client-onboarding/P01-onboarding-email-drafter.md)
 
 #### 01. Prompt Text
-
+> Copy the prompt below into an AI tool and replace both [PLACEHOLDERS] with the relevant client information. Enter `None` if no client updates are available.
 ```text
 Role:
 You are an Account Management Assistant at an Australian digital marketing agency.
@@ -267,24 +267,177 @@ P01 standardises information handling and communication preparation while retain
 **Testing limitations:** Minor internal-note repetition remains. Synthetic testing does not establish production reliability or measured operational savings.
 
 
-### 3.2 P02 — Client Kick-Off & Meeting Planner
+### 3.2. P02 — Client Kick-Off & Meeting Planner
 
 **Final version:** v1.2  
-**Workflow:** WF01 — Client Onboarding
+**Workflow:** WF01 — Client Onboarding  
+**Prompt documentation:** [P02 — Full Documentation & Evaluation](prompts/01-client-onboarding/P02-kickoff-planner.md)
 
 #### 01. Prompt Text
 
+> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with relevant client and meeting information. Enter `None` if no standard agency agenda is available.
+
+```text
+Role:
+You are an Account Management Assistant at an Australian digital marketing agency.
+
+Action:
+Prepare a [MEETING_MINUTES]-minute kick-off meeting plan for [CLIENT_NAME], scheduled for [MEETING_DATE]. Identify discussion priorities, organise the agenda and propose follow-up actions.
+
+Context:
+Use the internal onboarding note and consider the meeting attendees: [ATTENDEES].
+
+Adapt the standard agency agenda if provided. Otherwise, create a suitable agenda.
+
+Expected Output:
+1. Discussion Priorities
+- Identify and prioritise outstanding questions based on their importance and impact on next steps.
+- Briefly state why each matters and who can provide information or approve decisions.
+- Distinguish matters that block specific subsequent activities from other discussion topics.
+2. Meeting Agenda
+- Provide a timed agenda that fits the scheduled meeting duration, including topics, durations and meeting leads.
+- Include 2–3 concise, client-specific talking points under each agenda item.
+- Briefly explain significant adjustments to the standard agenda.
+3. Proposed Follow-Up Actions
+- Provide a table with actions, one accountable owner per action and proposed due dates.
+- Distinguish responsibility for coordinating approval from authority to grant it. Do not assume an approval process that has not been supplied.
+- Use deadlines stated in the supplied information; otherwise, write "To agree".
+- End with a separate highlight label: Draft – Review and approval required before use.
+
+Constraints:
+- Use only supplied information; do not invent facts, approvals, deadlines or commitments.
+- Keep unresolved decisions visible, including matters requiring absent decision-makers.
+- Do not develop a campaign strategy or recommend advertising tactics.
+- Refer to the standard agency agenda without repeating its document metadata.
+- Keep the output within 550 words; avoid repeating details across sections.
+
+Tone:
+Professional, concise and action-oriented.
+
+Internal Onboarding Note:
+[INTERNAL_NOTE]
+
+Standard Agency Agenda:
+[STANDARD_AGENDA]
+```
+
+**Placeholders & Input Requirements**
+
+| Placeholder | Source | Required |
+|---|---|---|
+| `[CLIENT_NAME]` | Client onboarding records | Yes |
+| `[MEETING_DATE]` | Meeting invitation | Yes |
+| `[MEETING_MINUTES]` | Scheduled meeting duration | Yes |
+| `[ATTENDEES]` | Meeting invitation and known participant responsibilities | Yes |
+| `[INTERNAL_NOTE]` | Reviewed and updated P01 internal note | Yes |
+| `[STANDARD_AGENDA]` | Agency meeting template | Optional — enter `None` if unavailable |
+
+Reuse the reviewed P01 internal note, incorporating material developments following client confirmation, meeting details and known approval responsibilities.
+
 #### 02. Intended Workflow or Task
+
+P02 is **Step 2 of 2** in WF01 — Client Onboarding.
+
+- **Trigger:** Confirmed client engagement requiring kick-off meeting preparation.
+- **Actor:** Account Manager — verifies and approves the meeting plan.
+- **Timing:** After engagement confirmation and before the kick-off meeting.
+- **Output:** Prioritised discussion items, timed agenda and proposed follow-up actions.
+- **Next step:** Confirmed meeting decisions, requirements and actions inform WF02 — Campaign Planning & Changes, including P03 where KPI assessment is required.
+
+**Workflow sequence:**
+
+```text
+Reviewed onboarding note + Meeting details → [P02 runs] → Account Manager review
+                                                        → Approved meeting plan
+                                                        → Kick-off → Campaign preparation
+```
+
+P02 converts onboarding information into a client-specific meeting plan, ensuring critical decisions, approval dependencies and follow-up responsibilities are identified before campaign preparation.
+
+**Workflow boundary:** P02 supports meeting preparation and follow-up planning. Campaign strategy, advertising execution and formal client approvals remain outside its scope.
 
 #### 03. Problem Being Solved
 
+Manual review of onboarding information, identification of outstanding decisions and preparation of client-specific meeting agendas require an estimated **45 minutes per kick-off meeting**. With AI-assisted preparation and human verification, this could decrease to **15 minutes — approximately a 67% reduction**.
+
+For an illustrative agency onboarding six clients monthly, this represents **36 hours of potential annual time savings**, equivalent to **AUD $1,800 in labour capacity**.
+
+Beyond efficiency, inadequate kick-off preparation creates coordination and service delivery risks. Overlooked approval dependencies, unresolved client requirements and unclear action ownership may delay campaign preparation, increase rework and weaken accountability.
+
+**Pain points addressed:**
+
+- Repetitive information review and meeting preparation.
+- Generic agendas that overlook client-specific priorities.
+- Unresolved decisions and unclear approval responsibilities.
+- Ambiguous follow-up actions that delay campaign preparation.
+
+P02 standardises meeting preparation while adapting priorities and actions to individual client requirements, supporting focused discussions, clearer accountability and a more reliable transition to campaign planning.
+
 #### 04. Automation Potential
+
+**Level: High** — Meeting preparation involves recurring information synthesis, prioritisation and document-generation tasks supported by existing onboarding records and structured agenda requirements. Research demonstrates that generative AI can improve productivity and output quality in suitable knowledge-based tasks (Kalyan et al., 2026).
+
+| Dimension | Assessment |
+|---|---|
+| Repetitiveness | High — recurring preparation for each confirmed client kick-off |
+| Data availability | Reviewed onboarding notes, meeting details and agency agenda templates |
+| AI-supported activities | Discussion prioritisation, agenda adaptation and follow-up planning |
+| Human judgement | Verification of priorities, timing, responsibilities and approval authority |
+| Integration potential | CRM records, meeting templates and task-management systems |
+| Estimated time saving | 67% — from 45 to 15 minutes per meeting, including human review |
+
+**Human-in-the-loop role:** The Account Manager verifies discussion priorities, agenda timing, decision dependencies and proposed actions before approving the meeting plan. Actual decisions, responsibilities and commitments are confirmed during or after the meeting.
+
+**Scaling potential:** At six kick-off meetings monthly (72 annually), estimated preparation decreases from 54 to 18 hours, potentially saving **36 staff hours annually**, equivalent to **AUD $1,800 in labour capacity** at an illustrative rate of $50 per hour. Reusable meeting templates and potential CRM integration support consistent preparation as client volumes increase.
+
+**Business value:** Faster meeting preparation, more focused client discussions, clearer action accountability and reduced risk of campaign preparation delays. Released staff capacity can support client relationship management and strategic campaign planning.
+
+**Success measures:** Preparation time, agenda completeness, action ownership accuracy and unresolved critical actions following kick-off.
 
 #### 05. Risks and Limitations
 
-**Supporting evidence:** [P02 — Full Prompt Documentation, Version History & Evaluation](prompts/01-client-onboarding/P02-kickoff-planner.md)
+| Risk / Limitation | Level | Business Impact | Mitigation |
+|---|---|---|---|
+| Incorrect or outdated information | Medium | Misaligned discussion priorities | Verify against the latest onboarding information |
+| Outstanding requirements overlooked | Medium | Additional follow-up and campaign preparation delays | Confirm that critical requirements and dependencies are included |
+| Unconfirmed approval authority | Medium | Incorrect decision responsibilities or approval assumptions | Verify participants' roles and decision authority |
+| Unrealistic agenda timing | Low | Inefficient discussions or incomplete agenda coverage | Review time allocation against the meeting duration |
+| Unsupported actions or deadlines | Medium | Unclear accountability and unrealistic expectations | Verify proposed owners and source-supported deadlines |
+| Privacy and confidentiality | Medium | Unauthorised exposure of client information | Minimise sensitive inputs, restrict access and use approved AI tools (OAIC, 2024) |
 
----
+**Overall risk rating: Medium** — suitable for substantial AI assistance, subject to approved data-handling controls, factual verification and mandatory Account Manager approval.
+
+**Operational boundary:** AI prepares meeting plans and proposes follow-up actions; it does not make client decisions, confirm approval authority, authorise expenditure or commit meeting participants to actions.
+
+#### 06. Version History & Audit Log
+
+**Full development history:** [P02 Version History & Audit Log](prompts/01-client-onboarding/P02-kickoff-planner.md#6-version-history--audit-log).
+
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
+|---|---|---|---|
+| v1.0 | Initial RACE-inspired structure for meeting preparation | Relevant agenda and decision awareness; unclear priorities and action ownership | Define prioritisation and accountability requirements |
+| v1.1 | Added prioritisation, ownership, deadline guidance and output constraints | Improved decision awareness and accountability; limited talking points and unsupported deadlines remained | Balance conciseness with practical guidance and factual grounding |
+| **v1.2 (Final)** | Refined talking points, deadline grounding, approval boundaries and review safeguards | Improved agenda usability, action accountability and deadline accuracy | Explicit decision boundaries and structured outputs improve operational usefulness |
+
+#### 07. Testing & Evaluation Results
+
+**Method:** Comparative testing using a consistent synthetic client scenario (WF01 — GlowCo Skincare Kick-Off) and six evaluation criteria rated on a 1–5 scale, accounting for minor test-data refinements.
+
+| Criterion | v1.0 | v1.1 | v1.2 |
+|---|---:|---:|---:|
+| Client information accuracy | 4 | 5 | 5 |
+| Discussion relevance | 4 | 5 | 5 |
+| Agenda quality | 4 | 4 | 5 |
+| Decision awareness | 4 | 5 | 5 |
+| Actionability | 3 | 4 | 5 |
+| Human editing required | 3 | 4 | 4 |
+| **Overall average (/5)** | **3.67** | **4.50** | **4.83** |
+
+**Key findings:** Clearer prioritisation and approval boundaries improved decision awareness from 4 to 5/5, while single accountable owners and source-grounded deadlines improved actionability from 3 to 5/5.
+
+**Additional validation:** v1.2 passed both additional tests covering incomplete onboarding information and the absence of a standard agency agenda.
+
+**Final version selection:** v1.2 achieved the highest baseline score (4.83/5), demonstrating improved agenda quality, accountability and adaptability.
 
 ### WF02 — Campaign Planning & Changes
 
