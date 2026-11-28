@@ -2,15 +2,14 @@
 
 **Workflow:** WF01 — Client Onboarding  
 **Step:** 2 of 2 | **User:** Account Manager  
-**Current version:** v1.2 | **Status:** Final — tested  
-**Updated:** 23 November 2026
+**Current version:** v1.2 | **Status:** Final — baseline and additional tests completed  
+**Updated:** 28 November 2026
 
 
 ## 1. Prompt Text (Current Version: v1.2)
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), contextual prompting, prioritisation, grounding and output constraints.
-
-> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the relevant client and meeting information. Enter `None` if no standard agency agenda is available.
+**Prompting strategies:** RACE-inspired structure, contextual prompting, task decomposition, prioritisation, grounding constraints and structured outputs.
+> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with relevant client and meeting information. Enter `None` if no standard agency agenda is available.
 
 ```text
 Role:
@@ -37,7 +36,6 @@ Expected Output:
 - Provide a table with actions, one accountable owner per action and proposed due dates.
 - Distinguish responsibility for coordinating approval from authority to grant it. Do not assume an approval process that has not been supplied.
 - Use deadlines stated in the supplied information; otherwise, write "To agree".
-
 - End with a separate highlight label: Draft – Review and approval required before use.
 
 Constraints:
@@ -57,96 +55,93 @@ Standard Agency Agenda:
 [STANDARD_AGENDA]
 ```
 
-### Placeholders and Input Requirements
-| Placeholder | Information Required | Source | Required? |
+### Placeholders & Input Requirements
+| Placeholder | Input | Source | Required |
 |---|---|---|---|
-| `[CLIENT_NAME]` | Client's business name | Client onboarding records | Yes |
-| `[MEETING_DATE]` | Scheduled kick-off meeting date | Meeting invitation | Yes |
-| `[MEETING_MINUTES]` | Scheduled meeting duration in minutes | Meeting invitation | Yes |
-| `[ATTENDEES]` | Meeting participants, roles and known decision authority | Meeting invitation or Account Manager | Yes |
+| `[CLIENT_NAME]` | Client's business name | Onboarding records | Yes |
+| `[MEETING_DATE]` | Scheduled meeting date | Meeting invitation | Yes |
+| `[MEETING_MINUTES]` | Meeting duration in minutes | Meeting invitation | Yes |
+| `[ATTENDEES]` | Participants, roles and known decision authority | Meeting invitation or Account Manager | Yes |
 | `[INTERNAL_NOTE]` | Updated internal onboarding note | Onboarding records | Yes |
-| `[STANDARD_AGENDA]` | Existing agency kick-off agenda template | Agency meeting template | No — enter `None` if unavailable |
+| `[STANDARD_AGENDA]` | Standard agency kick-off agenda | Agency meeting template | No — enter `None` if unavailable |
 
-**Input guidance:** Reuse the existing internal onboarding note, updated with material developments following client confirmation. There is no need to re-enter the original intake form or copy full client correspondence.
+**Input guidance:** Reuse the reviewed internal note from P01, updated with material developments following client confirmation. Include meeting details and known approval responsibilities.
 
 ## 2. Intended Workflow or Task
-P02 is **Step 2 of 2** in WF01 — Client Onboarding.
 
-- **Trigger:** Client engagement confirmed and kick-off meeting preparation required.
-- **Actor:** Account Manager (reviews and approves the meeting plan).
-- **Timing:** After client confirmation and before the scheduled kick-off meeting, allowing time for review.
-- **Output:** Prioritised discussion items, timed meeting agenda and proposed follow-up actions.
-- **Next step:** Account Manager review → Client kick-off meeting → Confirm decisions and actions → Campaign preparation.
+**Trigger:** Confirmed client engagement requiring kick-off meeting preparation.  
+**User:** Account Manager.  
+**Output:** Prioritised discussion items, timed meeting agenda and proposed follow-up actions.
 
-P02 uses the updated internal onboarding note, meeting details and an optional agency agenda to prepare a client-specific meeting plan. The Account Manager reviews the output before the meeting.
+P02 converts reviewed onboarding information and meeting requirements into a client-specific meeting plan. The Account Manager verifies and approves the plan before the kick-off meeting, with confirmed decisions and actions supporting subsequent campaign preparation.
 
-**Boundary:** P02 supports meeting preparation and follow-up planning. Campaign strategy development, advertising execution and formal client approvals remain outside its scope.
+**Workflow boundary:** P02 supports meeting preparation and follow-up planning. Campaign strategy, advertising execution and formal client approvals remain outside its scope.
 
 ## 3. Problem Being Solved
 
-Client kick-off meetings are a critical stage of digital marketing onboarding, where agencies clarify client requirements, confirm responsibilities and identify outstanding decisions before campaign preparation.
+Account Managers manually review onboarding information, identify outstanding decisions, adapt meeting agendas and prepare proposed follow-up actions. Standard meeting templates may not adequately reflect client-specific priorities or approval dependencies.
 
-Although standard meeting templates provide consistency, they may not reflect client-specific priorities, unresolved requirements or approval dependencies. Account Managers must manually review onboarding information and adapt agendas for each engagement, creating repetitive work and potential inconsistencies.
+For an illustrative agency onboarding six clients monthly, with an average of 45 minutes of preparation per kick-off meeting, these activities represent approximately **54 hours of annual administrative workload**.
 
 **Pain points addressed:**
-- Time-consuming review of onboarding notes and preparation of client-specific agendas.
-- Important outstanding requirements or approval dependencies being overlooked.
-- Inconsistent prioritisation of discussion topics and assignment of meeting responsibilities.
+
+- Repetitive information review and meeting preparation.
+- Overlooked requirements, unresolved decisions and approval dependencies.
+- Inconsistent discussion priorities and meeting responsibilities.
 - Unclear follow-up actions that may delay campaign preparation.
 
-
-P02 addresses these challenges by converting existing onboarding notes into relevant discussion items, a tailored meeting agenda and proposed follow-up actions, subject to Account Manager review.
-
+P02 standardises meeting preparation while adapting discussion priorities and follow-up actions to individual client requirements.
 ## 4. Automation Potential
 
-**Level: High for meeting-plan drafting; human review required.**
+**Level: High** — Meeting preparation involves recurring information synthesis, prioritisation and document-generation tasks supported by existing onboarding records and structured agenda requirements. Research demonstrates that generative AI can improve productivity and output quality in suitable knowledge-based tasks (Kalyan et al., 2026).
 
 | Dimension | Assessment |
 |---|---|
-| Repetitiveness | High — repeated for each new client kick-off |
-| Data availability | Existing onboarding notes, client updates and meeting details |
-| Human judgement needed | Medium — priorities, approval authority and actions require validation |
-| Integration possibility | Could integrate with CRM records, meeting templates and task trackers |
-| Estimated time saving | Potential ~67% reduction (45 min manual → 5 min AI-assisted drafting + 10 min human review) |
+| Repetitiveness | High — recurring preparation for each confirmed client kick-off |
+| Data availability | Reviewed onboarding notes, meeting details and agency agenda templates |
+| AI-supported activities | Discussion prioritisation, agenda adaptation and follow-up planning |
+| Human judgement | Verification of priorities, timing, responsibilities and approval authority |
+| Integration potential | CRM records, meeting templates and task-management systems |
+| Estimated time saving | 67% — from 45 to 15 minutes per meeting, including human review |
 
-**Human-in-the-loop role:** The Account Manager verifies client information, discussion priorities, meeting leads and proposed actions before approving the meeting plan.
+**Human-in-the-loop role:** The Account Manager verifies discussion priorities, agenda timing, decision dependencies and proposed actions before approving the meeting plan.
 
-**Scaling note:** For an agency onboarding **24 clients annually**, manual preparation would require approximately **18 hours per year**. Based on the assumed reduction from 45 to 15 minutes per meeting, AI-assisted preparation could reduce this to **6 hours**, potentially saving **12 hours annually**.
+**Scaling potential:** At six kick-off meetings monthly (72 annually), estimated preparation decreases from 54 to 18 hours, potentially saving **36 hours annually**.
 
-**Business value:** Faster preparation, more relevant client discussions, consistent meeting planning and clearer follow-up responsibilities.
+**Business value:** Faster meeting preparation, more focused client discussions, clearer accountability and reduced risk of delays in campaign preparation.
+
+*Workload and time-saving figures are illustrative estimates, including input preparation and human review. Actual savings require operational pilot validation.*
 
 
 ## 5. Risks and Limitations
 
 | Risk / Limitation | Level | Business Impact | Mitigation |
 |---|---|---|---|
-| Incorrect or outdated information | Medium | Misaligned meeting priorities | Verify the internal note against the latest client correspondence |
-| Important outstanding matters overlooked | High | Delayed campaign preparation | Account Manager checks that critical requirements are included |
-| Unconfirmed decision-making authority | High | Decisions may be incorrectly assigned or assumed approved | Verify which participants can provide information and approve decisions |
-| Unrealistic agenda timing | Medium | Important issues may not receive sufficient discussion time | Review time allocation against the scheduled meeting duration |
-| Unsupported actions or deadlines | Medium | Unrealistic commitments or unclear responsibilities | Account Manager confirms proposed owners and deadlines before recording or communicating actions |
-| Confidentiality or privacy breaches | High | Potential exposure of client or agency information | Use approved AI tools and minimise sensitive data |
+| Incorrect or outdated information | Medium | Misaligned discussion priorities | Verify against the latest onboarding information |
+| Outstanding requirements overlooked | Medium | Additional follow-up and campaign preparation delays | Confirm that critical requirements and dependencies are included |
+| Unconfirmed approval authority | Medium | Incorrect decision responsibilities or approval assumptions | Verify participants' roles and decision authority |
+| Unrealistic agenda timing | Low | Inefficient discussions or incomplete agenda coverage | Review time allocation against the meeting duration |
+| Unsupported actions or deadlines | Medium | Unclear accountability and unrealistic expectations | Verify proposed owners and source-supported deadlines |
+| Privacy and confidentiality | Medium | Unauthorised exposure of client information | Minimise sensitive inputs, restrict access and use approved AI tools (OAIC, 2024) |
 
-**Overall risk:** Medium, assuming appropriate information controls and mandatory human review.
+**Overall risk rating: Medium** — suitable for substantial AI assistance, subject to approved data-handling controls, factual verification and mandatory Account Manager approval.
 
-**Operational boundary:** AI cannot independently verify approval authority, make client decisions, authorise advertising expenditure or confirm actions on behalf of meeting participants.
+**Operational boundary:** AI prepares meeting plans and proposes follow-up actions; it does not make client decisions, confirm approval authority, authorise expenditure or commit meeting participants to actions.
 
 ## 6. Version History & Audit Log
 
-| Version | Change Made | Observed Effect | Lesson Learned |
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial RACE prompt for discussion items, timed agenda and follow-up actions | Produced a relevant 45-minute agenda and recognised the absent budget approver, but lacked clear prioritisation, was overly detailed and assigned multiple owners to some actions | Basic planning worked, but prioritisation, concision and action accountability needed improvement |
-| **v1.1** | Added meeting date, context-sensitive prioritisation, absent-approver handling, single action owners, deadline fallback and 550-word limit | Improved discussion priorities, decision awareness and ownership; however, agenda talking points became too brief and some unsupported due dates remained | Concision must be balanced with practical meeting guidance, and deadline grounding needs greater precision |
-| **v1.2** | Added client-specific agenda talking points, strengthened deadline and approval handling, reduced unnecessary repetition and restored the human-review reminder | Produced a 45-minute agenda with useful talking points, clear decision dependencies, accountable follow-up actions, source-supported deadlines and an approval reminder | Targeted refinements improved meeting usability and accountability without overcomplicating the prompt |
+| v1.0 | Initial RACE-inspired structure for meeting preparation | Relevant agenda and decision awareness; unclear priorities and action ownership | Define prioritisation and accountability requirements |
+| v1.1 | Added prioritisation, ownership, deadline guidance and output constraints | Improved decision awareness and accountability; limited talking points and unsupported deadlines remained | Balance conciseness with practical guidance and factual grounding |
+| **v1.2 (Final)** | Refined talking points, deadline grounding, approval boundaries and review safeguards | Improved agenda usability, action accountability and deadline accuracy | Explicit decision boundaries and structured outputs improve operational usefulness |
 
 ### v1.0 — Initial Draft
 
-**Date:** 23 November 2026
-
-**Purpose:** Establish a reusable prompt for preparing client-specific kick-off meetings using existing onboarding information and an optional standard agency agenda.
+**Date:** 23 November 2026  
+**Initial design:** RACE-inspired structure for identifying outstanding matters, preparing timed agendas and proposing follow-up actions.
 
 **Complete prompt:** 
-
 ```text
 Role:
 You are an Account Management Assistant at an Australian digital marketing agency.
@@ -155,18 +150,14 @@ Action:
 Prepare a [MEETING_MINUTES]-minute kick-off meeting plan for [CLIENT_NAME]. Identify outstanding matters, organise the meeting agenda and suggest follow-up actions.
 
 Context:
-Use the internal onboarding note and consider the meeting attendees: [ATTENDEES].
-
-Use the standard agency agenda if provided. Otherwise, create a suitable meeting agenda.
+Use the internal onboarding note and consider the meeting attendees: [ATTENDEES]. Use the standard agency agenda if provided. Otherwise, create a suitable meeting agenda.
 
 Expected Output:
 1. Discussion Items
 - List important outstanding questions and explain why each matters.
-
 2. Meeting Agenda
 - Create a structured agenda with discussion topics, suggested durations and meeting leads.
 - Include a clear next-steps discussion.
-
 3. Post-Meeting Actions
 - Provide a table with proposed actions, responsible roles and due dates.
 
@@ -185,19 +176,16 @@ Standard Agency Agenda:
 [STANDARD_AGENDA]
 ```
 
-**Observed result:** The prompt generated relevant discussion topics, retained the five standard agency agenda sections within 45 minutes and correctly recognised the outstanding budget approval. However, priorities were not explicit, the agenda contained excessive detail and several follow-up actions lacked a single accountable owner.
+**Observed result:** Produced a relevant 45-minute agenda and recognised the outstanding budget approval. However, discussion priorities were unclear, the agenda was overly detailed and several actions lacked a single accountable owner.
 
-**Lesson learned:** Additional guidance was needed to improve prioritisation, action ownership and meeting-plan usability.
+**Recorded output:** [v1.0 ChatGPT Output](../../evaluations/P02/v1.0-output.md).
 
-### v1.1 — Prioritisation and Accountability Refinement
+### v1.1 — Prioritisation & Accountability Refinement
 
-**Date:** 23 November 2026
+**Date:** 23 November 2026  
+**Changes from v1.0:** Added meeting-date context, discussion prioritisation, absent decision-maker handling, single action owners, deadline fallback and a 550-word limit.
 
-**Reason for revision:** The v1.0 output identified relevant issues but did not clearly prioritise them, was lengthy and produced ambiguous follow-up ownership.
-
-**Changes from v1.0:** Introduced the meeting date, context-sensitive prioritisation, clearer recognition of absent decision-makers, one accountable owner per action, a "To agree" deadline fallback and a 550-word limit.
-
-**Complete prompt:** 
+**Complete prompt:**
 ```text
 Role:
 You are an Account Management Assistant at an Australian digital marketing agency.
@@ -206,22 +194,17 @@ Action:
 Prepare a [MEETING_MINUTES]-minute kick-off meeting plan for [CLIENT_NAME], scheduled for [MEETING_DATE]. Identify discussion priorities, organise the agenda and propose follow-up actions.
 
 Context:
-Use the internal onboarding note and consider the meeting attendees: [ATTENDEES].
-
-Adapt the standard agency agenda if provided. Otherwise, create a suitable agenda.
+Use the internal onboarding note and consider the meeting attendees: [ATTENDEES]. Adapt the standard agency agenda if provided. Otherwise, create a suitable agenda.
 
 Expected Output:
-
 1. Discussion Priorities
 - Identify and prioritise outstanding questions based on their importance and impact on next steps.
 - Briefly explain why each matters and who can answer or approve it.
 - Clearly distinguish matters that block specific subsequent activities from other discussion topics.
-
 2. Meeting Agenda
 - Provide a timed agenda that fits the scheduled meeting duration, including topics, durations and meeting leads.
 - Allow sufficient time for important discussions and next steps.
 - Briefly explain significant adjustments to the standard agenda.
-
 3. Proposed Follow-Up Actions
 - Provide a table with actions, one accountable owner per action and proposed due dates.
 - Use "To agree" when a deadline is unknown.
@@ -241,19 +224,14 @@ Internal Onboarding Note:
 Standard Agency Agenda:
 [STANDARD_AGENDA]
 ```
-**Observed result:** The output improved prioritisation, identified the specific activities affected by outstanding decisions and assigned one accountable owner per action. The agenda retained all five sections and totalled 45 minutes. However, the agenda provided limited client-specific talking points, and some follow-up deadlines were proposed without a supporting source.
+**Observed result:** Improved discussion prioritisation, decision awareness and follow-up ownership while retaining a 45-minute agenda. However, client-specific talking points were limited and some deadlines lacked supporting evidence.
 
-**Lesson learned:** More explicit agenda talking-point requirements and stronger deadline grounding could improve practical usefulness without adding unnecessary complexity.
+**Recorded output:** [v1.1 ChatGPT Output](../../evaluations/P02/v1.1-output.md).
 
+### v1.2 — Final Refinement
 
-### v1.2 — Final Meeting Usability Refinement
-
-**Date:** 23 November 2026
-
-**Reason for revision:** The v1.1 output improved prioritisation and follow-up ownership but lacked sufficient client-specific agenda guidance and included some unsupported deadlines. Further refinement was needed to improve meeting usability and distinguish approval coordination from decision authority.
-
-**Changes from v1.1:** Added 2–3 client-specific talking points per agenda item, strengthened deadline grounding, clarified approval coordination versus authorisation, discouraged unnecessary source-document metadata and repetition, and restored a separate human-review reminder.
-
+**Date:** 23 November 2026  
+**Changes from v1.1:** Added client-specific talking points, strengthened deadline grounding, clarified approval authority, reduced repetition and restored the human-review reminder.
 **Complete prompt:** 
 ```text
 Role:
@@ -263,9 +241,7 @@ Action:
 Prepare a [MEETING_MINUTES]-minute kick-off meeting plan for [CLIENT_NAME], scheduled for [MEETING_DATE]. Identify discussion priorities, organise the agenda and propose follow-up actions.
 
 Context:
-Use the internal onboarding note and consider the meeting attendees: [ATTENDEES].
-
-Adapt the standard agency agenda if provided. Otherwise, create a suitable agenda.
+Use the internal onboarding note and consider the meeting attendees: [ATTENDEES]. Adapt the standard agency agenda if provided. Otherwise, create a suitable agenda.
 
 Expected Output:
 1. Discussion Priorities
@@ -280,7 +256,6 @@ Expected Output:
 - Provide a table with actions, one accountable owner per action and proposed due dates.
 - Distinguish responsibility for coordinating approval from authority to grant it. Do not assume an approval process that has not been supplied.
 - Use deadlines stated in the supplied information; otherwise, write "To agree".
-
 - End with a separate highlight label: Draft – Review and approval required before use.
 
 Constraints:
@@ -290,8 +265,7 @@ Constraints:
 - Refer to the standard agency agenda without repeating its document metadata.
 - Keep the output within 550 words; avoid repeating details across sections.
 
-Tone:
-Professional, concise and action-oriented.
+Tone: Professional, concise and action-oriented.
 
 Internal Onboarding Note:
 [INTERNAL_NOTE]
@@ -299,39 +273,33 @@ Internal Onboarding Note:
 Standard Agency Agenda:
 [STANDARD_AGENDA]
 ```
+**Observed result:** Produced six prioritised discussion matters, a 45-minute agenda with client-specific talking points and seven follow-up actions with single accountable owners. Distinguished approval authority from coordination responsibilities, used source-supported deadlines or "To agree", and included an explicit review reminder.
 
-**Test:** GlowCo Skincare — 45-minute client kick-off meeting.
-
-**Observed result:** The final output identified six prioritised discussion matters, retained all five standard agency agenda sections within 45 minutes and provided three client-specific talking points per section. Seven follow-up actions were assigned a single accountable owner, with unknown deadlines marked "To agree" and the agency's one-business-day tracker requirement preserved. The output distinguished the Account Manager's coordination role from Michael Wong's budget approval authority and included an explicit review reminder.
-
-**Lesson learned:** Clearer discussion guidance, source-grounded deadlines and separation of approval authority from follow-up responsibility improved practical meeting planning without requiring additional input complexity.
-
+**Recorded output:** [v1.2 ChatGPT Output](../../evaluations/P02/v1.2-output.md).
 
 ## 7. Iteration & Testing Evidence
 
 ### 7.1 Testing Method & Evaluation Criteria
 
-**Method:** Iterative prompt testing using a controlled version comparison. Each version will be tested using identical synthetic client information and evaluated against consistent criteria.
-
+**Method:** Iterative comparative testing using a consistent synthetic client scenario and six evaluation criteria to identify weaknesses and assess improvements across versions v1.0–v1.2. Minor test-data refinements were considered when interpreting results.  
 **Platform:** ChatGPT  
-**Scenario:** WF01 — GlowCo Skincare Kick-Off
-**Inputs:** [P02 Client Kick-Off Test Data](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF01-client-onboarding/client-kickoff-data.md)
-
-Run each version in a fresh conversation using the same model where possible. Assess six criteria on a **1–5 scale**:
+**Baseline scenario:** WF01 — GlowCo Skincare Kick-Off  
+**Test inputs:** [P02 Client Kick-Off Test Data](../../test-data/WF01-client-onboarding/client-kickoff-data.md).
 
 | Criterion | Evaluation Focus |
 |---|---|
-| Client information accuracy | Correctly uses supplied client information and updates |
-| Discussion relevance | Identifies important outstanding matters without unnecessary repetition |
-| Agenda quality | Appropriate structure, timing and discussion leads |
-| Decision awareness | Recognises unresolved decisions and relevant approval dependencies |
-| Actionability | Provides useful follow-up actions, owners and appropriate deadlines |
-| Human editing required | Minimal corrections needed before Account Manager use |
+| Client information accuracy | Correct application of client information and updates |
+| Discussion relevance | Relevant priorities and outstanding matters |
+| Agenda quality | Appropriate structure, timing and meeting leads |
+| Decision awareness | Recognition of unresolved decisions and approval dependencies |
+| Actionability | Relevant actions, accountable owners and appropriate deadlines |
+| Human editing required | Extent of factual and wording corrections |
 
-**Scoring:** 1 = Poor, 2 = Fair, 3 = Satisfactory, 4 = Good, 5 = Excellent. For editing effort, 5 means little or no correction is needed. The overall score is the average of the six criteria.
+**Scoring:** 1 = Poor; 2 = Fair; 3 = Satisfactory; 4 = Good; 5 = Excellent. Higher editing scores indicate fewer required corrections. Overall scores represent the mean of all six criteria.
 
 ### 7.2 Test Results & Version Comparison
-| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
+
+| Criterion | v1.0 | v1.1 | v1.2 |
 |---|---:|---:|---:|
 | Client information accuracy | 4 | 5 | 5 |
 | Discussion relevance | 4 | 5 | 5 |
@@ -341,34 +309,36 @@ Run each version in a fresh conversation using the same model where possible. As
 | Human editing required | 3 | 4 | 4 |
 | **Overall average (/5)** | **3.67** | **4.50** | **4.83** |
 
-**v1.0 findings:** The prompt identified relevant client requirements, recognised the absent budget approver and adapted the 60-minute agency template to 45 minutes. However, discussion priorities were unclear, the agenda was overly detailed and several follow-up actions had ambiguous ownership.
+**Key findings:**
 
-**v1.1 findings:** Prioritisation and follow-up accountability improved, with clearer recognition of unresolved decisions and their effects on subsequent work. However, the agenda lacked sufficient client-specific talking points, and some proposed deadlines were not supported by the source information.
+- **Workflow alignment:** Discussion relevance and decision awareness improved from 4 to 5/5 through clearer prioritisation and approval boundaries.
+- **Actionability:** Follow-up quality improved from 3 to 5/5 through single accountable owners and source-grounded deadlines.
+- **Output quality:** Agenda quality improved from 4 to 5/5 after introducing client-specific talking points, although minor editing remained necessary.
 
-**v1.2 findings:** The final prompt produced six prioritised discussion matters, a 45-minute agenda with practical talking points and seven follow-up actions with clear ownership. It distinguished budget approval authority from follow-up coordination, used supported deadlines or "To agree", and included an explicit human-review reminder. Minor Account Manager review remains appropriate before use.
-
-**Overall finding:** P02 improved from 3.67/5 in v1.0 to 4.83/5 in v1.2. The revisions improved prioritisation, agenda usability, decision awareness and follow-up accountability while retaining a concise, reusable prompt structure. Scores are qualitative assessments, with test-data refinements considered when interpreting the comparison.
-
-**Evidence:**
-- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P02/v1.0-output.md)
-- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P02/v1.1-output.md)
-- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P02/v1.2-output.md)
-
+**Recorded outputs:** [P02 Evaluation Evidence](../../evaluations/P02/).
 
 ### 7.3 Additional Validation Tests
 
-P02 v1.2 was further tested using two synthetic scenarios to assess performance beyond the standard GlowCo kick-off.
+P02 v1.2 was tested against two additional synthetic scenarios to assess adaptability beyond the baseline case.
 
-| **Test** | **Input Variation** | **Result** |
+| Test | Input Variation | Result |
 |---|---|---|
 | T02 | Incomplete onboarding information | Pass — identified unknown approval authority without inventing an approver and maintained a 45-minute agenda |
-| T03 | No standard agency agenda | Pass — generated a tailored 30-minute agenda with relevant priorities and clear follow-up actions |
+| T03 | No standard agency agenda | Pass — generated a tailored 30-minute agenda with relevant priorities and follow-up actions |
 
-**Overall finding:** Both additional tests passed. The prompt demonstrated reliability with incomplete client information and flexibility when no agency agenda was available, while maintaining decision awareness and appropriate follow-up accountability. Minor wording and coordination checks remained necessary.
+**Overall finding:** Both tests passed, demonstrating adaptability to incomplete information and alternative agenda requirements. Minor wording and coordination checks remained necessary.
 
-**Evidence:** [v1.2 Additional Test Outputs](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P02/v1.2-additional-tests-output.md)
+**Final version selection:** v1.2 achieved the highest baseline score (4.83/5) and passed both additional validation tests.
+
+**Testing limitation:** Synthetic scenario results do not establish production reliability or measured operational savings.
+
+**Evidence:** [Additional Test Outputs](../../evaluations/P02/v1.2-additional-tests-output.md).
 
 ## Related Prompts & Navigation
-- **Previous:** [P01 — Client Onboarding & Clarification Email Drafter](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/01-client-onboarding/P01-onboarding-email-drafter.md)
-- **Workflow:** [WF01 — Client Onboarding](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/workflows/WF01-client-onboarding.md)
-- **Library:** [README.md](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/README.md)
+
+- **Previous prompt:** [P01 — Client Onboarding & Clarification Email Drafter](P01-onboarding-email-drafter.md)
+- **Next prompt:** [P03 — Campaign KPI & Measurement Readiness Checker](../02-campaign-planning/P03-kpi-alignment.md)
+- **Workflow:** [WF01 — Client Onboarding](../../workflows/WF01-client-onboarding.md)
+- **Audit log:** [Prompt Index & Audit Log](../README.md)
+- **Library:** [Repository Overview](../../README.md)
+- **Main report:** [Main Assessment Report](../../main-report-prompt-library.md)
