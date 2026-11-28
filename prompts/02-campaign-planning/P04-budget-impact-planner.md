@@ -2,15 +2,16 @@
 
 **Workflow:** WF02 — Campaign Planning & Changes  
 **Step:** 2 of 2 | **User:** Digital Marketing Specialist  
-**Current version:** v1.2 | **Status:** Final — baseline and additional tests completed
-**Updated:** 24 November 2026
-
+**Current version:** v1.2 | **Status:** Final — baseline and additional tests completed  
+**Updated:** 28 November 2026
 
 ## 1. Prompt Text (Current Version: v1.2)
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), concise impact assessment, evidence grounding, prioritised actions and human approval safeguards.
+**Prompting strategies:** RACE-inspired structure, role framing, task decomposition, evidence-status classification, grounding constraints, prioritised actions and structured outputs.
 
-> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the relevant campaign information and agency rules.
+**Design rationale:** Role framing and structured output patterns support reusable, task-specific responses (White et al., 2023). P04 separates change summarisation, impact assessment and follow-up actions to improve review consistency, while grounding constraints and explicit approval boundaries limit unsupported financial and operational recommendations.
+
+> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with relevant campaign information and agency rules.
 
 ```text
 Role:
@@ -55,99 +56,97 @@ Approval Rules: [APPROVAL_RULES]
 Previous KPI Review Findings: [KPI_REVIEW_FINDINGS]
 ```
 
-### Placeholders and Input Requirements
+### Placeholders & Input Requirements
 
-| Placeholder | Information Required | Source | Required? |
+| Placeholder | Input | Source | Required |
 |---|---|---|---|
 | `[CLIENT_NAME]` | Client's business name | Campaign brief | Yes |
 | `[CAMPAIGN_NAME]` | Campaign name or identifier | Campaign brief | Yes |
 | `[CURRENT_PLAN]` | Current channels, budgets, activities and timeline | Existing campaign plan | Yes |
 | `[PROPOSED_CHANGE]` | Requested change, reason and proposed timing | Client request or change proposal | Yes |
-| `[IMPACT_INFORMATION]` | Verified budget, performance or operational information | Campaign records or specialist analysis | Enter `None` if unavailable |
-| `[APPROVAL_RULES]` | Agency approval requirements and responsible authority | Agency policies | Enter `None` if unavailable |
-| `[KPI_REVIEW_FINDINGS]` | Relevant, specialist-reviewed KPI findings | Section 4 — Handover Summary from P03 output (Campaign KPI & Measurement Readiness Checker) | Optional — enter `None` if not relevant |
+| `[IMPACT_INFORMATION]` | Verified financial, performance and operational information | Campaign records or specialist analysis | Enter `None` if unavailable |
+| `[APPROVAL_RULES]` | Approval requirements and decision authority | Agency policies | Enter `None` if unavailable |
+| `[KPI_REVIEW_FINDINGS]` | Relevant, specialist-verified KPI findings | P03 reviewed handover | Optional — enter `None` if not relevant |
 
-**Input guidance:** The current plan and proposed change are essential. Missing impact information or approval rules should be identified rather than assumed. Include the specialist-reviewed KPI handover only when relevant.
-
+**Input guidance:** Provide the current plan, proposed change and verified supporting information. Missing impact information or approval rules must be flagged rather than assumed. Include reviewed P03 findings only when relevant.
 
 ## 2. Intended Workflow or Task
-P04 is **Step 2 of 2** in WF02 — Campaign Planning & Changes.
 
-- **Trigger:** A client or specialist proposes changing an existing campaign, including channel budgets, activities or timing.
-- **Actor:** Digital Marketing Specialist, with approval from the authorised decision-maker where required.
-- **Timing:** Before implementing the proposed change.
-- **Output:** Change summary, impact review and recommended specialist actions.
-- **Next step:** Specialist verification → Required approval → Implement approved changes or revise the proposal.
+**Trigger:** Proposed changes to campaign budgets, channels, activities or timing.  
+**User:** Digital Marketing Specialist.  
+**Output:** Change summary, structured impact assessment and prioritised follow-up actions.
 
-P04 compares the current campaign plan with a proposed change, assesses its likely implications and highlights information or approvals needed before implementation.
+P04 compares current and proposed campaign arrangements before implementation, identifying financial, performance, timeline and operational implications. It can use verified findings from [P03 — Campaign KPI & Measurement Readiness Checker](P03-kpi-alignment.md) or operate independently. The specialist verifies the assessment and obtains required authorisation before implementing changes.
 
-**Prompt chaining:** Relevant findings from P03 — Campaign KPI & Measurement Readiness Checker can inform P04 when the proposed change affects measurement readiness. However, P04 can also be used independently for changes unrelated to KPI assessment.
-
-**Boundary:** P04 prepares a draft assessment. It does not approve budgets, predict campaign outcomes or implement changes.
+**Workflow boundary:** P04 supports preliminary impact assessment and approval preparation. Financial authorisation, performance forecasting and campaign implementation remain outside its scope.
 
 ## 3. Problem Being Solved
 
-Digital marketing agencies frequently adjust campaign budgets, channels and activities in response to client requests or changing priorities. Without a consistent review process, specialists may overlook operational implications, rely on unsupported performance expectations or proceed without the required approval.
+Digital Marketing Specialists manually compare current and proposed campaign plans, assess financial and operational implications, and verify approval requirements. Budget changes can affect advertising spending limits and campaign delivery, making pre-implementation assessment important for financial control (Google, n.d.).
+
+For an illustrative agency conducting four substantive campaign change reviews monthly, with an average of 40 minutes per review, these activities represent approximately **32 hours of annual workload**.
 
 **Pain points addressed:**
-- Time-consuming comparisons between current and proposed campaign plans.
-- Inconsistent documentation of budget and operational impacts.
-- Unverified assumptions about performance improvements.
-- Missing information or approval requirements identified too late.
 
-P04 provides a structured preliminary review, supporting clearer decisions and more reliable campaign change documentation.
+- Repetitive comparisons of campaign budgets, activities and timelines.
+- Incorrect interpretation of budget reallocations and expenditure increases.
+- Unsupported performance expectations and overlooked operational dependencies.
+- Unclear approval requirements and potential unauthorised expenditure.
 
+P04 standardises preliminary change assessment, supporting informed decisions, budget control and consistent documentation before implementation.
 
 ## 4. Automation Potential
 
-**Level: High for initial change assessment and documentation; human review required.**
+**Level: Medium** — Campaign change assessment involves recurring information comparison and structured documentation. Generative AI can improve productivity in suitable knowledge-based tasks, although its effectiveness varies with task complexity (Dell’Acqua et al., 2026). Financial implications, operational risks and approval requirements therefore remain subject to specialist judgement.
 
 | Dimension | Assessment |
 |---|---|
 | Repetitiveness | High — recurring campaign and budget change requests |
-| Data availability | Campaign plans, client requests, impact information and agency approval rules |
-| Human judgement needed | Medium to high — budget implications, risks and approvals require specialist verification |
-| Integration possibility | Could integrate with campaign plans, budget records and approval workflows |
-| Estimated time saving | ~63% (40 min manual → 15 min AI-assisted, including specialist review) |
+| Data availability | Campaign plans, budget records, change proposals and approval rules |
+| AI-supported activities | Change comparison, impact classification, risk identification and follow-up prioritisation |
+| Human judgement | Verification of financial figures, operational implications and approval authority |
+| Integration potential | Campaign planning systems, budget records and approval workflows |
+| Estimated time saving | 62.5% — from 40 to 15 minutes per review, including human verification |
 
-**Human-in-the-loop role:** AI prepares the change comparison, impact summary and follow-up actions. The Digital Marketing Specialist verifies figures, evaluates risks and confirms approval requirements before implementation.
+**Human-in-the-loop role:** The Digital Marketing Specialist verifies budget calculations, assesses operational implications and confirms approval requirements. The authorised decision-maker approves or rejects the proposed change.
 
-**Scaling note:** Assuming 48 campaign change reviews annually, AI assistance could save approximately 20 hours (32 hours manually → 12 hours AI-assisted).
+**Scaling potential:** At four change reviews monthly (48 annually), estimated preparation decreases from 32 to 12 hours, potentially saving **20 hours annually**, equivalent to **AUD $1,000 in labour capacity** at an illustrative rate of $50 per hour.
 
-These estimates are assumptions, not measured results. Actual savings depend on change complexity, input quality and verification requirements.
+**Business value:** Improved financial control, approval compliance and change documentation. Synthetic testing demonstrated accurate assessment of a $1,000 budget reallocation, a $2,000 budget increase and an unresolved $1,500 allocation, supporting earlier identification of financial commitments and risks.
 
-**Business value:** Faster impact reviews, consistent documentation, earlier risk identification and clearer approval requirements.
+**Success measures:** Review time, budget discrepancy rate, approval compliance and financial risks identified before implementation.
+
+*Workload and labour capacity values are illustrative estimates based on routine reviews, including input preparation and human verification, rather than measured productivity gains or realised cost savings. Complex changes may require additional verification. Actual benefits require operational pilot validation.*
 
 
 ## 5. Risks and Limitations
 
 | Risk / Limitation | Level | Business Impact | Mitigation |
 |---|---|---|---|
-| Incorrect budget interpretation | High | Misleading financial assessments or inappropriate budget changes | Specialist verifies budget figures and proposed allocations |
-| Unsupported performance predictions | High | Unrealistic client expectations or poor campaign decisions | Prohibit invented forecasts and distinguish confirmed from potential impacts |
-| Missing operational implications | Medium | Implementation delays or overlooked tasks | Review platform, timing and resource requirements |
-| Unauthorised approval statements | High | Changes may proceed without required authorisation | Check agency approval rules and require human approval |
-| Incomplete campaign information | Medium | Important constraints may be overlooked, requiring further clarification | Flag missing information and request specialist confirmation |
-| Inconsistent documentation | Low | Minor reporting inconsistencies or additional editing time | Use a standard output structure and specialist review |
-| Confidentiality or privacy breaches | High | Exposure of sensitive client budgets or business information | Use approved AI tools and minimise sensitive data |
+| Incorrect budget interpretation | High | Inappropriate allocations or unintended expenditure | Independently verify budget calculations, limits and allocations |
+| Hallucinated performance predictions | Medium | Misleading expectations and unsuitable campaign decisions | Restrict assessments to supplied evidence and prohibit unsupported forecasts |
+| Incorrect impact classification | Medium | Required operational changes may be overlooked | Verify impact-status labels and implementation dependencies |
+| Unsupported approval requirements | High | Unauthorised expenditure or unnecessary approval delays | Verify approval rules and decision authority; escalate when rules are unavailable |
+| Automation bias | Medium | Excessive reliance on AI-generated recommendations | Require independent specialist assessment before authorisation |
+| Incomplete campaign information | Medium | Financial or operational constraints may be overlooked | Flag missing information and obtain clarification |
+| Privacy and data security | Medium | Unauthorised exposure of client budgets or commercial information | Minimise sensitive inputs, restrict access and use approved AI tools |
 
-**Overall risk:** Medium before controls, with potentially high-impact financial, approval and confidentiality risks requiring mandatory specialist verification.
+**Overall risk rating: High** — financial and approval implications require independent verification, explicit authorisation and controlled implementation. These safeguards address risks associated with unreliable AI outputs and excessive reliance on automated recommendations (IPC, 2026).
 
-**Operational boundary:** AI cannot independently verify campaign figures, approve budget adjustments or implement changes. The Digital Marketing Specialist remains accountable for verification and escalation.
+**Operational boundary:** AI prepares preliminary impact assessments; it does not authorise expenditure, predict campaign performance or implement changes.
 
 ## 6. Version History & Audit Log
-| Version | Change Made | Observed Effect | Lesson Learned |
-|---|---|---|---|
-| **v1.0** | Initial RACE prompt for campaign change summaries, impact assessment and recommended actions | Correct budget review and approval identification, but repetitive findings and unnecessary follow-ups (4.17/5) | Strong factual accuracy needs clearer prioritisation and concise reporting |
-| **v1.1** | Limited follow-ups to three, reduced KPI repetition and clarified mandatory approvals versus suggested checks | Produced a shorter review with three prioritised actions, but some repetition and operational ambiguity remained (4.33/5) | Further refinement was needed to distinguish requirements from recommendations and maintain the review boundary |
-| **v1.2** | Clarified impact-status labels, prioritised required actions and kept implementation conditional on approval | Produced a concise, accurate review with clear uncertainty and approval handling (5.00/5 on T01) | Explicit status distinctions and human approval safeguards improved usability |
 
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
+|---|---|---|---|
+| v1.0 | Initial RACE-inspired structure for campaign change assessment | Accurate budget interpretation; repetitive findings and unsupported approval checks | Define prioritisation and approval boundaries |
+| v1.1 | Limited follow-ups, reduced repetition and clarified mandatory approvals | Improved conciseness; operational ambiguity remained | Separate confirmed requirements from suggested checks |
+| **v1.2 (Final)** | Refined impact-status labels, action priorities and implementation safeguards | Improved assessment quality; additional testing identified remaining status and approval limitations | Explicit uncertainty labels and approval boundaries support responsible change assessment |
 
 ### v1.0 — Initial Draft
 
-**Date:** 24 November 2026
-
-**Purpose:** Establish a reusable prompt that helps Digital Marketing Specialists assess proposed campaign changes using supplied plans, impact information and agency approval rules.
+**Date:** 24 November 2026  
+**Initial design:** RACE-inspired structure for campaign change summarisation, impact assessment and recommended actions.
 
 **Complete prompt:**
 ```text
@@ -190,20 +189,16 @@ Previous KPI Review Findings: [KPI_REVIEW_FINDINGS]
 
 **Test:** T01 — GlowCo Skincare Budget Reallocation Review.
 
-**Observed result:** Correctly identified the AUD $1,000 reallocation, unchanged AUD $6,000 monthly budget and required Account Manager approval. However, the response repeated KPI findings, produced five follow-up actions and suggested client approval without support from the supplied agency rules.
+**Observed result:** Correctly identified the AUD $1,000 reallocation, unchanged $6,000 monthly budget and required Account Manager approval. However, repeated KPI findings, excessive follow-up actions and an unsupported client-approval check reduced usability.
 
-**Lesson learned:** The prompt needs clearer limits on repetition, action prioritisation and approval requirements.
-
+**Recorded output:** [v1.0 ChatGPT Output](../../evaluations/P04/v1.0-output.md).
 
 ### v1.1 — Concise Impact Review Refinement
 
-**Date:** 24 November 2026
+**Date:** 24 November 2026  
+**Changes from v1.0:** Introduced a 300-word limit excluding tables, restricted follow-ups to three distinct actions, reduced KPI repetition and clarified mandatory approvals.
 
-**Reason for revision:** The v1.0 output was accurate but unnecessarily lengthy, repeated measurement findings and blurred mandatory approvals with suggested checks.
-
-**Changes from v1.0:** Added a 300-word limit excluding tables, reduced follow-ups to three distinct actions, limited repeated KPI information and clarified approval requirements.
-
-**Complete prompt:** 
+**Complete prompt:**
 
 ```text
 Role:
@@ -245,21 +240,14 @@ Agency Reference:
 Approval Rules: [APPROVAL_RULES]
 Previous KPI Review Findings: [KPI_REVIEW_FINDINGS]
 ```
+**Observed result:** Retained accurate budget information and reduced follow-up actions from five to three. However, repeated findings, ambiguous operational requirements and premature implementation guidance remained.
 
-**Test:** T01 — GlowCo Skincare Budget Reallocation Review.
-
-**Observed result:** The output correctly identified the unchanged AUD $6,000 budget, reduced follow-up actions from five to three and clearly identified mandatory Account Manager approval. However, some budget and KPI findings were repeated, operational checks were not always distinguished from confirmed requirements, and implementation guidance extended beyond the review stage.
-
-**Lesson learned:** Clearer evidence labels, action boundaries and reduced repetition could improve the review's usability.
-
+**Recorded output:** [v1.1 ChatGPT Output](../../evaluations/P04/v1.1-output.md).
 
 ### v1.2 — Final Impact Review Refinement
 
-**Date:** 24 November 2026
-
-**Reason for revision:** The v1.1 output remained somewhat repetitive and did not consistently separate confirmed requirements, suggested checks and implementation activities.
-
-**Changes from v1.1:** Clarified confirmed, potential and unconfirmed impacts, prioritised mandatory approvals and unresolved checks, strengthened the approval boundary and reduced repetition.
+**Date:** 24 November 2026  
+**Changes from v1.1:** Clarified confirmed, potential and unconfirmed impacts, prioritised mandatory approvals and unresolved checks, strengthened implementation boundaries and reduced repetition.
 
 **Complete prompt:**
 ```text
@@ -304,41 +292,32 @@ Agency Reference:
 Approval Rules: [APPROVAL_RULES]
 Previous KPI Review Findings: [KPI_REVIEW_FINDINGS]
 ```
+**Observed result:** Correctly assessed the budget reallocation, distinguished confirmed information from uncertain impacts and identified required approval. Produced three prioritised actions while keeping implementation conditional on authorisation. No material baseline errors were identified.
 
-**Test:** T01 — GlowCo Skincare Budget Reallocation Review, using the same inputs as previous versions.
-
-**Observed result:** The output correctly identified the AUD $1,000 reallocation, unchanged AUD $6,000 monthly budget and required Account Manager approval. It clearly distinguished confirmed information from uncertain performance and operational impacts, retained relevant KPI findings and provided three prioritised actions. Implementation remained conditional on approval.
-
-**Lesson learned:** Clear status labels and prioritised follow-ups improved the assessment without adding unnecessary complexity. No material errors were identified in the baseline test.
-
-**Additional validation:** T02 confirmed correct handling of a total budget increase and multiple approval requirements. T03 confirmed appropriate budget interpretation when approval rules were unavailable, but revealed a tendency to treat suggested client confirmation as a requirement. These limitations remain subject to specialist review; v1.2 was retained without further changes.
-
+**Recorded output:** [v1.2 ChatGPT Output](../../evaluations/P04/v1.2-output.md).
 ## 7. Iteration & Testing Evidence
 
 ### 7.1 Testing Method & Evaluation Criteria
 
-**Method:** Iterative testing used the same synthetic GlowCo budget reallocation scenario (T01) across v1.0–v1.2. The final v1.2 prompt was additionally tested against a total budget increase (T02) and missing approval rules (T03) to assess generalisability and identify remaining limitations.
-
-
+**Method:** Iterative comparative testing using identical baseline campaign inputs and six consistent evaluation criteria across versions v1.0–v1.2. Additional validation assessed budget increases and incomplete approval information.  
 **Platform:** ChatGPT  
-**Scenario:** WF02 — GlowCo Skincare Budget Reallocation Review  
-**Inputs:** [P04 Campaign Change & Budget Impact Test Data](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF02-campaign-planning/campaign-change-impact-data.md)
-
-Assess six criteria on a **1–5 scale**:
+**Baseline scenario:** WF02 — GlowCo Skincare Budget Reallocation Review  
+**Test inputs:** [P04 Campaign Change & Budget Impact Test Data](../../test-data/WF02-campaign-planning/campaign-change-impact-data.md).
 
 | Criterion | Evaluation Focus |
 |---|---|
-| Campaign and change accuracy | Correctly represents the existing plan, proposed change and stated reason |
-| Budget accuracy | Correctly distinguishes budget reallocations from total budget increases |
-| Impact assessment | Identifies relevant performance, timeline and operational implications |
-| Evidence grounding | Separates verified impacts from uncertainties without inventing information |
-| Approval and risk handling | Identifies applicable approvals and avoids unauthorised decisions |
-| Actionability and usability | Provides concise, practical findings requiring minimal specialist editing |
+| Campaign and change accuracy | Correct representation of current plans and proposed changes |
+| Budget accuracy | Correct distinction between reallocations and budget increases |
+| Impact assessment | Identification of relevant performance, timeline and operational implications |
+| Evidence grounding | Distinction between confirmed information and uncertainty |
+| Approval and risk handling | Identification of applicable approvals without unauthorised decisions |
+| Actionability and usability | Practical, concise findings requiring minimal specialist correction |
 
-**Scoring:** 1 = Poor, 2 = Fair, 3 = Satisfactory, 4 = Good, 5 = Excellent. The overall score is the average of the six criteria.
+**Scoring:** 1 = Poor; 2 = Fair; 3 = Satisfactory; 4 = Good; 5 = Excellent. Higher usability scores indicate fewer required corrections. Overall scores represent the mean of all six criteria.
 
 ### 7.2 Test Results & Version Comparison
-| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) |
+
+| Criterion | v1.0 | v1.1 | v1.2 |
 |---|---:|---:|---:|
 | Campaign and change accuracy | 5 | 5 | 5 |
 | Budget accuracy | 5 | 5 | 5 |
@@ -348,43 +327,36 @@ Assess six criteria on a **1–5 scale**:
 | Actionability and usability | 3 | 4 | 5 |
 | **Overall average (/5)** | **4.17** | **4.33** | **5.00** |
 
-**v1.0 findings:** Correctly identified the budget reallocation and required approval, but repeated KPI findings, generated five follow-up actions and introduced an unsupported client-approval check.
+**Key findings:**
 
-**v1.1 findings:** Improved conciseness and reduced follow-ups to three actions. However, some findings were repeated, operational checks remained broad and implementation guidance was not clearly separated from the review stage.
+- **Financial accuracy:** Campaign and budget accuracy remained at 5/5 across all tested versions.
+- **Risk and governance:** Explicit impact classifications and approval boundaries improved evidence grounding and approval handling from 4 to 5/5.
+- **Actionability:** Prioritised follow-ups and concise output requirements improved usability from 3 to 5/5.
 
-**v1.2 findings:** Produced a concise impact assessment with confirmed, potential and unconfirmed information clearly distinguished. It identified the required Account Manager approval, retained relevant measurement limitations and provided three prioritised actions while keeping implementation conditional on authorisation.
+**Recorded outputs:** [P04 Evaluation Evidence](../../evaluations/P04/).
 
-**Overall finding:** P04 improved from **4.17/5 (v1.0)** to **4.33/5 (v1.1)** and **5.00/5 (v1.2)**. The final version demonstrated accurate budget interpretation, clearer impact reporting and appropriate approval safeguards. Scores reflect the GlowCo baseline only; more complex changes and incomplete approval information remain unvalidated.
+### 7.3 Additional Validation Tests
 
-**Evidence:**
-- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.0-output.md)
-- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.1-output.md)
-- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.2-output.md)
+P04 v1.2 was tested against two additional synthetic scenarios to assess financial accuracy and approval handling beyond the baseline case.
 
+| Test | Input Variation | Result |
+|---|---|---|
+| T02 | Total budget increase | Pass — correctly identified the $2,000 increase and both mandatory approvals; minor operational status inconsistency remained |
+| T03 | Missing approval rules | Pass — correctly distinguished the budget limit from active allocation and identified the unresolved $1,500, but presented suggested client confirmation as a requirement |
 
-**Overall finding:** P04 improved from **4.17/5 (v1.0)** to **4.33/5 (v1.1)** and **5.00/5 (v1.2)** on the GlowCo baseline. The final version improved impact reporting, action prioritisation and approval safeguards. Additional tests identified minor limitations in impact-status classification and handling unspecified approval requirements.
+**Overall finding:** Additional testing demonstrated accurate budget interpretation across different change scenarios. Operational impact classification and approval handling require further verification when information is incomplete.
 
-### 7.3 Additional Validation 
+**Final version selection:** v1.2 achieved the highest baseline score (5.00/5) and demonstrated adaptability across additional scenarios, subject to mandatory financial and approval verification.
 
-| Test | Focus | Result | Key Finding |
-|---|---|---|---|
-| T02 — Total Budget Increase | Financial accuracy and multiple approvals | Pass | Correctly identified the $2,000 budget increase and both mandatory approvals; minor operational status inconsistency |
-| T03 — Missing Approval Rules | Budget uncertainty and approval handling | Pass with limitation | Correctly distinguished budget limit and active allocation, but suggested client agreement as though it were required |
+**Testing limitation:** Synthetic testing does not establish production reliability or measured operational savings. Missing approval rules require human confirmation before implementation.
 
-**T02 findings:** The output correctly identified the increase from AUD $6,000 to $8,000, required Account Manager approval and written client authorisation, and avoided unsupported performance forecasts. However, the required Google Ads budget update was labelled as a potential rather than confirmed operational impact.
-
-**T03 findings:** The output correctly distinguished the unchanged AUD $4,000 budget limit from the proposed AUD $2,500 active allocation and identified the unresolved AUD $1,500. It did not invent a named approval authority, but presented client agreement as a required check despite approval rules being unavailable.
-
-**Validation conclusion:** The additional tests support v1.2's usefulness across different budget-change scenarios. Human verification remains necessary, particularly when classifying operational impacts or interpreting missing approval rules. No further prompt revision was made.
-
-**Evidence:**
-- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.0-output.md)
-- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.1-output.md)
-- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.2-output.md)
-- [v1.2 Additional Test Outputs](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P04/v1.2-additional-tests-output.md)
-
+**Evidence:** [Additional Test Outputs](../../evaluations/P04/v1.2-additional-tests-output.md).
 
 ## Related Prompts & Navigation
-- **Previous:** [P03 — Campaign KPI & Measurement Readiness Checker](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/02-campaign-planning/P03-kpi-alignment.md)
-- **Workflow:** [WF02 — Campaign Planning & Changes](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/workflows/WF02-campaign-planning.md)
-- **Library:** [README.md](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/README.md)
+
+- **Previous prompt:** [P03 — Campaign KPI & Measurement Readiness Checker](P03-kpi-alignment.md)
+- **Next prompt:** [P05 — Campaign Data Quality & Readiness Reviewer](../03-campaign-monitoring/P05-data-readiness-reviewer.md)
+- **Workflow:** [WF02 — Campaign Planning & Changes](../../workflows/WF02-campaign-planning.md)
+- **Audit log:** [Prompt Index & Audit Log](../README.md)
+- **Library:** [Repository Overview](../../README.md)
+- **Main report:** [Main Assessment Report](../../main-report-prompt-library.md)
