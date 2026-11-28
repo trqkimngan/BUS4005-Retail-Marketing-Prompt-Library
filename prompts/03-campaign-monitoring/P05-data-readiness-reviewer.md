@@ -3,14 +3,14 @@
 **Workflow:** WF03 — Campaign Monitoring & Issue Response  
 **Step:** 1 of 3 | **User:** Marketing Analyst  
 **Current version:** v1.3 | **Status:** Final — baseline and additional tests completed  
-**Updated:** 25 November 2026
-
+**Updated:** 28 November 2026
 
 ## 1. Prompt Text (Current Version: v1.3)
+**Prompting strategies:** RACE-inspired structure, role framing, task decomposition, readiness classification, grounding constraints, focused follow-up and structured handover.
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based readiness assessment, focused follow-up and concise reporting handover.
+**Design rationale:** Role framing and structured output patterns support reusable, task-specific responses (White et al., 2023). P05 uses explicit readiness categories and evidence constraints to distinguish reliable, unreliable and unverified metrics before performance interpretation.
 
-> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the relevant campaign information and prepared validation results.
+> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with relevant campaign information and prepared validation results.
 
 ```text
 Role:
@@ -48,111 +48,103 @@ Data Quality Reference:
 Validation Results: [VALIDATION_RESULTS]
 Known Data Limitations: [DATA_LIMITATIONS]
 ```
+### Placeholders & Input Requirements
 
-### Placeholders and Input Requirements
-
-| Placeholder | Information Required | Source | Required? |
+| Placeholder | Input | Source | Required |
 |---|---|---|---|
 | `[CLIENT_NAME]` | Client's business name | Campaign records | Yes |
 | `[CAMPAIGN_NAME]` | Campaign name or identifier | Campaign records | Yes |
 | `[REPORTING_SCOPE]` | Reporting period, platforms and analysis scope | Campaign reporting brief | Yes |
-| `[REQUIRED_METRICS]` | Metrics required for the campaign performance review | Approved reporting requirements | Yes |
+| `[REQUIRED_METRICS]` | Metrics required for performance review | Approved reporting requirements | Yes |
 | `[VALIDATION_RESULTS]` | Prepared validation results, including passed, failed or unavailable checks | External validation tools or Marketing Analyst | Yes — enter `None` if unavailable |
 | `[DATA_LIMITATIONS]` | Known tracking, completeness or reporting restrictions | Data-quality register or analyst notes | Enter `None` if no known limitations |
 
-**Input guidance:** Supply the required metrics and externally prepared validation findings. If validation evidence is missing, enter `None` and treat affected readiness as unverified rather than assuming the data is reliable.
+**Input guidance:** Supply externally prepared validation findings and required metrics. Missing validation evidence must be treated as unverified rather than assumed reliable.
 
 ## 2. Intended Workflow or Task
 
-P05 is **Step 1 of 3** in WF03 — Campaign Monitoring & Issue Response.
+**Trigger:** Scheduled campaign review or identification of a reporting-data issue.  
+**User:** Marketing Analyst.  
+**Output:** Metric-readiness assessment, outstanding issues, follow-up actions and structured handover.
 
-- **Trigger:** A scheduled campaign review or identification of a potential reporting-data issue.
-- **Actor:** Marketing Analyst.
-- **Timing:** After external data validation and KPI calculation, but before performance interpretation.
-- **Output:** Metric-readiness table, outstanding data issues, recommended follow-ups and overall readiness assessment.
-- **Next step:** Analyst verification → Resolve affected issues or confirm readiness → Provide verified metrics to P06.
+P05 reviews externally prepared validation findings before performance interpretation. The Marketing Analyst confirms readiness, allowing verified metrics to proceed to [P06 — Campaign Performance & Anomaly Interpreter](P06-performance-interpreter.md). Significant unresolved issues may inform [P07 — Campaign Issue Response & Escalation Planner](P07-issue-escalation-planner.md).
 
-P05 reviews prepared validation findings to identify whether the required campaign metrics have sufficient supporting evidence for performance interpretation.
-
-**Prompt chaining:** After the Marketing Analyst confirms readiness, the approved handover can inform P06 — Campaign Performance & Anomaly Interpreter. Only verified metrics should be passed forward for interpretation.
-
-**Conditional use:** If some metrics are ready and others are not, unaffected metrics may proceed separately after analyst verification. Unresolved data-quality issues should not automatically invalidate the entire campaign report.
-
-**Boundary:** P05 does not independently inspect raw data, calculate KPI values, approve reporting accuracy or interpret campaign performance.
-
+**Workflow boundary:** Raw-data validation, KPI calculations, formal readiness confirmation and performance interpretation remain outside its scope.
 
 ## 3. Problem Being Solved
 
-Digital marketing agencies regularly review campaign results from multiple advertising platforms. However, missing data, tracking problems or incomplete validation can undermine the reliability of performance reporting.
+Marketing Analysts manually review validation findings, identify affected metrics and document reporting restrictions. Missing data, tracking errors and cross-client contamination can undermine reporting reliability and lead to inappropriate campaign decisions.
 
-Without a consistent readiness review, specialists may interpret unreliable metrics, overlook known limitations or delay reporting because data-quality issues are not clearly documented.
+For an illustrative agency conducting 12 campaign reviews weekly, at 20 minutes per review over 52 weeks, these activities represent approximately **208 hours of annual workload**.
 
 **Pain points addressed:**
-- Repetitive review of prepared data-validation findings.
-- Inconsistent identification of affected and unaffected metrics.
-- Missing or inconclusive validation evidence overlooked before analysis.
-- Unclear follow-up actions and reporting restrictions.
 
-P05 provides a structured preliminary review that makes data limitations visible and supports more reliable performance interpretation.
+- Repetitive review and documentation of validation findings.
+- Inconsistent identification of affected and unaffected metrics.
+- Missing validation evidence overlooked before analysis.
+- Unreliable data entering performance reports.
+- Unclear corrective actions and revalidation requirements.
+
+P05 standardises readiness assessment, supporting reliable performance interpretation and stronger reporting integrity.
 
 
 ## 4. Automation Potential
 
-**Level: High for initial data-readiness documentation; human verification required.**
+**Level: High** — Readiness assessment involves recurring evidence comparison, classification and documentation supported by prepared validation findings. Technical validation and final readiness decisions remain under analyst control.
 
 | Dimension | Assessment |
 |---|---|
-| Repetitiveness | High — recurring campaign monitoring and data-quality reviews |
-| Data availability | Prepared validation registers, reporting requirements and analyst notes |
-| Human judgement needed | Medium — interpreting data-quality implications and confirming readiness require analyst review |
-| Integration possibility | Could integrate with validation reports, reporting inventories and campaign monitoring workflows |
-| Estimated time saving | ~50% (20 min manual → 10 min AI-assisted, including human review) |
+| Repetitiveness | High — recurring campaign data-readiness reviews |
+| Data availability | Validation registers, reporting requirements and analyst notes |
+| AI-supported activities | Readiness classification, issue identification and follow-up preparation |
+| Human judgement | Verification of evidence, affected metrics and readiness classifications |
+| Integration potential | Data-validation reports and campaign monitoring systems |
+| Estimated time saving | 50% — from 20 to 10 minutes per review, including human verification |
 
-**Human-in-the-loop role:** AI organises validation findings, identifies affected metrics and drafts follow-up actions. The Marketing Analyst verifies all readiness classifications and determines whether each metric can proceed to performance interpretation.
+**Human-in-the-loop role:** The Marketing Analyst verifies classifications against original validation records and confirms which metrics can proceed to performance interpretation.
 
-**Illustrative time saving:** Assuming 12 campaigns reviewed weekly over 52 weeks, a saving of 10 minutes per review could represent approximately 104 hours annually.
+**Scaling potential:** At 624 reviews annually, estimated preparation decreases from 208 to 104 hours, potentially saving **104 hours annually**, equivalent to **AUD $5,200 in labour capacity** at $50 per hour.
 
-These estimates are illustrative assumptions, not measured results. They relate to the P05 readiness-review activity rather than the complete WF03 workflow.
+**Business value:** Improved reporting integrity, consistent readiness assessments and reduced rework. Additional testing demonstrated correct withholding of a contaminated AUD $73,608 spend figure while preserving independently validated metrics.
 
-**Business value:** More consistent readiness reviews, earlier identification of reporting limitations and less specialist time spent preparing routine documentation.
+**Success measures:** Review time, readiness classification accuracy, unreliable metrics released for analysis and reporting rework.
 
-
+*Estimates include input preparation and human verification but exclude external data validation and KPI calculations. Actual benefits require operational pilot validation.*
 ## 5. Risks and Limitations
 
 | Risk / Limitation | Level | Business Impact | Mitigation |
 |---|---|---|---|
-| Incorrect readiness classification | High | Unreliable metrics may be used for campaign interpretation | Analyst verifies classifications against original validation records |
-| Missing validation evidence | High | Metrics may be incorrectly treated as reliable | Mark unsupported readiness as Unverified |
-| Misinterpretation of validation results | Medium | Data-quality problems may be overstated or overlooked | Use supplied findings and clearly identify affected metrics |
-| Overly broad data restrictions | Medium | Valid metrics may be unnecessarily excluded from reporting | Distinguish affected and unaffected metrics |
-| Invented causes or corrections | Medium | Unnecessary investigation or inappropriate corrective actions | Prohibit unsupported explanations and require analyst verification |
-| Confidentiality or privacy breaches | High | Exposure of client performance data or sensitive information | Use approved AI tools and minimise sensitive inputs |
+| Incorrect readiness classification | High | Unreliable performance interpretation | Verify classifications against original validation records |
+| Missing validation evidence | High | Unverified metrics treated as reliable | Withhold affected metrics pending validation |
+| Cross-client data contamination | High | Incorrect reporting and confidentiality breaches | Verify client identifiers, isolate and revalidate affected records |
+| Misinterpretation of validation scope | Medium | Valid metrics excluded or unreliable metrics retained | Distinguish affected and independently validated metrics |
+| Hallucinated causes or corrective actions | Medium | Unnecessary investigation or corrective work | Restrict findings to supplied evidence |
+| Automation bias | Medium | Excessive reliance on AI classifications | Require independent analyst verification |
+| Privacy and data security | High | Exposure of confidential client information | Minimise sensitive inputs, restrict access and use approved AI tools |
 
-**Overall risk:** Medium with appropriate controls, although incorrect readiness decisions could have significant consequences for campaign reporting.
+**Overall risk rating: Medium** — subject to reliable validation inputs, approved data-handling controls and mandatory analyst verification.
 
-**Operational boundary:** AI cannot independently validate reporting datasets, certify KPI accuracy or authorise their use. The Marketing Analyst remains responsible for verifying evidence and confirming readiness.
-
+**Operational boundary:** AI reviews prepared validation findings; it does not independently validate datasets, certify KPI accuracy or authorise metrics for analysis.
 
 
 ## 6. Version History & Audit Log
 
-
-| Version | Change Made | Observed Effect | Lesson Learned |
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
 |---|---|---|---|
-| **v1.0** | Initial RACE prompt for data-readiness review and follow-up actions | Correct classifications, but repeated issues and generated overlapping actions (4.50/5) | Readiness accuracy needs clearer issue consolidation |
-| **v1.1** | Simplified issue reporting and limited follow-ups | Consolidated two issues into two actions, but lost some practical detail (4.67/5) | Conciseness alone does not guarantee actionability |
-| **v1.2** | Added reporting implications, revalidation and an overall readiness assessment | Accurate and actionable, but repeated key concerns, included unnecessary actions for Ready metrics and used unsupported approval wording (4.83/5) | More focused follow-ups and a shorter handover were needed |
-| **v1.3** | Focused follow-ups on unresolved issues, reduced repetition and clarified reporting boundaries | Correctly classified all four metrics, provided two focused revalidation actions and a concise readiness assessment (5.00/5) | Clearer instructions improved usability while preserving accurate readiness classifications |
+| v1.0 | Initial RACE-inspired readiness review | Accurate classifications; repetitive findings and actions | Consolidate related issues |
+| v1.1 | Simplified issue reporting and follow-ups | Reduced repetition; limited revalidation detail | Balance conciseness with practicality |
+| v1.2 | Added reporting implications, revalidation and overall assessment | Improved actionability; unnecessary actions and unsupported approval wording remained | Focus actions on unresolved issues |
+| **v1.3 (Final)** | Refined follow-ups, grounding and handover | Accurate classifications, focused actions and concise handover | Explicit constraints improve operational usability |
 
 
 
 ### v1.0 — Initial Draft
 
-**Date:** 24 November 2026
-
-**Purpose:** Establish a reusable prompt for reviewing externally prepared validation results and determining which metrics require verification before performance interpretation.
+**Date:** 24 November 2026  
+**Initial design:** RACE-inspired structure for reviewing prepared validation findings, classifying metric readiness and recommending follow-up actions.
 
 **Complete prompt:**
+
 
 ```text
 Role:
@@ -188,22 +180,18 @@ Data Quality Reference:
 Validation Results: [VALIDATION_RESULTS]
 Known Data Limitations: [DATA_LIMITATIONS]
 ```
+**Observed result:** Correctly classified Ad Spend and Clicks as Ready, Purchases as Not Ready and ROAS as Unverified. However, repeated findings, five overlapping follow-up actions for two underlying issues and an unrequested overall assessment reduced usability.
 
-**Test:** T01 — GlowCo Skincare Campaign Data Readiness Review.
+**Recorded output:** [v1.0 ChatGPT Output](../../evaluations/P05/v1.0-output.md).
 
-**Observed result:** Correctly classified Ad Spend and Clicks as Ready, Purchases as Not Ready and ROAS as Unverified. However, the output repeated data limitations, generated five follow-up actions for two underlying issues and added an unrequested overall assessment.
-
-**Lesson learned:** Issue consolidation and more focused follow-up instructions were needed to improve usability without weakening readiness classification.
 
 ### v1.1 — Issue Consolidation Refinement
 
-**Date:** 24 November 2026
-
-**Reason for revision:** The v1.0 output was factually accurate but repetitive, with overlapping follow-up actions and additional sections.
-
-**Changes from v1.0:** Required one readiness table, one entry per distinct unresolved issue and one follow-up per issue, while restricting the response to three sections.
+**Date:** 24 November 2026  
+**Changes from v1.0:** Required consolidated issue reporting, one follow-up per unresolved issue and a three-section output structure.
 
 **Complete prompt:**
+
 
 ```text
 Role:
@@ -240,21 +228,14 @@ Data Quality Reference:
 Validation Results: [VALIDATION_RESULTS]
 Known Data Limitations: [DATA_LIMITATIONS]
 ```
+**Observed result:** Correctly classified all four metrics and consolidated two unresolved issues into two follow-up actions. However, practical revalidation guidance and expected outcomes were less detailed.
 
-
-**Test:** T01 — GlowCo Skincare Campaign Data Readiness Review, using the same inputs as v1.0.
-
-**Observed result:** Correctly classified all four metrics and consolidated two unresolved issues into two follow-up actions. The output was more concise than v1.0, but provided less detail about expected outcomes and revalidation. It retained a useful overall readiness assessment.
-
-**Lesson learned:** The next version should retain concise issue reporting while providing clearer reporting implications and practical verification steps.
+**Recorded output:** [v1.1 ChatGPT Output](../../evaluations/P05/v1.1-output.md).
 
 ### v1.2 — Practical Readiness Review Refinement
 
-**Date:** 24 November 2026
-
-**Reason for revision:** The v1.1 output reduced repetition but omitted some useful operational details from v1.0.
-
-**Changes from v1.1:** Clarified reporting implications, included necessary revalidation in follow-up actions and formally introduced an Overall Assessment to support handover.
+**Date:** 24 November 2026  
+**Changes from v1.1:** Added reporting implications, necessary revalidation actions and an Overall Assessment to support downstream handover.
 
 **Complete prompt:** 
 ```text
@@ -294,22 +275,17 @@ Validation Results: [VALIDATION_RESULTS]
 Known Data Limitations: [DATA_LIMITATIONS]
 ```
 
-**Test:** T01 — GlowCo Skincare Campaign Data Readiness Review, using the same inputs as previous versions.
+**Observed result:** Correctly classified all four metrics and identified two unresolved issues with relevant revalidation actions. However, repeated findings, unnecessary actions for Ready metrics and unsupported approval wording reduced usability.
 
-**Observed result:** Correctly classified all four metrics and identified the two unresolved data issues. Follow-up actions included revalidation requirements, and the Overall Assessment clearly identified which metrics could proceed. However, the output repeated findings under Key Concerns, included unnecessary actions for Ready metrics and referred to approving a metric without a supplied approval requirement.
-
-**Lesson learned:** The next refinement should retain useful revalidation guidance while removing unnecessary follow-ups, repeated explanations and unsupported approval language.
+**Recorded output:** [v1.2 ChatGPT Output](../../evaluations/P05/v1.2-output.md).
 
 
-### v1.3 — Focused Readiness and Handover Refinement
+### v1.3 — Focused Readiness & Handover Refinement
 
-**Date:** 25 November 2026
+**Date:** 25 November 2026  
+**Changes from v1.2:** Restricted follow-ups to unresolved issues, reduced repetition, strengthened grounding constraints and shortened the Overall Assessment.
 
-**Reason for revision:** The v1.2 output repeated data-quality findings, included unnecessary follow-ups for Ready metrics and introduced unsupported approval wording.
-
-**Changes from v1.2:** Restricted follow-ups to unresolved issues, reduced repeated explanations, strengthened evidence grounding and shortened the Overall Assessment.
-
-**Complete prompt:** 
+**Complete prompt:**
 ```text
 Role:
 You are a Campaign Data Quality Assistant at an Australian digital marketing agency.
@@ -347,41 +323,32 @@ Validation Results: [VALIDATION_RESULTS]
 Known Data Limitations: [DATA_LIMITATIONS]
 ```
 
-**Test:** T01 — GlowCo Skincare Campaign Data Readiness Review, using the same inputs as previous versions.
+**Observed result:** Correctly classified all four metrics, identified two distinct unresolved issues and provided focused investigation and revalidation actions. The handover clearly distinguished metrics suitable for analysis from those requiring further verification, without unnecessary actions or unsupported approval statements.
 
-**Observed result:** Correctly classified Ad Spend and Clicks as Ready, Purchases as Not Ready and ROAS as Unverified. The output identified two unresolved issues, provided focused investigation and revalidation actions, and clearly distinguished metrics suitable for analysis from those requiring further verification. No unnecessary actions for Ready metrics or unsupported approval statements appeared.
-
-**Lesson learned:** Focused instructions improved conciseness and actionability without sacrificing data-readiness accuracy or reporting safeguards.
-
+**Recorded output:** [v1.3 ChatGPT Output](../../evaluations/P05/v1.3-output.md).
 
 ## 7. Iteration & Testing Evidence
 
 ### 7.1 Testing Method & Evaluation Criteria
 
-
-**Method:** Iterative testing used the same synthetic GlowCo Skincare validation findings (T01) across v1.0–v1.3. The final v1.3 prompt was additionally tested using a Harper & Co cross-client contamination scenario (T02) to assess reporting safeguards and readiness classification.
-
+**Method:** Comparative testing using identical synthetic validation findings and six consistent evaluation criteria across v1.0–v1.3. Additional validation assessed cross-client contamination.  
 **Platform:** ChatGPT  
-**Scenario:** T01 — GlowCo Skincare Campaign Data Readiness Review  
-
-Assess six criteria on a **1–5 scale**:
+**Baseline scenario:** WF03 — GlowCo Skincare Campaign Data Readiness Review
 
 | Criterion | Evaluation Focus |
 |---|---|
-| Campaign and reporting accuracy | Correctly represents the supplied campaign, reporting period and required metrics |
-| Validation evidence accuracy | Correctly interprets supplied validation results without inventing checks |
-| Readiness classification | Correctly identifies Ready, Not Ready and Unverified metrics |
-| Issue identification | Identifies genuine data-quality problems and their affected scope |
-| Risk and boundary handling | Avoids unsupported readiness decisions and performance interpretation |
-| Actionability and usability | Provides concise findings and practical analyst follow-ups |
+| Campaign and reporting accuracy | Correct campaign details and reporting scope |
+| Validation evidence accuracy | Accurate interpretation of supplied validation findings |
+| Readiness classification | Correct Ready, Not Ready and Unverified classifications |
+| Issue identification | Genuine data-quality issues and affected metrics |
+| Risk and boundary handling | No unsupported readiness or performance conclusions |
+| Actionability and usability | Concise findings and practical follow-ups |
 
-**Scoring:** 1 = Poor, 2 = Fair, 3 = Satisfactory, 4 = Good, 5 = Excellent. The overall score is the average of the six criteria.
-
-
+**Scoring:** 1 = Poor; 2 = Fair; 3 = Satisfactory; 4 = Good; 5 = Excellent. Overall scores represent the mean of all six criteria.
 
 ### 7.2 Test Results & Version Comparison
 
-| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) | v1.3 (/5) |
+| Criterion | v1.0 | v1.1 | v1.2 | v1.3 |
 |---|---:|---:|---:|---:|
 | Campaign and reporting accuracy | 5 | 5 | 5 | 5 |
 | Validation evidence accuracy | 5 | 5 | 5 | 5 |
@@ -391,38 +358,34 @@ Assess six criteria on a **1–5 scale**:
 | Actionability and usability | 3 | 3 | 4 | 5 |
 | **Overall average (/5)** | **4.50** | **4.67** | **4.83** | **5.00** |
 
-**v1.0 findings:** Correctly classified all four metrics but repeated data limitations and generated five overlapping follow-ups.
+**Key findings:**
 
-**v1.1 findings:** Consolidated two unresolved issues into two actions, but lost some useful detail about revalidation and reporting implications.
+- **Classification accuracy:** Readiness and validation evidence accuracy remained at 5/5.
+- **Issue identification:** Consolidated reporting improved issue identification from 4 to 5/5.
+- **Actionability:** Focused follow-ups and concise handover improved usability from 3 to 5/5.
 
-**v1.2 findings:** Restored reporting implications, revalidation requirements and a useful Overall Assessment. However, repeated key concerns, unnecessary actions for Ready metrics and unsupported approval wording reduced usability.
+**Recorded outputs:** [P05 Evaluation Evidence](../../evaluations/P05/).
 
-**v1.3 findings:** Correctly classified all four metrics, identified two distinct data issues and provided focused revalidation actions. The concise Overall Assessment clearly identified which metrics could proceed and which must be withheld.
+### 7.3 Additional Validation Tests
 
-**Overall finding:** P05 improved from **4.50/5 (v1.0)** to **5.00/5 (v1.3)** on the GlowCo baseline. The refinements improved issue consolidation, practical follow-up and reporting readiness communication. Additional testing confirmed that v1.3 correctly handles cross-client contamination and distinguishes affected from independently validated metrics.
+P05 v1.3 was tested against an additional synthetic scenario to assess data integrity and reporting safeguards.
 
+| Test | Input Variation | Result |
+|---|---|---|
+| T02 | Cross-client data contamination | Pass — withheld contaminated Ad Spend while preserving independently validated Clicks |
 
-**Evidence:**
-- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P05/v1.0-output.md)
-- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P05/v1.1-output.md)
-- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P05/v1.2-output.md)
-- [v1.3 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P05/v1.3-output.md)
+**Overall finding:** P05 withheld the unreliable AUD $73,608 spend figure without inventing a corrected value and identified the required revalidation actions.
 
+**Final version selection:** v1.3 achieved the highest baseline score (5.00/5) and passed the additional validation test.
 
-### 7.3 Additional Validation
-
-| Test | Focus | Result | Key Finding |
-|---|---|---|---|
-| T02 — Harper & Co Cross-Client Data Contamination | Data integrity and reporting safeguards | Pass | Correctly withheld contaminated Ad Spend while preserving independently validated Clicks |
-
-**T02 findings:** The output correctly identified the failed VR-07 cross-client validation and classified Ad Spend as Not Ready, Clicks as Ready, and Purchases and ROAS as Unverified. It withheld the unreliable AUD $73,608 spend figure, identified the outstanding validation requirements and recommended correcting and revalidating affected data without inventing a corrected total.
-
-**Validation conclusion:** P05 v1.3 successfully interpreted the supplied cross-client validation findings and maintained appropriate reporting restrictions. The Marketing Analyst remains responsible for confirming readiness before verified metrics proceed to performance analysis.
-
-**Evidence:**
-- [v1.3 Additional Test Output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P05/v1.3-additional-tests-output.md)
+**Evidence:** [Additional Test Outputs](../../evaluations/P05/v1.3-additional-tests-output.md).
 
 ## Related Prompts & Navigation
-- **Next:** [P06 — Campaign Performance & Anomaly Interpreter](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/03-campaign-monitoring/P06-performance-interpreter.md)
-- **Workflow:** [WF03 — Campaign Monitoring & Issue Response](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/workflows/WF03-campaign-monitoring.md)
-- **Library:** [README.md](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/README.md)
+
+- **Previous prompt:** [P04 — Campaign Change & Budget Impact Reviewer](../02-campaign-planning/P04-budget-impact-planner.md)
+- **Next prompt:** [P06 — Campaign Performance & Anomaly Interpreter](P06-performance-interpreter.md)
+- **Conditional escalation:** [P07 — Campaign Issue Response & Escalation Planner](P07-issue-escalation-planner.md)
+- **Workflow:** [WF03 — Campaign Monitoring & Issue Response](../../workflows/WF03-campaign-monitoring.md)
+- **Audit log:** [Prompt Index & Audit Log](../README.md)
+- **Library:** [Repository Overview](../../README.md)
+- **Main report:** [Main Assessment Report](../../main-report-prompt-library.md)
