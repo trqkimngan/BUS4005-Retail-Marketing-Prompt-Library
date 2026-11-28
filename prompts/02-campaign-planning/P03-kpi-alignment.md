@@ -2,15 +2,13 @@
 
 **Workflow:** WF02 — Campaign Planning & Changes  
 **Step:** 1 of 2 | **User:** Digital Marketing Specialist  
-**Current version:** v1.3 | **Status:** Final — baseline tested  
-**Updated:** 24 November 2026
-
-
+**Current version:** v1.3 | **Status:** Final — baseline and additional tests completed  
+**Updated:** 28 November 2026
 ## 1. Prompt Text (Current Version: v1.3)
 
-**Strategy:** RACE (Role–Action–Context–Expected Output), evidence-based KPI classification, objective-level measurement checking, issue consolidation and structured handover.
+**Prompting strategies:** RACE-inspired structure, role framing, evidence-based classification, objective-level decomposition, grounding constraints, issue consolidation and structured handover.
 
-> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with the relevant campaign and agency reference information.
+> Copy the prompt below into an AI tool and replace the [PLACEHOLDERS] with relevant campaign and agency reference information.
 
 ```text
 Role:
@@ -56,8 +54,7 @@ Constraints:
 - If approved KPIs or data columns are "None", mark affected checks as "Unverified" rather than assuming approval or measurability.
 - Keep the output within 400 words, excluding tables; avoid repetition and unsupported issues.
 
-Tone:
-Professional, clear and evidence-based.
+Tone: Professional, clear and evidence-based.
 
 Campaign Information:
 Objectives: [CAMPAIGN_OBJECTIVES]
@@ -68,95 +65,96 @@ Approved KPIs: [APPROVED_KPIS]
 Available Data Columns: [DATA_COLUMNS]
 ```
 
-### Placeholders and Input Requirements
-| Placeholder | Information Required | Source | Required? |
+### Placeholders & Input Requirements
+
+| Placeholder | Input | Source | Required |
 |---|---|---|---|
 | `[CLIENT_NAME]` | Client's business name | Campaign brief | Yes |
 | `[CAMPAIGN_NAME]` | Campaign name or identifier | Campaign brief | Yes |
 | `[CAMPAIGN_OBJECTIVES]` | Client campaign objectives | Campaign brief or planning records | Yes |
-| `[PROPOSED_KPIS]` | Proposed KPIs, linked objectives and available targets | Draft campaign measurement plan | Yes |
+| `[PROPOSED_KPIS]` | Proposed KPIs, linked objectives and available targets | Draft measurement plan | Yes |
 | `[APPROVED_KPIS]` | Agency-approved KPI definitions and required data fields | Agency KPI reference list | Yes — enter `None` if unavailable |
-| `[DATA_COLUMNS]` | Available reporting columns and known limitations | Reporting system or data inventory | Yes — enter `None` if unavailable |
+| `[DATA_COLUMNS]` | Available reporting fields and known limitations | Reporting system or data inventory | Yes — enter `None` if unavailable |
 
-**Input guidance:** All six inputs are expected for a complete KPI review. If the approved KPI list or data columns are unavailable, enter `None`. P03 should perform a partial assessment and mark affected checks as unverified rather than make assumptions.
+**Input guidance:** Provide all six inputs for a complete assessment. If reference information is unavailable, affected checks should be marked as unverified. The specialist must reconcile unverified measurement statuses against the handover before downstream use.
 
 ## 2. Intended Workflow or Task
-P03 is **Step 1 of 2** in WF02 — Campaign Planning & Changes.
 
-- **Trigger:** New campaign proposal or proposed changes to campaign objectives, KPIs or measurement arrangements.
-- **Actor:** Digital Marketing Specialist (reviews and verifies the assessment).
-- **Timing:** Before confirming campaign measurement requirements or implementing relevant changes.
-- **Output:** KPI review, outstanding measurement issues and proposed specialist follow-up actions.
-- **Next step:** Specialist review → Resolve or clarify measurement gaps → Confirm KPI readiness or consider required changes.
-  
-P03 checks whether proposed KPIs align with client objectives, appear on the agency-approved list and can be measured using available data. It also identifies objectives without a directly aligned, measurable KPI, highlighting gaps that could prevent meaningful campaign performance evaluation.
+**Trigger:** New campaign proposal or proposed changes to campaign objectives, KPIs or measurement requirements.  
+**User:** Digital Marketing Specialist.  
+**Output:** KPI review, measurement-readiness assessment, outstanding issues, specialist follow-up actions and structured handover.
 
-**Prompt chaining:** Reviewed P03 findings can inform P04 — Campaign Change & Budget Impact Reviewer when a proposed campaign or budget change requires an impact assessment. P04 also requires verified figures and applicable approval information. Not every P03 finding automatically triggers P04.
+P03 assesses proposed KPIs against client objectives, agency definitions and available reporting data before campaign requirements are confirmed. The Digital Marketing Specialist verifies findings and resolves measurement gaps, with reviewed information supporting [P04 — Campaign Change & Budget Impact Reviewer](P04-budget-impact-planner.md) when an impact assessment is required.
 
-**Boundary:** P03 supports KPI and measurement-readiness checking. It does not calculate campaign performance, implement tracking, authorise KPIs or make campaign decisions.
+**Workflow boundary:** P03 supports preliminary KPI and measurement-readiness assessment. KPI calculations, tracking implementation, formal approvals and campaign decisions remain outside its scope.
 
 ## 3. Problem Being Solved
 
-Digital marketing agencies must ensure that campaign KPIs reflect client objectives and can be measured using available reporting data. However, proposed KPIs may be indirectly related to an objective or depend on tracking information that is unavailable.
+Digital Marketing Specialists manually assess proposed KPIs against client objectives, agency definitions and available reporting data. Effective conversion measurement helps connect advertising activity with meaningful business outcomes (Google, 2019).
 
-For example, a purchase KPI may directly measure an online-sales objective but cannot be reported if purchase-event data is missing. Discovering such problems after campaign launch can lead to reporting delays, rework and client dissatisfaction.
+For an illustrative agency conducting six new-client campaign reviews and six existing-campaign measurement reviews monthly, with an average of 40 minutes per review, these activities represent approximately **96 hours of annual workload**.
 
 **Pain points addressed:**
-- Repetitive checking of proposed KPIs against campaign objectives and agency definitions.
-- Inconsistent assessment of direct versus supporting performance indicators.
-- Missing data or tracking requirements discovered too late.
+- Repetitive KPI alignment and measurement-readiness checks.
+- Inconsistent classification of direct and supporting performance indicators.
+- Missing data or tracking requirements discovered after campaign launch.
 - Unclear documentation of measurement gaps and follow-up actions.
 
-P03 addresses these challenges through a consistent KPI review that identifies alignment and data gaps, assesses measurement coverage for each objective and recommends specialist follow-up, subject to human verification.
+P03 standardises preliminary KPI assessment, supporting earlier identification of measurement gaps and more reliable campaign evaluation.
 
 ## 4. Automation Potential
-**Level: High for initial KPI checking and documentation; human review required.**
+
+**Level: High** — KPI review involves recurring information comparison, classification and documentation tasks supported by defined agency standards and structured campaign inputs.
 
 | Dimension | Assessment |
 |---|---|
-| Repetitiveness | High — applicable to new campaigns and changes to existing measurement plans |
-| Data availability | Campaign briefs, approved KPI definitions and reporting-data inventories |
-| Human judgement needed | Medium — KPI alignment and tracking feasibility require specialist validation |
-| Integration possibility | Could integrate with campaign briefs, KPI reference lists and reporting metadata |
-| Efficiency potential | AI-assisted preparation could reduce review time by approximately 50% |
+| Repetitiveness | High — recurring reviews for new campaigns and measurement changes |
+| Data availability | Campaign briefs, KPI definitions and reporting-data inventories |
+| AI-supported activities | KPI classification, measurement-coverage assessment, gap identification and structured handover |
+| Human judgement | Verification of KPI relevance, tracking availability and handover consistency |
+| Integration potential | Campaign planning systems, KPI reference libraries and reporting metadata |
+| Estimated time saving | 62.5% — from 40 to 15 minutes per review, including human verification |
 
-**Human-in-the-loop role:** AI prepares the initial KPI assessment, identifies measurement gaps and structures follow-up actions. The Digital Marketing Specialist focuses on verifying findings, confirming data availability and making final decisions rather than preparing the entire review manually.
+**Human-in-the-loop role:** The Digital Marketing Specialist verifies KPI classifications, confirms actual tracking availability and reconciles the handover before confirming measurement requirements or transferring findings to P04.
 
-**Illustrative time saving:** If a specialist normally spends **40 minutes** reviewing and documenting a campaign's KPIs, AI-assisted preparation could potentially reduce this to **20 minutes**, including human verification. This would save approximately **20 minutes per review**, allowing more time for campaign analysis and client planning.
+**Scaling potential:** At 12 KPI reviews monthly (144 annually), estimated preparation decreases from 96 to 36 hours, potentially saving **60 hours annually**, equivalent to **AUD $3,000 in labour capacity** at an illustrative rate of $50 per hour.
 
-These figures are illustrative assumptions, not measured results. Actual savings depend on campaign complexity, input quality and verification requirements.
+**Business value:** Faster campaign preparation, improved KPI assessment consistency, reduced reporting rework and earlier identification of measurement risks. Baseline testing demonstrated improvements in alignment assessment from 3 to 5/5 and outstanding issue accuracy from 2 to 5/5.
 
-**Business value:** Faster KPI reviews, more consistent documentation, earlier identification of measurement gaps and more specialist time for higher-value activities.
+**Success measures:** Review time, KPI classification accuracy, pre-launch measurement-gap detection and avoidable reporting rework.
+
+*Workload and labour capacity values are illustrative estimates based on standardised inputs and routine reviews, including input preparation and human verification. Complex campaigns or incomplete reference information may require additional review time. Actual benefits require operational pilot validation.*
 
 
 ## 5. Risks and Limitations
 
 | Risk / Limitation | Level | Business Impact | Mitigation |
 |---|---|---|---|
-| Incorrect KPI alignment | Medium | Supporting metrics may be mistaken for direct evidence of campaign success | Specialist verifies whether each KPI directly or indirectly measures its objective |
-| Incomplete data inventory | High | Unmeasurable KPIs may be incorrectly accepted, causing reporting failures | Verify reporting fields and tracking availability against actual systems |
-| Unsupported outstanding issues | Low | Unnecessary clarification work and minor preparation delays | Check that identified issues are supported by supplied information |
-| Misleading approval statements | Medium | Proposed KPIs may be mistaken for formally approved commitments | Distinguish agency-approved KPI definitions from formal client approval |
-| Invented information or calculations | Medium | Incorrect reporting assumptions or unnecessary rework | Restrict outputs to supplied inputs and prohibit unsupported calculations |
-| Confidentiality or privacy breaches | High | Sensitive client or campaign information could be exposed | Use approved AI tools and minimise sensitive data |
+| Incorrect KPI alignment or analytical bias | Medium | Supporting indicators may be mistaken for direct evidence of campaign success | Verify KPI classifications against client objectives and agency definitions |
+| Incomplete or inaccurate data inventory | Medium | Incorrect measurement-readiness assessment | Confirm required fields and tracking availability against actual systems |
+| Unverified measurability misclassified in handover | Medium | Unknown measurement readiness may be treated as confirmed non-measurability | Reconcile handover classifications against the KPI review before downstream use |
+| Hallucinated information or unsupported follow-ups | Medium | Incorrect requirements and unnecessary corrective work | Restrict assessments to supplied evidence and verify findings |
+| Misleading approval statements | Medium | Proposed KPIs may be mistaken for approved commitments | Distinguish approved-list membership from formal approval |
+| Privacy and data security | Medium | Unauthorised exposure of client or campaign information | Minimise sensitive inputs, restrict access and use approved AI tools (OAIC, 2024) |
 
-**Overall risk:** Medium, assuming reliable inputs, appropriate data controls and mandatory specialist review.
+**Overall risk rating: Medium** — suitable for substantial AI assistance, subject to reliable inputs, approved data-handling controls and mandatory specialist verification.
 
-**Operational boundary:** AI cannot independently verify tracking accuracy, authorise KPI commitments, implement reporting changes or approve campaign decisions.
+**Operational boundary:** AI prepares preliminary KPI assessments; it does not independently verify tracking accuracy, calculate performance, authorise KPIs or implement measurement changes.
 
 
 ## 6. Version History & Audit Log
-| Version | Change Made | Observed Effect | Lesson Learned |
-|---|---|---|---|
-| **v1.0** | Initial RACE-based KPI review using campaign objectives, approved KPIs and available data columns | Identified missing purchase data, but misclassified CTR, generated speculative follow-ups and implied conditional approval (3.83/5) | Clearer alignment, grounding and approval boundaries were needed |
-| **v1.1** | Added explicit alignment categories, objective-level measurement checking, source-grounded issues, missing-data status and approval safeguards | Correctly classified CTR and identified Objective 1's measurement gap; some repetition and unsupported role assignments remained (4.67/5) | More precise instructions improved measurement assessment, but issue consolidation and action ownership needed refinement |
-| **v1.2** | Introduced evidence-based alignment definitions, consolidated issues, grounded follow-up ownership and a structured handover summary | Produced one clear measurement issue and actionable follow-up, but omitted measurable, partially aligned CTR from the handover (4.83/5) | A two-category handover can lose important KPI information |
-| **v1.3** | Expanded the handover to four KPI categories and required each KPI to appear once | Correctly retained ROAS, CTR and Purchases in the handover, resolving the v1.2 information-loss issue (5.00/5) | Explicit handover categories preserve KPI measurement and alignment status for specialist review |
 
+| Version | Revision & Rationale | Observed Effect | Lesson Learned |
+|---|---|---|---|
+| v1.0 | Initial RACE-inspired structure for KPI review | Identified missing purchase data; misclassified CTR and introduced unsupported follow-ups | Define classification, grounding and approval boundaries |
+| v1.1 | Added alignment categories, objective-level checks and approval safeguards | Improved classification; repetition and unsupported role assignments remained | Consolidate related issues and restrict unsupported responsibilities |
+| v1.2 | Refined classification definitions, consolidated issues and introduced structured handover | Improved actionability; partially aligned CTR was omitted | Handover categories must preserve all relevant KPI information |
+| **v1.3 (Final)** | Expanded handover into four KPI categories | Retained all KPIs in baseline and additional classification testing; uncertainty-handling limitation remained | Structured handovers improve completeness but must accommodate uncertainty |
 
 ### v1.0 — Initial Draft
-**Date:** 24 November 2026
-**Purpose:** Establish a reusable prompt for checking whether proposed campaign KPIs align with client objectives and available reporting data.
+**Date:** 24 November 2026  
+**Initial design:** RACE-inspired structure for checking KPI alignment, approved-list membership and measurement readiness.
+
 **Complete prompt:**
 
 ```text
@@ -193,20 +191,15 @@ Agency Reference Information:
 Approved KPIs: [APPROVED_KPIS]
 Available Data Columns: [DATA_COLUMNS]
 ```
+**Observed result:** Correctly identified approved KPIs and missing `purchase_count` data. However, CTR was misclassified as fully aligned, unsupported follow-ups were introduced and conditional approval wording exceeded the prompt's authority.
 
-**Test:** GlowCo Skincare — Campaign KPI Review.
-
-**Observed result:** The prompt correctly identified all three approved KPIs and flagged missing `purchase_count` data. However, it classified CTR as fully aligned despite describing an engagement metric, introduced unsupported clarification tasks and repeated findings. **"Conditionally approved for measurement"** also implied authority beyond its scope.
-
-**Lesson learned:** Clearer alignment classifications, evidence-based findings and approval boundaries were needed.
+**Recorded output:** [v1.0 ChatGPT Output](../../evaluations/P03/v1.0-output.md).
 
 
-### v1.1 — Alignment and Measurement Readiness Refinement
-**Date:** 24 November 2026
+### v1.1 — Alignment & Measurement Readiness Refinement
 
-**Reason for revision:** The v1.0 output misclassified CTR, generated unsupported clarification tasks and implied approval authority. The prompt also lacked client and campaign identifiers, limiting traceability across multiple campaign reviews.
-
-**Changes from v1.0:** Added client and campaign identifiers, explicit KPI alignment categories, objective-level measurement coverage, a standard missing-data status, stronger grounding rules, approval safeguards and concise issue reporting.
+**Date:** 24 November 2026  
+**Changes from v1.0:** Added client and campaign identifiers, explicit alignment categories, objective-level measurement checks, missing-data status and approval safeguards.
 
 **Complete prompt:** 
 ```text
@@ -220,7 +213,6 @@ Context:
 Use the supplied campaign objectives, proposed KPIs and agency reference information. A KPI can be approved and measurable without directly measuring its assigned objective.
 
 Expected Output:
-
 1. KPI Review
 - Provide a table showing each proposed KPI, objective alignment, approved-list status, data availability and key findings.
 - Classify objective alignment as:
@@ -246,8 +238,7 @@ Constraints:
 - If approved KPIs or available data columns are "None", mark the affected checks as unverified.
 - Keep the output concise, avoid repetition and include only evidence-supported issues and actions.
 
-Tone:
-Professional, clear and evidence-based.
+Tone: Professional, clear and evidence-based.
 
 Campaign Information:
 Client Name: [CLIENT_NAME]
@@ -259,19 +250,14 @@ Agency Reference Information:
 Approved KPIs: [APPROVED_KPIS]
 Available Data Columns: [DATA_COLUMNS]
 ```
+**Observed result:** Correctly classified Purchases and ROAS as aligned and CTR as partially aligned. Identified Objective 1's measurement gap and removed unsupported approval wording. Repetition and unspecified specialist roles remained.
 
-**Test:** GlowCo Skincare — Online Sales Campaign, using the same KPI definitions, objectives and available columns as v1.0.
-**Observed result:** The prompt correctly classified Purchases and ROAS as Aligned and CTR as Partially aligned. It identified missing `purchase_count` data and explicitly recognised that Objective 1 lacked a directly aligned, measurable KPI. Unsupported clarification tasks and approval language were removed. However, related findings were repeated, and follow-up actions introduced specialist roles not supplied in the inputs.
-**Lesson learned:** Objective-level checks and stronger grounding improved measurement-readiness assessment. Further refinement could consolidate related issues and avoid unsupported role assignments.
+**Recorded output:** [v1.1 ChatGPT Output](../../evaluations/P03/v1.1-output.md).
 
+### v1.2 — Issue Consolidation & Handover Refinement
 
-### v1.2 — Issue Consolidation and Handover Refinement
-
-**Date:** 24 November 2026
-
-**Reason for revision:** The v1.1 output repeated related measurement findings and assigned follow-up actions to specialist roles not supplied in the inputs. A clearer handover was also needed to support specialist-reviewed use of P03 findings in WF02.
-
-**Changes from v1.1:** Strengthened evidence-based alignment definitions, consolidated related issues, restricted follow-up ownership to supplied roles, added a structured handover summary and introduced a 400-word limit excluding tables.
+**Date:** 24 November 2026  
+**Changes from v1.1:** Strengthened classification definitions, consolidated related issues, restricted follow-up ownership, introduced structured handover and added a 400-word limit excluding tables.
 
 **Complete prompt:** 
 ```text
@@ -315,8 +301,7 @@ Constraints:
 - If approved KPIs or data columns are "None", mark affected checks as "Unverified" rather than assuming approval or measurability.
 - Keep the output within 400 words, excluding tables; avoid repetition and unsupported issues.
 
-Tone:
-Professional, clear and evidence-based.
+Tone: Professional, clear and evidence-based.
 
 Campaign Information:
 Objectives: [CAMPAIGN_OBJECTIVES]
@@ -326,22 +311,14 @@ Agency Reference Information:
 Approved KPIs: [APPROVED_KPIS]
 Available Data Columns: [DATA_COLUMNS]
 ```
+**Observed result:** Correctly classified all three KPIs and consolidated the missing purchase-data problem into one actionable issue. However, the two-category handover omitted measurable, partially aligned CTR.
 
-**Test:** GlowCo Skincare — Online Sales Campaign, using the same objectives, proposed KPIs, approved definitions and available data as previous versions.
-
-**Observed result:** The prompt correctly classified all three KPIs and identified that Objective 1 lacked a directly aligned, measurable KPI. It consolidated the missing purchase-data problem into one outstanding issue and generated a single actionable follow-up without inventing specialist roles. However, the two-category handover included ROAS and Purchases but omitted CTR, which was measurable yet only partially aligned. A minor redundant heading also remained.
-
-**Lesson learned:** More precise issue grouping and ownership instructions improved usability, but the handover structure needs a separate category for measurable supporting indicators to avoid information loss.
-
-**Planned refinement:** Expand the handover into four categories in v1.3 to preserve all KPI classifications, including measurable supporting and misaligned indicators.
+**Recorded output:** [v1.2 ChatGPT Output](../../evaluations/P03/v1.2-output.md).
 
 ### v1.3 — Final Handover Refinement
 
-**Date:** 24 November 2026
-
-**Reason for revision:** The v1.2 handover omitted CTR because it did not accommodate measurable, partially aligned KPIs.
-
-**Changes from v1.2:** Expanded the handover into four categories covering measurable aligned, partially aligned, misaligned and unmeasurable KPIs, with each KPI listed once.
+**Date:** 24 November 2026  
+**Changes from v1.2:** Expanded the handover into four categories covering measurable aligned, partially aligned, misaligned and unmeasurable KPIs, requiring each KPI to appear once.
 
 **Complete prompt:** 
 ```text
@@ -388,8 +365,7 @@ Constraints:
 - If approved KPIs or data columns are "None", mark affected checks as "Unverified" rather than assuming approval or measurability.
 - Keep the output within 400 words, excluding tables; avoid repetition and unsupported issues.
 
-Tone:
-Professional, clear and evidence-based.
+Tone: Professional, clear and evidence-based.
 
 Campaign Information:
 Objectives: [CAMPAIGN_OBJECTIVES]
@@ -398,41 +374,33 @@ Agency Reference Information:
 Approved KPIs: [APPROVED_KPIS]
 Available Data Columns: [DATA_COLUMNS]
 ```
+**Observed result:** Correctly classified all three baseline KPIs, identified Objective 1's measurement gap and provided one actionable follow-up. The handover retained every proposed KPI, with minor repetition but no material baseline errors.
 
-**Test:** GlowCo Skincare — Online Sales Campaign, using the same campaign inputs as previous versions.
-
-**Observed result:** The output correctly classified all three KPIs, identified Objective 1's measurement gap and provided one actionable follow-up. The handover retained ROAS as aligned, CTR as partially aligned and Purchases as unmeasurable. Minor repetition remained, but no material errors were identified.
-
-**Lesson learned:** Explicit handover categories improved information completeness without requiring JSON or additional specialist interpretation.
-
+**Recorded output:** [v1.3 ChatGPT Output](../../evaluations/P03/v1.3-output.md).
 
 ## 7. Iteration & Testing Evidence
 
 ### 7.1 Testing Method & Evaluation Criteria
 
-**Method:** Iterative prompt testing using the same synthetic campaign information and consistent evaluation criteria. Each version was tested separately, with outputs compared against the supplied KPI definitions and data availability.
-
+**Method:** Iterative comparative testing using identical baseline campaign inputs and six consistent evaluation criteria to assess improvements across versions v1.0–v1.3. Additional validation assessed classification accuracy and incomplete-input handling.  
 **Platform:** ChatGPT  
-**Scenario:** WF02 — GlowCo Skincare KPI Review  
-**Inputs:** [P03 Campaign KPI Test Data](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/test-data/WF02-campaign-planning/kpi-alignment-data.md)
-
-Assess six criteria on a **1–5 scale**:
+**Baseline scenario:** WF02 — GlowCo Skincare KPI Review  
+**Test inputs:** [P03 Campaign KPI Test Data](../../test-data/WF02-campaign-planning/kpi-alignment-data.md).
 
 | Criterion | Evaluation Focus |
 |---|---|
-| Client/objective accuracy | Correctly represents supplied campaign objectives, KPIs and targets |
-| Approved KPI checking | Correctly identifies membership in the agency-approved KPI list |
-| Measurement readiness | Identifies available and missing data required for each KPI |
-| Alignment assessment | Distinguishes direct, indirect and unsuitable KPI relationships |
-| Outstanding issue accuracy | Identifies genuine gaps without unsupported assumptions |
-| Actionability and usability | Provides practical, concise findings requiring minimal specialist editing |
+| Client/objective accuracy | Correct representation of campaign objectives, KPIs and targets |
+| Approved KPI checking | Correct identification of approved-list membership |
+| Measurement readiness | Identification of available and missing required data |
+| Alignment assessment | Accurate classification of direct, indirect and unsuitable KPI relationships |
+| Outstanding issue accuracy | Evidence-supported gaps without unsupported assumptions |
+| Actionability and usability | Practical, concise findings requiring minimal specialist correction |
 
-**Scoring:** 1 = Poor, 2 = Fair, 3 = Satisfactory, 4 = Good, 5 = Excellent. For usability, 5 means little or no correction is needed. The overall score is the average of the six criteria.
-
+**Scoring:** 1 = Poor; 2 = Fair; 3 = Satisfactory; 4 = Good; 5 = Excellent. Higher usability scores indicate fewer required corrections. Overall scores represent the mean of all six criteria.
 
 ### 7.2 Test Results & Version Comparison
 
-| Criterion | v1.0 (/5) | v1.1 (/5) | v1.2 (/5) | v1.3 (/5) |
+| Criterion | v1.0 | v1.1 | v1.2 | v1.3 |
 |---|---:|---:|---:|---:|
 | Client/objective accuracy | 5 | 5 | 5 | 5 |
 | Approved KPI checking | 5 | 5 | 5 | 5 |
@@ -442,23 +410,35 @@ Assess six criteria on a **1–5 scale**:
 | Actionability and usability | 4 | 4 | 4 | 5 |
 | **Overall average (/5)** | **3.83** | **4.67** | **4.83** | **5.00** |
 
-**v1.0 findings:** Identified approved KPIs and missing purchase data, but misclassified CTR, generated unsupported follow-ups and implied approval authority.
+**Key findings:**
 
-**v1.1 findings:** Improved KPI classification and objective-level measurement checking, but repeated related findings and introduced unsupported specialist roles.
+- **Classification accuracy:** Explicit alignment definitions improved alignment assessment from 3 to 5/5.
+- **Evidence grounding:** Objective-level checks and issue consolidation improved outstanding issue accuracy from 2 to 5/5.
+- **Handover completeness:** Four-category classification resolved the omission of partially aligned KPIs in the baseline scenario.
 
-**v1.2 findings:** Consolidated measurement issues and improved follow-up accountability, but omitted measurable, partially aligned CTR from the handover.
+**Recorded outputs:** [P03 Evaluation Evidence](../../evaluations/P03/).
+### 7.3 Additional Validation Tests
 
-**v1.3 findings:** Correctly classified all three KPIs, identified Objective 1's measurement gap and preserved all proposed KPIs in the four-category handover. Minor repetition remained.
+P03 v1.3 was tested against two additional synthetic scenarios to assess classification accuracy and incomplete-input handling.
 
-**Overall finding:** P03 improved from **3.83/5 to 5.00/5** on the GlowCo baseline through clearer classification, grounded issue reporting and complete handover information. The final score reflects this scenario only; off-list, misaligned and incomplete-input cases remain unvalidated.
+| Test | Input Variation | Result |
+|---|---|---|
+| T02 | Non-approved and misaligned KPIs | Pass — correctly classified all four KPIs, identified the non-approved KPI and retained all KPIs in the handover |
+| T03 | Missing agency reference information | Pass — correctly marked approval and measurability as Unverified in the KPI review; handover classification required correction |
 
-**Evidence:**
-- [v1.0 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P03/v1.0-output.md)
-- [v1.1 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P03/v1.1-output.md)
-- [v1.2 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P03/v1.2-output.md)
-- [v1.3 ChatGPT output](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/evaluations/P03/v1.3-output.md)
+**Overall finding:** Additional testing demonstrated accurate KPI classification and appropriate uncertainty handling in the main review. However, the four-category handover does not explicitly accommodate unverified measurability.
+
+**Final version selection:** v1.3 achieved the highest baseline score (5.00/5) and demonstrated adaptability across additional scenarios, subject to specialist verification of handover classifications.
+
+**Testing limitation:** Synthetic testing does not establish production reliability or measured operational savings. Future refinement should introduce an explicit Unverified handover category.
+
+**Evidence:** [Additional Test Outputs](../../evaluations/P03/v1.3-additional-tests-output.md).
 
 ## Related Prompts & Navigation
-- **Next:** [P04 — Campaign Change & Budget Impact Reviewer](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/prompts/02-campaign-planning/P04-budget-impact-planner.md)
-- **Workflow:** [WF02 — Campaign Planning & Changes](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/workflows/WF02-campaign-planning.md)
-- **Library:** [README.md](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/blob/main/README.md)
+
+- **Previous prompt:** [P02 — Client Kick-Off & Meeting Planner](../01-client-onboarding/P02-kickoff-planner.md)
+- **Next prompt:** [P04 — Campaign Change & Budget Impact Reviewer](P04-budget-impact-planner.md)
+- **Workflow:** [WF02 — Campaign Planning & Changes](../../workflows/WF02-campaign-planning.md)
+- **Audit log:** [Prompt Index & Audit Log](../README.md)
+- **Library:** [Repository Overview](../../README.md)
+- **Main report:** [Main Assessment Report](../../main-report-prompt-library.md)
