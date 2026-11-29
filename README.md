@@ -4,8 +4,8 @@
 > **Student:** Quy Kim Ngan Tran - 22615908    
 > **Business field:** Digital Marketing Agency Operations  
 > **Organisation type:** Small-to-medium Australian digital marketing agency  
-> **AI platform tested on:** OpenAI ChatGPT 
-> **Portfolio status:** Completed — 10 prompts developed and tested  
+> **AI platform tested on:** OpenAI ChatGPT   
+> **Portfolio status:** Completed — 10 prompts developed and tested    
 > **Last updated:** 29 November 2026
 
 ## 1. What This Library Does
