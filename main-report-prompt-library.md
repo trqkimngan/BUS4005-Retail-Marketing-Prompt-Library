@@ -1929,17 +1929,23 @@ Before wider deployment, management should validate security controls, staff rea
 
 A controlled, phased adoption approach is recommended because AI effectiveness varies across business tasks (Dell’Acqua et al., 2026).
 
+Initial implementation should prioritise P01, P02 and P06 due to their high automation potential, measurable operational benefits and manageable risks. P01 and P02 enable testing of connected administrative tasks, while P06 evaluates AI-assisted analytical work and represents the largest individual projected time-saving opportunity. P05 should support P06 where data readiness has not been independently verified.
+
 | Stage | Recommended Action | Decision Criteria |
 |---|---|---|
-| 1. Pilot | Prioritise P01, P02 and P06 using approved inputs and trained staff | Confirm operational suitability and establish performance baselines |
-| 2. Evaluate & Refine | Measure efficiency, accuracy, rework and approval compliance | Demonstrate time savings without compromising quality or governance |
-| 3. Scale | Extend successful prompts and assess system integration | Confirm sustainable benefits, acceptable risks and management approval |
+| 1. Pilot | Establish manual performance baselines and pilot selected prompts using approved data, trained staff and defined oversight | Confirm operational suitability, input readiness and adherence to governance requirements |
+| 2. Evaluate & Refine | Compare manual and AI-assisted workflows across efficiency, accuracy, quality, rework, risk mitigation, staff adoption and approval compliance | Demonstrate measurable business benefits without compromising service quality or accountability |
+| 3. Scale | Extend successful prompts across workflows and assess opportunities for system integration | Confirm sustainable benefits, acceptable residual risks, cost-effectiveness and management approval |
 
-High-risk activities involving expenditure, escalation and client reporting should retain enhanced verification and approval controls. Scaling should proceed only where measured benefits justify implementation and governance costs.
+High-risk activities involving expenditure, escalation and client reporting should retain enhanced verification and approval controls. Wider adoption should proceed only when demonstrated operational and strategic benefits justify implementation and ongoing governance costs.
 
 ## 7.2 Conclusion
 
-The proposed library delivers ten reusable, iteratively refined prompts across four digital marketing agency workflows. Testing demonstrated improved output quality, consistency and usability, while illustrative workload modelling indicates potential annual savings of **1,194.4 staff hours (65.6%), equivalent to AUD $59,720 in labour capacity**. A controlled pilot is recommended to validate these benefits and establish responsible, scalable AI-assisted operations while retaining professional judgement and client accountability.
+The proposed library provides ten reusable, iteratively refined prompts across four digital marketing agency workflows. Testing demonstrated improved output quality, consistency and usability, while illustrative workload modelling indicates potential annual time savings of **1,194.4 staff hours (65.6%), equivalent to AUD $59,720 in labour capacity**.
+
+Beyond efficiency, the solution could reduce errors and rework, strengthen service consistency and client trust, and release staff capacity for campaign optimisation, strategic planning and client engagement.
+
+A controlled implementation is recommended to validate these benefits and support sustainable agency growth while maintaining responsible AI governance, professional judgement and human accountability.
 
 
 # References
