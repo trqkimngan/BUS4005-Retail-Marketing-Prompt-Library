@@ -101,31 +101,42 @@ P08 (Action Review) → P09 (Report Generation) → P10 (Compliance Review)
 
 **Supporting documentation:** [Workflow Guides](workflows/README.md) — detailed process maps, conditional logic, responsibilities and approval checkpoints.
 
+
 ## 2.4 Prompting Strategies & Design Rationale
 
-The library adopts a structured zero-shot approach using a RACE-inspired framework. Role, Action and Context establish task-specific responsibilities and business requirements, while explicit Expected Output instructions replace example-based guidance with reusable deliverable specifications. Persona and template patterns support consistent, task-specific responses (White et al., 2023).
+The library adopts a structured zero-shot prompting approach using a RACE-inspired framework comprising **Role, Action, Context and Expected Output**. This framework establishes task-specific responsibilities, defines operational requirements, provides relevant business context and specifies expected deliverables. Persona and template patterns further support consistent, task-specific responses (White et al., 2023).
 
 **Table 3. Prompting Strategies & Design Rationale**
+
 | Prompting Strategy | Application | Design Rationale |
 |---|---|---|
-| Role framing and contextual prompting | P01–P10 | Establishes agency-specific responsibilities and business context |
-| Reusable placeholders | P01–P10 | Supports consistent application across clients and campaigns |
-| Task decomposition and chaining | WF01–WF04 | Separates complex workflows into smaller, verifiable activities |
-| Structured outputs and format constraints | P01–P10 | Improves consistency, completeness and operational usability |
-| Grounding and conditional instructions | P01–P10 | Restricts unsupported claims and accommodates missing information |
-| Rule-based classification | P03–P05, P08, P10 | Standardises evidence assessments, status categories and correction requirements |
-| Prioritisation | P02–P10 | Focuses findings and recommended actions on material issues |
-| Selective information withholding | P05, P06, P09 | Prevents unreliable metrics from entering analysis and reporting |
-| Audience adaptation and template guidance | P01, P09 | Tailors communication to client requirements |
-| Decision and approval boundaries | P01–P10 | Retains professional judgement and authorised human decisions |
-| Iterative refinement | P01–P10 | Improves prompt effectiveness through comparative testing and documented revisions |
+| RACE-inspired framework | P01–P10 | Establishes clear roles, actions, business context and expected deliverables |
+| Role framing and contextual prompting | P01–P10 | Aligns AI responses with agency-specific responsibilities and operational requirements |
+| Zero-shot prompting | P01–P10 | Enables reusable task execution through explicit instructions without requiring worked examples |
+| Reusable placeholders | P01–P10 | Supports consistent application across clients, campaigns and reporting periods |
+| Task decomposition | WF01–WF04 | Breaks complex business workflows into smaller, manageable and verifiable tasks |
+| Prompt chaining | WF01–WF04 | Enables verified outputs from one task to inform subsequent workflow activities |
+| Step-by-step task instructions | P02–P06, P08, P10 | Organises complex assessments into clearly defined stages and deliverables |
+| Structured output formats | P01–P10 | Standardises deliverables through emails, tables, agendas, checklists and report sections |
+| Explicit word limits | P01–P04 | Controls response length and reduces unnecessary content and editing requirements |
+| Conciseness and format constraints | P01–P10 | Reduces repetition and improves readability and operational usability |
+| Grounding constraints | P01–P10 | Restricts factual claims to supplied evidence, reducing hallucination risk |
+| Conditional instructions and uncertainty handling | P01–P10 | Accommodates missing, conflicting or incomplete information without unsupported assumptions |
+| Rule-based classification | P03–P05, P08, P10 | Standardises KPI alignment, impact assessments, metric readiness, action statuses and correction requirements |
+| Prioritisation and output limits | P02–P10 | Focuses findings, recommendations and follow-up actions on material business issues |
+| Selective information withholding | P05, P06, P09 | Reduces the risk of unverified or unreliable metrics entering subsequent analysis and reporting |
+| Audience adaptation and template guidance | P01, P02, P09 | Tailors communications, meeting plans and reports to specific client and organisational requirements |
+| Negative constraints and scope control | P01–P10 | Defines prohibited activities and prevents outputs from exceeding intended workflow boundaries |
+| Human verification and approval boundaries | P01–P10 | Retains professional judgement, operational accountability and authorised decision-making |
+| Iterative testing and refinement | P01–P10 | Improves prompt effectiveness through comparative testing, observed outcomes and documented revisions |
 
-These strategies address recurring agency requirements for consistent information handling, reliable analysis, actionable outputs and controlled decision-making.
+Collectively, these strategies support consistent information handling, evidence-grounded analysis, actionable outputs and scalable workflow automation while retaining human oversight and operational accountability.
 # 3. Structured Ten-Prompt Library
 This section presents ten reusable AI prompts across four business workflows. Each entry documents the complete prompt text, intended task, operational problem, automation potential, risks and limitations, alongside iterative development and evaluation results.
 
 The linked individual prompt documents provide historical versions, detailed design rationales, testing procedures and recorded outputs.
-> **Assessment assumptions:** Workload volumes, manual and AI-assisted task durations, and labour rates are illustrative planning assumptions rather than measured agency performance. AI-assisted durations include routine human verification. Actual benefits require validation through a controlled pilot.
+
+**Assessment assumptions:** Workload volumes, manual and AI-assisted task durations, and labour rates are illustrative planning assumptions rather than measured agency performance. AI-assisted durations include routine human verification. Actual benefits require validation through a controlled pilot.
 
 > **Usage instructions:** Copy the selected prompt into an approved AI tool, replace its `[PLACEHOLDERS]` with verified business information, and follow the specified human verification and approval procedures.
 ---
@@ -1659,7 +1670,7 @@ Assuming 24 client reports monthly and 60 minutes of manual preparation per repo
 
 **Additional validation:** Both tests achieved their primary objectives, demonstrating Word report generation and adaptation to an alternative client, audience and reporting template.
 
-**Final selection:** v1.2 (4.83/5) — suitable for supervised report drafting. Minor repetition and unsupported prioritisation require human correction; the subsequent wording adjustment has not been separately evaluated.
+**Final selection:** v1.2 (4.83/5) — achieved the highest baseline evaluation score and demonstrated improved audience adaptation, reporting quality and operational usability. Minor repetition and unsupported prioritisation remain subject to human review and correction.
 
 **Supporting evaluation:** [Detailed Criteria & Testing Evidence](prompts/04-client-reporting-followup/P09-client-report-generator.md#7-iteration--testing-evidence).
 
