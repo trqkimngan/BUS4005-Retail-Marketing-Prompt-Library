@@ -125,6 +125,7 @@ These strategies address recurring agency requirements for consistent informatio
 This section presents ten reusable AI prompts across four business workflows. Each entry documents the complete prompt text, intended task, operational problem, automation potential, risks and limitations, alongside iterative development and evaluation results.
 
 The linked individual prompt documents provide historical versions, detailed design rationales, testing procedures and recorded outputs.
+> **Assessment assumptions:** Workload volumes, manual and AI-assisted task durations, and labour rates are illustrative planning assumptions rather than measured agency performance. AI-assisted durations include routine human verification. Actual benefits require validation through a controlled pilot.
 
 > **Usage instructions:** Copy the selected prompt into an approved AI tool, replace its `[PLACEHOLDERS]` with verified business information, and follow the specified human verification and approval procedures.
 ---
@@ -202,22 +203,23 @@ P01 reconciles client information, responds to enquiries and identifies outstand
 
 ### 03. Problem Being Solved
 
-Manual client information review, requirement reconciliation and personalised email preparation are time-consuming activities, requiring an estimated **25 minutes per substantive communication**. With AI-assisted drafting and human verification, preparation time could decrease to **10 minutes — a 60% reduction**.
-For an illustrative agency handling six prospective clients monthly, with four substantive communications per prospect, this represents **72 hours of potential annual time savings**, equivalent to **AUD $3,600 in labour capacity**.
-Beyond efficiency, inconsistent communication creates client relationship and service delivery risks. Overlooked requirements, outdated information and unnecessary clarification exchanges may delay onboarding, undermine client confidence and create avoidable rework during campaign planning.
+Manual client information review, requirement reconciliation and personalised email preparation consume valuable staff time.
+
+Assuming six prospective clients monthly, four substantive communications per prospect and 25 minutes of manual preparation per communication, an illustrative agency would spend approximately **120 staff hours annually** on this activity.
 
 **Pain points addressed:**
-- Repetitive administrative work that reduces capacity for strategic and client-facing activities.
+
+- Repetitive administrative work that limits strategic and client-facing capacity.
 - Overlooked client updates and conflicting requirements.
 - Inconsistent communication quality and internal documentation.
-- Delayed responses and unnecessary clarification exchanges.
+- Delayed responses and unnecessary clarification exchanges, creating onboarding delays and campaign rework.
 
-P01 standardises information handling and communication preparation while retaining client-specific personalisation, supporting faster onboarding, stronger client relationships and more reliable downstream campaign planning.
 ### 04. Automation Potential
 
 **Level: High** — Information reconciliation, email drafting and internal-note preparation are repetitive, language-based tasks suitable for substantial AI assistance. Research demonstrates productivity and quality improvements in AI-assisted professional writing (Noy & Zhang, 2023).
 
 **Table 4. P01 — Automation Potential Assessment**
+
 | Dimension | Assessment |
 |---|---|
 | Repetitiveness | High — recurring client enquiries and follow-up communications |
@@ -225,16 +227,15 @@ P01 standardises information handling and communication preparation while retain
 | AI-supported activities | Information reconciliation, gap identification, email drafting and internal-note preparation |
 | Human judgement | Verification of client details, tone, clarification questions and commitments |
 | Integration potential | CRM-based enquiry processing and email preparation |
-| Estimated time saving | 60% — from 25 to 10 minutes per communication, including human review |
+| Illustrative time saving | 60% — from 25 to 10 minutes per communication, including human review |
 
 **Human-in-the-loop role:** The Account Manager verifies client information, reviews the email and internal note, resolves outstanding matters and approves communication before sending.
 
-**Scaling potential:** At 24 communications monthly (288 annually), estimated preparation decreases from 120 to 48 hours, potentially saving **72 staff hours annually**, equivalent to **AUD $3,600 in labour capacity** at an illustrative rate of $50 per hour. Reusable inputs and potential CRM integration enable consistent application as client volumes increase.
+**Scaling potential:** At 288 communications annually, AI-assisted preparation could release **72 staff hours annually**, equivalent to **AUD $3,600 in labour capacity** at an assumed rate of $50 per hour. Reusable inputs and potential CRM integration support scalability.
 
-**Business value:** Reduced administrative workload, faster client responses, improved communication consistency and increased capacity for client relationship management and strategic activities.
+**Business value:** Faster client responses, improved communication consistency and greater capacity for client relationship management and strategic activities.
 
 **Success measures:** Preparation time, factual correction rate and client response turnaround.
-
 
 ### 05. Risks and Limitations
 **Table 5. P01 — Risk & Mitigation Assessment**
@@ -373,26 +374,23 @@ P02 converts onboarding information into a client-specific meeting plan, ensurin
 
 ### 03. Problem Being Solved
 
-Manual review of onboarding information, identification of outstanding decisions and preparation of client-specific meeting agendas require an estimated **45 minutes per kick-off meeting**. With AI-assisted preparation and human verification, this could decrease to **15 minutes — approximately a 67% reduction**.
+Manual review of onboarding information, identification of outstanding decisions and preparation of client-specific meeting agendas create recurring administrative workload.
 
-For an illustrative agency onboarding six clients monthly, this represents **36 hours of potential annual time savings**, equivalent to **AUD $1,800 in labour capacity**.
-
-Beyond efficiency, inadequate kick-off preparation creates coordination and service delivery risks. Overlooked approval dependencies, unresolved client requirements and unclear action ownership may delay campaign preparation, increase rework and weaken accountability.
+Assuming six client kick-off meetings monthly and 45 minutes of manual preparation per meeting, an illustrative agency would spend approximately **54 staff hours annually** on this activity.
 
 **Pain points addressed:**
 
 - Repetitive information review and meeting preparation.
 - Generic agendas that overlook client-specific priorities.
 - Unresolved decisions and unclear approval responsibilities.
-- Ambiguous follow-up actions that delay campaign preparation.
-
-P02 standardises meeting preparation while adapting priorities and actions to individual client requirements, supporting focused discussions, clearer accountability and a more reliable transition to campaign planning.
+- Ambiguous follow-up actions that delay campaign preparation and weaken accountability.
 
 ### 04. Automation Potential
 
-**Level: High** — Meeting preparation involves recurring information synthesis, prioritisation and document-generation tasks supported by existing onboarding records and structured agenda requirements. Research demonstrates that generative AI can improve productivity and output quality in suitable knowledge-based tasks (Kalyan et al., 2026).
+**Level: High** — Meeting preparation involves recurring information synthesis, prioritisation and document generation supported by existing onboarding records and structured agenda requirements. Research demonstrates that generative AI can improve productivity and output quality in suitable knowledge-based tasks (Kalyan et al., 2026).
 
 **Table 8. P02 — Automation Potential Assessment**
+
 | Dimension | Assessment |
 |---|---|
 | Repetitiveness | High — recurring preparation for each confirmed client kick-off |
@@ -400,13 +398,13 @@ P02 standardises meeting preparation while adapting priorities and actions to in
 | AI-supported activities | Discussion prioritisation, agenda adaptation and follow-up planning |
 | Human judgement | Verification of priorities, timing, responsibilities and approval authority |
 | Integration potential | CRM records, meeting templates and task-management systems |
-| Estimated time saving | 67% — from 45 to 15 minutes per meeting, including human review |
+| Illustrative time saving | 66.7% — from 45 to 15 minutes per meeting, including human review |
 
-**Human-in-the-loop role:** The Account Manager verifies discussion priorities, agenda timing, decision dependencies and proposed actions before approving the meeting plan. Actual decisions, responsibilities and commitments are confirmed during or after the meeting.
+**Human-in-the-loop role:** The Account Manager verifies discussion priorities, agenda timing, decision dependencies and proposed actions before approving the meeting plan.
 
-**Scaling potential:** At six kick-off meetings monthly (72 annually), estimated preparation decreases from 54 to 18 hours, potentially saving **36 staff hours annually**, equivalent to **AUD $1,800 in labour capacity** at an illustrative rate of $50 per hour. Reusable meeting templates and potential CRM integration support consistent preparation as client volumes increase.
+**Scaling potential:** At 72 kick-off meetings annually, AI-assisted preparation could release **36 staff hours annually**, equivalent to **AUD $1,800 in labour capacity** at an assumed rate of $50 per hour. Reusable meeting templates and potential CRM integration support scalability.
 
-**Business value:** Faster meeting preparation, more focused client discussions, clearer action accountability and reduced risk of campaign preparation delays. Released staff capacity can support client relationship management and strategic campaign planning.
+**Business value:** More focused client discussions, clearer action accountability and reduced risk of campaign preparation delays.
 
 **Success measures:** Preparation time, agenda completeness, action ownership accuracy and unresolved critical actions following kick-off.
 
@@ -566,27 +564,23 @@ P03 evaluates KPI alignment, approved-list membership and measurement readiness 
 
 ### 03. Problem Being Solved
 
-Manual assessment of KPI alignment, agency definitions and measurement readiness requires an estimated **40 minutes per campaign review**. With AI-assisted classification and human verification, this could decrease to **15 minutes — a 62.5% reduction**.
+Manual assessment of KPI alignment, agency definitions and measurement readiness creates recurring campaign planning workload. Effective conversion measurement helps connect advertising activity with meaningful business outcomes (Google, 2019).
 
-For an illustrative agency conducting six new-client campaign reviews and six existing-campaign measurement reviews monthly, this represents **60 hours of potential annual time savings**, equivalent to **AUD $3,000 in labour capacity**.
-
-Beyond efficiency, inappropriate KPIs and incomplete tracking create significant measurement and decision-making risks. Effective conversion measurement helps connect advertising activity with meaningful business outcomes (Google, 2019). Without suitable and measurable KPIs, agencies may misinterpret campaign performance, overlook underperformance and provide misleading evidence of client value.
+Assuming six new-client campaign reviews and six existing-campaign measurement reviews monthly, with 40 minutes of manual preparation per review, an illustrative agency would spend approximately **96 staff hours annually** on this activity.
 
 **Pain points addressed:**
 
 - Repetitive KPI alignment and measurement-readiness checks.
 - Inconsistent classification of direct and supporting performance indicators.
 - Missing data or tracking requirements discovered after campaign launch.
-- Unclear documentation of measurement gaps and follow-up actions.
-
-P03 standardises preliminary KPI assessment, supporting earlier identification of measurement gaps, more reliable campaign evaluation and stronger accountability for marketing outcomes.
+- Unclear documentation of measurement gaps and follow-up actions, increasing reporting rework and decision-making risks.
 
 ### 04. Automation Potential
 
-**Level: High** — KPI review involves recurring information comparison, classification and documentation supported by defined agency standards and structured campaign inputs. Explicit classification rules and output templates support consistent preliminary assessments while retaining specialist judgement.
-
+**Level: High** — KPI review involves recurring information comparison, classification and documentation supported by defined agency standards and structured campaign inputs. Explicit classification rules and output templates enable substantial AI assistance while retaining specialist judgement.
 
 **Table 12. P03 — Automation Potential Assessment**
+
 | Dimension | Assessment |
 |---|---|
 | Repetitiveness | High — recurring reviews for new campaigns and measurement changes |
@@ -594,13 +588,13 @@ P03 standardises preliminary KPI assessment, supporting earlier identification o
 | AI-supported activities | KPI classification, measurement-coverage assessment, gap identification and structured handover |
 | Human judgement | Verification of KPI relevance, tracking availability and handover consistency |
 | Integration potential | Campaign planning systems, KPI reference libraries and reporting metadata |
-| Estimated time saving | 62.5% — from 40 to 15 minutes per review, including human verification |
+| Illustrative time saving | 62.5% — from 40 to 15 minutes per review, including human verification |
 
-**Human-in-the-loop role:** The Digital Marketing Specialist verifies KPI classifications, confirms actual tracking availability and reconciles handover classifications before confirming measurement requirements or transferring findings to P04.
+**Human-in-the-loop role:** The Digital Marketing Specialist verifies KPI classifications, confirms tracking availability and reconciles handover classifications before confirming measurement requirements or transferring findings to P04.
 
-**Scaling potential:** At 12 KPI reviews monthly (144 annually), estimated preparation decreases from 96 to 36 hours, potentially saving **60 staff hours annually**, equivalent to **AUD $3,000 in labour capacity** at an illustrative rate of $50 per hour. Standardised KPI references and reporting metadata support consistent assessment across multiple clients and campaigns.
+**Scaling potential:** At 144 KPI reviews annually, AI-assisted preparation could release **60 staff hours annually**, equivalent to **AUD $3,000 in labour capacity** at an assumed rate of $50 per hour. Standardised KPI references and reporting metadata support scalability.
 
-**Business value:** Faster campaign preparation, more consistent KPI assessments, reduced reporting rework and earlier identification of measurement risks. Baseline testing demonstrated improvements in alignment assessment from 3 to 5/5 and outstanding issue accuracy from 2 to 5/5.
+**Business value:** Faster campaign preparation, more consistent KPI assessments, earlier identification of measurement gaps and reduced reporting rework.
 
 **Success measures:** Review time, KPI classification accuracy, pre-launch measurement-gap detection and avoidable reporting rework.
 
@@ -745,11 +739,9 @@ P04 compares current and proposed campaign arrangements, identifying financial, 
 
 ### 03. Problem Being Solved
 
-Manual comparison of campaign plans, budget arrangements and approval requirements requires an estimated **40 minutes per substantive change review**. With AI-assisted assessment and human verification, this could decrease to **15 minutes — a 62.5% reduction**.
+Manual comparison of campaign plans, budget arrangements and approval requirements creates recurring planning workload. Inadequate change assessment may expose the agency to unintended expenditure, campaign disruption and governance risks.
 
-For an illustrative agency conducting four substantive campaign change reviews monthly, this represents **20 hours of potential annual time savings**, equivalent to **AUD $1,000 in labour capacity**.
-
-Beyond efficiency, inadequate change assessment creates significant financial and governance risks. Budget changes can affect advertising spending limits and campaign delivery (Google, n.d.). Incorrect budget interpretation, overlooked operational dependencies and unclear approval authority may result in unintended expenditure, campaign disruption and reduced client confidence.
+Assuming four substantive campaign change reviews monthly and 40 minutes of manual preparation per review, an illustrative agency would spend approximately **32 staff hours annually** on this activity.
 
 **Pain points addressed:**
 
@@ -758,13 +750,12 @@ Beyond efficiency, inadequate change assessment creates significant financial an
 - Unsupported performance expectations and overlooked operational dependencies.
 - Unclear approval requirements and potential unauthorised expenditure.
 
-P04 standardises preliminary change assessment, supporting informed decision-making, financial control and consistent documentation before implementation.
-
 ### 04. Automation Potential
 
-**Level: Medium** — Campaign change assessment involves recurring information comparison and structured documentation. Generative AI can improve productivity in suitable knowledge-based tasks, although its effectiveness varies with task complexity (Dell’Acqua et al., 2026). Financial implications, operational risks and approval requirements therefore remain subject to independent specialist judgement.
+**Level: Medium** — Campaign change assessment involves recurring information comparison and structured documentation. Generative AI can improve productivity in suitable knowledge-based tasks, although its effectiveness varies with task complexity (Dell’Acqua et al., 2026). Financial implications, operational risks and approval requirements remain subject to independent specialist judgement.
 
 **Table 16. P04 — Automation Potential Assessment**
+
 | Dimension | Assessment |
 |---|---|
 | Repetitiveness | High — recurring campaign and budget change requests |
@@ -772,13 +763,13 @@ P04 standardises preliminary change assessment, supporting informed decision-mak
 | AI-supported activities | Change comparison, impact classification, risk identification and follow-up prioritisation |
 | Human judgement | Independent verification of financial figures, operational implications and approval authority |
 | Integration potential | Campaign planning systems, budget records and approval workflows |
-| Estimated time saving | 62.5% — from 40 to 15 minutes per review, including human verification |
+| Illustrative time saving | 62.5% — from 40 to 15 minutes per review, including human verification |
 
-**Human-in-the-loop role:** The Digital Marketing Specialist independently verifies budget calculations, assesses operational implications and confirms approval requirements. The authorised decision-maker approves or rejects the proposed change before implementation.
+**Human-in-the-loop role:** The Digital Marketing Specialist independently verifies budget calculations, assesses operational implications and confirms approval requirements. The authorised decision-maker approves or rejects proposed changes before implementation.
 
-**Scaling potential:** At four change reviews monthly (48 annually), estimated preparation decreases from 32 to 12 hours, potentially saving **20 staff hours annually**, equivalent to **AUD $1,000 in labour capacity** at an illustrative rate of $50 per hour. Standardised campaign records and approval rules support consistent assessment across multiple client accounts.
+**Scaling potential:** At 48 change reviews annually, AI-assisted preparation could release **20 staff hours annually**, equivalent to **AUD $1,000 in labour capacity** at an assumed rate of $50 per hour. Standardised campaign records and approval rules support scalability.
 
-**Business value:** Improved financial control, approval compliance and change documentation. Synthetic testing demonstrated accurate interpretation of a $1,000 budget reallocation, a $2,000 budget increase and an unresolved $1,500 allocation, illustrating the potential to identify financial commitments and risks before implementation.
+**Business value:** Improved financial control, consistent change documentation, stronger approval compliance and reduced risk of inappropriate campaign changes.
 
 **Success measures:** Review time, budget discrepancy rate, approval compliance and financial risks identified before implementation.
 
@@ -922,9 +913,9 @@ Validation findings + Reporting requirements → [P05] → Analyst verification
 
 ### 03. Problem Being Solved
 
-Manual review of validation findings and reporting restrictions requires an estimated 20 minutes per campaign review. At 12 reviews weekly, this represents approximately **208 hours of annual workload**.
+Manual review of data-validation findings and reporting restrictions creates recurring analytical workload. Missing data, tracking errors and cross-client contamination can undermine reporting reliability and mislead campaign decisions.
 
-Missing data, tracking errors and cross-client contamination can undermine reporting reliability, mislead campaign decisions and damage client confidence.
+Assuming 12 campaign reviews weekly and 20 minutes of manual preparation per review, an illustrative agency would spend approximately **208 staff hours annually** on this activity.
 
 **Pain points addressed:**
 
@@ -933,12 +924,12 @@ Missing data, tracking errors and cross-client contamination can undermine repor
 - Missing validation evidence overlooked before analysis.
 - Unclear corrective actions and reporting restrictions.
 
-
 ### 04. Automation Potential
 
-**Level: High** — Recurring evidence comparison, classification and documentation are suitable for AI assistance, while technical validation and final readiness decisions remain human-led.
+**Level: High** — Recurring evidence comparison, classification and documentation are suitable for substantial AI assistance, while technical validation and final readiness decisions remain human-led.
 
 **Table 20. P05 — Automation Potential Assessment**
+
 | Dimension | Assessment |
 |---|---|
 | Repetitiveness | High — recurring readiness reviews |
@@ -946,16 +937,15 @@ Missing data, tracking errors and cross-client contamination can undermine repor
 | AI-supported activities | Readiness classification, issue identification and follow-up preparation |
 | Human judgement | Evidence and readiness verification |
 | Integration potential | Validation reports and campaign monitoring systems |
-| Estimated time saving | 50% — 20 to 10 minutes per review, including human verification |
+| Illustrative time saving | 50% — from 20 to 10 minutes per review, including human verification |
 
 **Human-in-the-loop role:** The Marketing Analyst verifies classifications against original validation records before releasing metrics for analysis.
 
-**Scaling potential:** At 624 reviews annually, preparation decreases from 208 to 104 hours, potentially releasing **104 staff hours annually (AUD $5,200)** at an illustrative rate of $50 per hour.
+**Scaling potential:** At 624 reviews annually, AI-assisted preparation could release **104 staff hours annually**, equivalent to **AUD $5,200 in labour capacity** at an assumed rate of $50 per hour. Standardised validation records support consistent assessments across client campaigns.
 
-**Business value:** Improved reporting integrity, reduced rework and earlier identification of data-quality risks. Additional testing successfully withheld a contaminated AUD $73,608 expenditure figure.
+**Business value:** Improved reporting integrity, reduced analytical rework and earlier identification of data-quality risks.
 
-**Success measures:** Review time, readiness accuracy, incorrect metric releases and reporting rework.
-
+**Success measures:** Review time, readiness classification accuracy, incorrect metric releases and reporting rework.
 
 ### 05. Risks and Limitations
 
@@ -1084,9 +1074,9 @@ Verified campaign data + Reviewed P05 findings (or equivalent verification)
 
 ### 03. Problem Being Solved
 
-Manual cross-platform performance interpretation requires an estimated 60 minutes per campaign review. At 12 reviews weekly, this represents approximately **624 hours of annual workload**.
+Manual interpretation of campaign performance across advertising platforms consumes analytical capacity that could otherwise support campaign optimisation. Inconsistent interpretation and unsupported explanations may delay responses to underperformance and misdirect investigations.
 
-Inconsistent interpretation and unsupported explanations may delay responses to underperformance, misdirect investigations and lead to inappropriate campaign decisions.
+Assuming 12 campaign reviews weekly and 60 minutes of manual preparation per review, an illustrative agency would spend approximately **624 staff hours annually** on this activity.
 
 **Pain points addressed:**
 
@@ -1097,9 +1087,10 @@ Inconsistent interpretation and unsupported explanations may delay responses to 
 
 ### 04. Automation Potential
 
-**Level: High** — Recurring comparison, synthesis and interpretation of verified campaign data are suitable for AI assistance, while root-cause investigations and operational decisions remain human-led.
+**Level: High** — Recurring comparison, synthesis and interpretation of verified campaign data are suitable for substantial AI assistance, while root-cause investigations and operational decisions remain human-led.
 
 **Table 24. P06 — Automation Potential Assessment**
+
 | Dimension | Assessment |
 |---|---|
 | Repetitiveness | High — recurring campaign performance reviews |
@@ -1107,13 +1098,13 @@ Inconsistent interpretation and unsupported explanations may delay responses to 
 | AI-supported activities | Performance interpretation, anomaly identification and investigation preparation |
 | Human judgement | Verification of findings, business implications and investigation priorities |
 | Integration potential | Advertising reports, performance dashboards and readiness summaries |
-| Estimated time saving | 66.7% — 60 to 20 minutes per review, including human verification |
+| Illustrative time saving | 66.7% — from 60 to 20 minutes per review, including human verification |
 
 **Human-in-the-loop role:** The Marketing Analyst verifies findings, investigates potential causes and determines whether further action or escalation is required.
 
-**Scaling potential:** At 624 reviews annually, estimated preparation decreases from 624 to 208 hours, potentially releasing **416 staff hours annually (AUD $20,800)** at an illustrative rate of $50 per hour.
+**Scaling potential:** At 624 reviews annually, AI-assisted preparation could release **416 staff hours annually**, equivalent to **AUD $20,800 in labour capacity** at an assumed rate of $50 per hour. Standardised performance reports and verified readiness information support scalable analysis across client campaigns.
 
-**Business value:** Faster identification of underperformance, consistent analytical insights and focused investigations. Baseline testing correctly identified an 18.0% decline in clicks despite a 6.7% increase in advertising expenditure.
+**Business value:** Faster identification of underperformance, more consistent analytical insights, focused investigations and increased capacity for campaign optimisation.
 
 **Success measures:** Review time, interpretation accuracy, anomaly identification accuracy and investigation relevance.
 
@@ -1238,9 +1229,9 @@ Reviewed P05/P06 findings or equivalent issue records + Agency procedures
 
 ### 03. Problem Being Solved
 
-Manual issue-response planning requires an estimated 40 minutes per qualifying issue. At eight issues monthly, this represents approximately **64 hours of annual workload**.
+Manual consolidation of campaign issues and preparation of response and escalation plans create recurring coordination workload. Inconsistent response planning may delay corrective actions, weaken accountability and result in inappropriate escalation.
 
-Inconsistent response planning may delay corrective actions, weaken accountability and result in inappropriate escalation or premature client communication.
+Assuming eight qualifying issues monthly and 40 minutes of manual preparation per issue, an illustrative agency would spend approximately **64 staff hours annually** on this activity.
 
 **Pain points addressed:**
 
@@ -1251,9 +1242,10 @@ Inconsistent response planning may delay corrective actions, weaken accountabili
 
 ### 04. Automation Potential
 
-**Level: Medium** — AI supports issue consolidation and response planning, while business impact assessment, responsibility assignment and escalation decisions require human judgement.
+**Level: Medium** — AI supports issue consolidation, response planning and application of supplied escalation procedures, while business impact assessment, responsibility assignment and escalation decisions require substantial human judgement.
 
 **Table 28. P07 — Automation Potential Assessment**
+
 | Dimension | Assessment |
 |---|---|
 | Repetitiveness | Medium — recurring issues with varying complexity |
@@ -1261,16 +1253,15 @@ Inconsistent response planning may delay corrective actions, weaken accountabili
 | AI-supported activities | Response planning, proposed ownership, follow-up planning and escalation-rule application |
 | Human judgement | Verification of evidence, impact, responsibilities and escalation requirements |
 | Integration potential | Issue registers, task-management systems and escalation workflows |
-| Estimated time saving | 62.5% — 40 to 15 minutes per issue, including human verification |
+| Illustrative time saving | 62.5% — from 40 to 15 minutes per issue, including human verification |
 
 **Human-in-the-loop role:** Authorised staff verify issue evidence, confirm responsibilities and deadlines, and approve escalation, communication or corrective actions.
 
-**Scaling potential:** At 96 qualifying issues annually, estimated preparation decreases from 64 to 24 hours, potentially releasing **40 staff hours annually (AUD $2,000)** at an illustrative rate of $50 per hour.
+**Scaling potential:** At 96 qualifying issues annually, AI-assisted preparation could release **40 staff hours annually**, equivalent to **AUD $2,000 in labour capacity** at an assumed rate of $50 per hour. Standardised issue records and escalation procedures support scalability.
 
-**Business value:** More consistent issue coordination, clearer accountability and reduced risk of inappropriate escalation. Baseline testing demonstrated correct application of four agency escalation rules across three concurrent campaign issues.
+**Business value:** More consistent issue coordination, clearer accountability, timely corrective action and reduced risk of inappropriate escalation.
 
 **Success measures:** Response preparation time, ownership accuracy, escalation-rule compliance and overdue follow-up actions.
-
 ### 05. Risks and Limitations
 
 **Table 29. P07 — Risk & Mitigation Assessment**
@@ -1418,9 +1409,9 @@ Action register + Progress evidence + Status definitions
 
 ### 03. Problem Being Solved
 
-Manual reconciliation of action statuses, progress evidence and deadlines requires an estimated 40 minutes per review. At 24 reviews monthly, this represents approximately **192 hours of annual workload**.
+Manual reconciliation of action statuses, progress evidence and deadlines creates recurring administrative workload. Outdated records and unsupported completion claims may result in inaccurate client reporting, overlooked commitments and reduced accountability.
 
-Outdated records, unsupported completion claims and inconsistent status definitions may lead to misleading client reporting, overlooked commitments and reduced accountability.
+Assuming 24 action reviews monthly and 40 minutes of manual preparation per review, an illustrative agency would spend approximately **192 staff hours annually** on this activity.
 
 **Pain points addressed:**
 
@@ -1431,9 +1422,10 @@ Outdated records, unsupported completion claims and inconsistent status definiti
 
 ### 04. Automation Potential
 
-**Level: Medium** — AI supports recurring evidence comparison and status reconciliation, while actual progress confirmation and operational commitments require human judgement.
+**Level: Medium** — AI supports recurring evidence comparison, status reconciliation and follow-up preparation, while actual progress confirmation and operational commitments require substantial human judgement.
 
 **Table 32. P08 — Automation Potential Assessment**
+
 | Dimension | Assessment |
 |---|---|
 | Repetitiveness | High — recurring action-register reviews |
@@ -1441,13 +1433,13 @@ Outdated records, unsupported completion claims and inconsistent status definiti
 | AI-supported activities | Status reconciliation, discrepancy detection, deadline assessment and follow-up preparation |
 | Human judgement | Verification of actual progress, discrepancies and follow-up requirements |
 | Integration potential | Action registers, spreadsheets and task-management systems |
-| Estimated time saving | 75% — 40 to 10 minutes per review, including human verification |
+| Illustrative time saving | 75% — from 40 to 10 minutes per review, including human verification |
 
 **Human-in-the-loop role:** The Account Manager verifies findings, confirms actual action progress and approves necessary follow-ups before updating records or preparing client reports.
 
-**Scaling potential:** At 288 reviews annually, estimated preparation decreases from 192 to 48 hours, potentially releasing **144 staff hours annually (AUD $7,200)** at an illustrative rate of $50 per hour.
+**Scaling potential:** At 288 reviews annually, AI-assisted preparation could release **144 staff hours annually**, equivalent to **AUD $7,200 in labour capacity** at an assumed rate of $50 per hour. Reusable assessment rules and structured action records support scalability.
 
-**Business value:** More reliable action tracking, clearer accountability and reduced reporting rework. Baseline testing correctly identified all four actions requiring attention without incorrectly flagging the remaining four.
+**Business value:** More reliable action tracking, clearer accountability, earlier identification of outstanding commitments and reduced reporting rework.
 
 **Success measures:** Review time, discrepancy detection rate, false-positive rate, record preservation accuracy and overdue-action identification.
 
@@ -1581,9 +1573,9 @@ Verified campaign findings (P05/P06 or equivalent)
 
 ### 03. Problem Being Solved
 
-Manual preparation of tailored client reports requires an estimated 60 minutes per report. At 24 reports monthly, this represents approximately **288 hours of annual workload**.
+Manual preparation of tailored client reports requires recurring information synthesis, audience adaptation and document formatting. Inconsistent presentation, unsupported interpretations and omitted reporting limitations may undermine client understanding and trust.
 
-Inconsistent presentation, unsupported interpretations and omitted reporting limitations may undermine client understanding, trust and evidence-based decision-making.
+Assuming 24 client reports monthly and 60 minutes of manual preparation per report, an illustrative agency would spend approximately **288 staff hours annually** on this activity.
 
 **Pain points addressed:**
 
@@ -1598,6 +1590,7 @@ Inconsistent presentation, unsupported interpretations and omitted reporting lim
 **Level: High** — Report drafting involves recurring information synthesis, audience adaptation and structured document generation. Research demonstrates productivity and quality improvements in AI-assisted professional writing (Noy & Zhang, 2023), while factual verification and final approval remain human-led.
 
 **Table 36. P09 — Automation Potential Assessment**
+
 | Dimension | Assessment |
 |---|---|
 | Repetitiveness | High — recurring client performance reports |
@@ -1605,13 +1598,13 @@ Inconsistent presentation, unsupported interpretations and omitted reporting lim
 | AI-supported activities | Report drafting, information synthesis, audience adaptation and document formatting |
 | Human judgement | Verification of accuracy, business relevance, completeness and presentation |
 | Integration potential | Reporting systems, agency templates and document-generation tools |
-| Estimated time saving | 75% — 60 to 15 minutes per report, including routine human verification |
+| Illustrative time saving | 75% — from 60 to 15 minutes per report, including routine human verification |
 
 **Human-in-the-loop role:** The Account Manager verifies factual accuracy, audience suitability and reporting requirements. P10 provides a separate evidence and compliance review before final human approval.
 
-**Scaling potential:** At 288 reports annually, estimated preparation decreases from 288 to 72 hours, potentially releasing **216 staff hours annually (AUD $10,800)** at an illustrative rate of $50 per hour.
+**Scaling potential:** At 288 reports annually, AI-assisted preparation could release **216 staff hours annually**, equivalent to **AUD $10,800 in labour capacity** at an assumed rate of $50 per hour. Reusable reporting templates and verified campaign inputs support scalable, client-specific reporting.
 
-**Business value:** Faster preparation of tailored reports, clearer communication of marketing results and stronger reporting consistency. Additional testing demonstrated adaptation across client audiences, reporting templates and Word document generation.
+**Business value:** Faster report preparation, clearer communication of marketing outcomes, stronger reporting consistency and greater capacity for strategic client engagement.
 
 **Success measures:** Report preparation time, factual correction rate, mandatory content coverage, template compliance and editing requirements.
 
@@ -1749,9 +1742,9 @@ P09 draft (or existing report) + Verified reference information
 
 ### 03. Problem Being Solved
 
-Manual verification of client reports against campaign records and reporting requirements requires an estimated 30 minutes per review. At 24 reviews monthly, this represents approximately **144 hours of annual workload**.
+Manual verification of client reports against campaign records and reporting requirements creates recurring quality-assurance workload. Overlooked inaccuracies, unsupported claims and missing disclosures may undermine reporting reliability and client confidence.
 
-Unsupported interpretations, missing disclosures and unapproved commitments may undermine reporting reliability and client confidence.
+Assuming 24 report reviews monthly and 30 minutes of manual preparation per review, an illustrative agency would spend approximately **144 staff hours annually** on this activity.
 
 **Pain points addressed:**
 
@@ -1765,8 +1758,8 @@ Unsupported interpretations, missing disclosures and unapproved commitments may 
 
 **Level: High** — Recurring evidence comparison, requirement checking and discrepancy identification are suitable for substantial AI assistance, while materiality assessment, correction verification and final approval remain human-led.
 
-
 **Table 40. P10 — Automation Potential Assessment**
+
 | Dimension | Assessment |
 |---|---|
 | Repetitiveness | High — recurring client report reviews |
@@ -1774,13 +1767,13 @@ Unsupported interpretations, missing disclosures and unapproved commitments may 
 | AI-supported activities | Evidence comparison, discrepancy detection, calculation checking and correction classification |
 | Human judgement | Verification of findings, materiality and approval readiness |
 | Integration potential | Reporting systems, verified datasets and agency quality-assurance checklists |
-| Estimated time saving | 60% — 30 to 12 minutes per review, including human verification |
+| Illustrative time saving | 60% — from 30 to 12 minutes per review, including human verification |
 
 **Human-in-the-loop role:** The Account Manager independently verifies findings, confirms necessary corrections with relevant specialists and retains final approval authority.
 
-**Scaling potential:** At 288 reviews annually, estimated preparation decreases from 144 to 57.6 hours, potentially releasing **86.4 staff hours annually (AUD $4,320)** at an illustrative rate of $50 per hour.
+**Scaling potential:** At 288 reviews annually, AI-assisted preparation could release **86.4 staff hours annually**, equivalent to **AUD $4,320 in labour capacity** at an assumed rate of $50 per hour. Standardised reporting requirements and verified reference information support scalable quality assurance.
 
-**Business value:** More consistent quality assurance, earlier detection of misleading claims and reduced risk of inaccurate client communication. Testing demonstrated complete detection of seven predefined baseline issue groups and five required corrections under incomplete reference information.
+**Business value:** More consistent quality assurance, earlier detection of misleading claims, reduced reporting rework and stronger client confidence.
 
 **Success measures:** Review time, issue detection rate, false-positive rate, correction relevance and reporting errors identified after approval.
 
