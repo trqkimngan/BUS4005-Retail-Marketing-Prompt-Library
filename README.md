@@ -4,7 +4,7 @@
 > **Student:** Quy Kim Ngan Tran - 22615908    
 > **Business field:** Digital Marketing Agency Operations  
 > **Organisation type:** Small-to-medium Australian digital marketing agency  
-> **AI platform tested on:** OpenAI ChatGPT   
+> **AI platform used for testing:** OpenAI ChatGPT    
 > **Portfolio status:** Completed — 10 prompts developed and tested    
 > **Last updated:** 29 November 2026
 
@@ -19,7 +19,7 @@ This library contains **10 reusable, tested and iteratively refined AI prompts a
 
 The proposed solution aims to improve operational efficiency, consistency and evidence-based decision-making while retaining human verification, professional judgement and approval.
 
-All ten prompts have completed baseline and additional scenario testing, with 35 evaluated versions and 25 documented revisions.
+All ten prompts underwent baseline and additional scenario testing, resulting in **35 evaluated versions and 25 documented revisions**.
 
 ## 2. Repository Structure & Navigation
 
@@ -73,4 +73,4 @@ BUS4005-Retail-Marketing-Prompt-Library/
 - **[GitHub Commit History](https://github.com/trqkimngan/BUS4005-Retail-Marketing-Prompt-Library/commits/main/):** Chronological record of development and revisions.
 - **[References](main-report-prompt-library.md#references):** Scholarly and industry sources supporting the proposed solution.
 
-**Testing limitation:** Synthetic testing demonstrates performance under evaluated conditions rather than production reliability or measured operational savings. Human verification and approval remain essential.
+**Testing limitation:** Synthetic testing demonstrates prompt performance under evaluated conditions but does not establish production reliability or actual operational savings. Human verification and approval remain essential.
