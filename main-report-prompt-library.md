@@ -412,7 +412,7 @@ P02 standardises meeting preparation while adapting priorities and actions to in
 
 ### 05. Risks and Limitations
 
-**Table 9. P09 — Risk & Mitigation Assessment**
+**Table 9. P02 — Risk & Mitigation Assessment**
 | Risk / Limitation | Level | Business Impact | Mitigation |
 |---|---|---|---|
 | Incorrect or outdated information | Medium | Misaligned discussion priorities | Verify against the latest onboarding information |
@@ -1846,6 +1846,7 @@ Unsupported interpretations, missing disclosures and unapproved commitments may 
 # 4. Iterative Testing & Evaluation
 
 ## 4.1 Evaluation Approach & Results
+Evaluation scores were assigned against predefined task-specific criteria, with AI-assisted evaluation and manual review against synthetic reference information.
 
 The library underwent baseline and additional scenario testing using synthetic business records and task-specific evaluation criteria. Each version was assessed against six criteria on a five-point scale (1 = Poor; 5 = Excellent).
 
@@ -1996,6 +1997,7 @@ The proposed library provides ten reusable, iteratively refined prompts across f
 Beyond efficiency, the solution could reduce errors and rework, strengthen service consistency and client trust, and release staff capacity for campaign optimisation, strategic planning and client engagement.
 
 Management should approve a controlled pilot to validate these benefits before wider adoption, supporting sustainable agency growth while retaining professional judgement, responsible AI governance and human accountability.
+
 
 
 # References
