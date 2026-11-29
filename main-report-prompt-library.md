@@ -49,16 +49,16 @@ Reusable placeholders, business-specific constraints and structured outputs supp
 **Table 1. Prompt Library Summary**
 | ID | Prompt | Workflow | Automation Potential | Risk Level | Final Version |
 |---|---|---|---|---|---|
-| P01 | Client Onboarding & Clarification Email Drafter | WF01 | High | Medium | v1.3 |
-| P02 | Client Kick-Off & Meeting Planner | WF01 | High | Medium | v1.2 |
-| P03 | Campaign KPI & Measurement Readiness Checker | WF02 | High | Medium | v1.3 |
-| P04 | Campaign Change & Budget Impact Reviewer | WF02 | Medium | High | v1.2 |
-| P05 | Campaign Data Quality & Readiness Reviewer | WF03 | High | Medium | v1.3 |
-| P06 | Campaign Performance & Anomaly Interpreter | WF03 | High | Medium | v1.3 |
-| P07 | Campaign Issue Response & Escalation Planner | WF03 | Medium | High | v1.2 |
-| P08 | Action Follow-Up Reviewer | WF04 | Medium | Medium | v1.2 |
-| P09 | Client Report Generator | WF04 | High | High | v1.2 |
-| P10 | Report Evidence & Compliance Reviewer | WF04 | High | Medium | v1.3 |
+| P01 | Client Onboarding & Clarification Email Drafter | WF01 — Client Onboarding | High | Medium | v1.3 |
+| P02 | Client Kick-Off & Meeting Planner | WF01 — Client Onboarding | High | Medium | v1.2 |
+| P03 | Campaign KPI & Measurement Readiness Checker | WF02 — Campaign Planning & Changes | High | Medium | v1.3 |
+| P04 | Campaign Change & Budget Impact Reviewer | WF02 — Campaign Planning & Changes | Medium | High | v1.2 |
+| P05 | Campaign Data Quality & Readiness Reviewer | WF03 — Campaign Monitoring & Issue Response | High | Medium | v1.3 |
+| P06 | Campaign Performance & Anomaly Interpreter | WF03 — Campaign Monitoring & Issue Response | High | Medium | v1.3 |
+| P07 | Campaign Issue Response & Escalation Planner | WF03 — Campaign Monitoring & Issue Response | Medium | High | v1.2 |
+| P08 | Action Follow-Up Reviewer | WF04 — Client Reporting & Follow-Up | Medium | Medium | v1.2 |
+| P09 | Client Report Generator | WF04 — Client Reporting & Follow-Up | High | High | v1.2 |
+| P10 | Report Evidence & Compliance Reviewer | WF04 — Client Reporting & Follow-Up | High | Medium | v1.3 |
 
 **Testing status:** All ten prompts have completed baseline and additional scenario testing.
 
