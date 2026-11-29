@@ -1837,14 +1837,18 @@ Remaining weaknesses included classification errors, unsupported prioritisation 
 
 ## 5.1 Operational & Strategic Value
 
-Research supports the potential of generative AI to improve professional writing and marketing productivity (Noy & Zhang, 2023; Harkness et al., 2023). The proposed library targets seven high-automation and three medium-automation tasks, combining operational efficiency with human-led decision-making.
+Research supports the potential of generative AI to improve professional writing and marketing productivity (Noy & Zhang, 2023; Harkness et al., 2023). The proposed library targets seven high-automation and three medium-automation tasks, balancing operational efficiency, service quality and human-led decision-making.
 
-| Workflow | Operational Value | Strategic Value |
-|---|---|---|
-| WF01 — Client Onboarding | Faster communication and meeting preparation | Stronger client relationships |
-| WF02 — Campaign Planning & Changes | Consistent KPI and budget-impact assessments | Improved measurement reliability and financial control |
-| WF03 — Campaign Monitoring & Issue Response | Faster analysis and issue identification | Greater analytical capacity and proactive risk management |
-| WF04 — Client Reporting & Follow-Up | Efficient reporting, action tracking and verification | Stronger client trust and accountability |
+| Workflow | Operational Efficiency | Quality & Risk Mitigation | Strategic Value |
+|---|---|---|---|
+| WF01 — Client Onboarding | Faster communication and meeting preparation | More consistent handling of client requirements and updates | Stronger client relationships and scalable onboarding |
+| WF02 — Campaign Planning & Changes | Faster KPI and budget-impact assessments | Earlier identification of measurement gaps and approval requirements | Improved decision-making and financial control |
+| WF03 — Campaign Monitoring & Issue Response | Faster performance interpretation and issue-response planning | Reduced reliance on unverified metrics and unsupported conclusions | Greater analytical capacity and proactive risk management |
+| WF04 — Client Reporting & Follow-Up | Efficient action tracking, report preparation and review | Improved evidence consistency, reporting accuracy and accountability | Stronger client trust and scalable reporting services |
+
+Iterative testing demonstrated improvements in prompt accuracy, consistency, instruction compliance and usability across the library. These findings support the potential for improved service quality and reduced rework, although operational outcomes require production validation.
+
+Beyond time savings, the library could support more consistent information transfer, earlier identification of operational issues and greater capacity for strategic, client-focused activities.
 
 ## 5.2 Estimated Business Value
 
@@ -1860,23 +1864,28 @@ Based on the task-level assumptions in Section 3, the following estimates illust
 
 **Calculation basis:** Annual workload = task volume × preparation time; labour capacity value = hours saved × AUD $50 per hour.
 
-WF03 presents the largest capacity opportunity, while WF04 offers the highest proportional time reduction. Released capacity could support campaign optimisation, strategic advisory activities and client relationship management.
+WF03 presents the largest capacity opportunity, while WF04 offers the highest proportional time reduction. Released capacity could support campaign optimisation, strategic advisory activities and client relationship management, enabling service growth without proportionate increases in repetitive workloads.
 
 *Estimates are illustrative, include routine input preparation and human verification, and exclude implementation, subscription, training, governance and substantial correction costs. They represent potential labour capacity rather than realised financial savings and require operational pilot validation.*
 
 ## 5.3 Business Success Measures
 
+A controlled pilot should evaluate whether AI-assisted workflows deliver efficiency gains without compromising service quality, employee effectiveness or governance compliance.
+
 | Dimension | Proposed KPI | Evaluation Method |
 |---|---|---|
-| Efficiency | Task preparation time | Manual versus AI-assisted comparison |
-| Accuracy | Factual correction and error-detection rates | Verified reference checks |
-| Quality | Reporting completeness and constraint compliance | Standardised quality checklists |
+| Efficiency | Task preparation time and hours released | Manual versus AI-assisted comparison |
+| Accuracy | Factual error and error-detection rates | Verified reference checks |
+| Quality | Output completeness and requirement compliance | Standardised quality checklists |
 | Rework | Editing time and revision cycles | Workflow records |
-| Adoption | Staff satisfaction and usage | Staff feedback and usage records |
+| Risk Mitigation | Unresolved information gaps and missed operational issues | Issue registers and verification records |
+| Adoption | Staff satisfaction and prompt usage | Staff feedback and usage records |
+| Strategic Value | Staff time redirected to strategic and client-facing activities | Workload allocation records |
 | Governance | Approval compliance and data-handling incidents | Audit and incident records |
 
-**Supporting evidence:** Task-level assessments in Section 3 and [Research & Evidence](research/README.md).
+Success should be demonstrated through reduced preparation time and rework, maintained or improved output quality, effective risk controls and increased capacity for higher-value activities. Wider adoption should depend on whether these benefits justify implementation costs and residual risks.
 
+**Supporting evidence:** Task-level assessments in Section 3, evaluation findings in Section 4 and scholarly and industry sources listed in [References](#references).
 
 # 6. Risks, Governance & Human Oversight
 
