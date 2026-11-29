@@ -1891,32 +1891,37 @@ Success should be demonstrated through reduced preparation time and rework, main
 
 ## 6.1 Cross-Workflow Risks & Governance Controls
 
-Effective prompting reduces but does not eliminate AI-related risks. Responsible implementation requires organisational controls beyond prompt-level safeguards (Autio et al., 2024; OAIC, 2024).
+Effective prompting reduces but does not eliminate AI-related risks. Responsible implementation requires both prompt-level safeguards and organisational governance to protect service quality, client confidentiality and decision-making integrity (Autio et al., 2024; OAIC, 2024).
 
 | Risk | Business Impact | Governance Control |
 |---|---|---|
-| Hallucination | Misleading analysis and client communication | Verify material claims against source evidence |
-| Analytical bias | Inappropriate assessments and prioritisation | Apply consistent evaluation criteria and specialist review |
-| Incomplete or unreliable inputs | Incorrect classifications and reporting errors | Validate inputs, flag uncertainty and withhold unreliable metrics |
-| Privacy and confidentiality | Exposure of sensitive client information | Minimise sensitive inputs and use approved AI environments |
+| Hallucination | Unsupported campaign insights, inaccurate reports and invented commitments | Ground outputs in supplied evidence and independently verify material claims |
+| Analytical bias | Inappropriate performance assessments, uneven client treatment and misprioritised actions | Apply consistent assessment criteria and specialist review |
+| Incomplete or unreliable inputs | Incorrect classifications, misleading analysis and reporting errors | Validate inputs, flag uncertainty and withhold unreliable metrics |
+| Privacy and confidentiality | Exposure of commercially sensitive or personal client information | Minimise sensitive inputs and use approved AI environments |
 | Information security | Unauthorised access, cross-client contamination and prompt injection | Restrict access, separate client records and treat external content as untrusted data |
-| Automation bias | Excessive reliance on AI-generated findings | Require independent verification and staff training |
-| Unauthorised decisions | Unapproved expenditure, changes or commitments | Restrict execution permissions and retain human approval |
-| Model variability | Inconsistent outputs and reduced reliability | Maintain version control, regression testing and incident monitoring |
+| Automation bias | Acceptance of inaccurate AI findings or inappropriate recommendations | Require independent verification, staff training and clear accountability |
+| Unauthorised decisions | Unapproved expenditure, campaign changes or client commitments | Restrict execution permissions and require authorised human approval |
+| Model variability | Inconsistent outputs and declining reliability following model changes | Maintain version control, regression testing and incident monitoring |
+
+Additional testing identified residual classification errors, unsupported recommendations and unnecessary corrections despite improved baseline performance. These findings demonstrate that prompt constraints cannot substitute for independent verification and professional judgement.
 
 ## 6.2 Human Oversight & Accountability
 
-| Workflow | Responsible Role | Human Responsibility |
+Human oversight is embedded at workflow handovers and decision points, with verification and approval responsibilities assigned to the relevant business roles.
+
+| Workflow | Responsible Role | Verification & Decision Authority |
 |---|---|---|
-| WF01 | Account Manager | Verify client information and approve communications |
-| WF02 | Digital Marketing Specialist / Authorised Decision-Maker | Verify measurement requirements, financial impacts and approvals |
-| WF03 | Marketing Analyst / Digital Marketing Specialist | Confirm data readiness, analytical findings and escalation requirements |
-| WF04 | Account Manager | Verify action updates, report accuracy and client distribution |
+| WF01 — Client Onboarding | Account Manager | Verify client information and approve communications and meeting plans |
+| WF02 — Campaign Planning & Changes | Digital Marketing Specialist / Authorised Decision-Maker | Verify KPI assessments and financial impacts; obtain required approvals before implementation |
+| WF03 — Campaign Monitoring & Issue Response | Marketing Analyst / Digital Marketing Specialist | Confirm data readiness, validate findings and review response plans; obtain authorised approval for escalation or campaign changes |
+| WF04 — Client Reporting & Follow-Up | Account Manager | Verify action updates, resolve confirmed reporting issues and approve client delivery |
 
-The library supports AI-assisted preparation, analysis and verification rather than autonomous execution. Production integration, security controls and staff readiness require separate assessment before deployment.
+The library supports AI-assisted preparation, analysis and verification rather than autonomous execution. AI must not independently authorise expenditure, implement campaign changes, escalate issues, approve commitments or distribute client communications.
 
-**Supporting documentation:** [Workflow Guides](workflows/README.md) | [Research & Evidence](research/README.md).
+Before wider deployment, management should validate security controls, staff readiness, output reliability and approval compliance through a controlled pilot. Material errors or governance incidents should trigger investigation, remediation and, where necessary, suspension of the affected prompt.
 
+**Supporting documentation:** [Workflow Guides](workflows/README.md), evaluation findings in Section 4 and scholarly and regulatory guidance listed in [References](#references).
 
 # 7. Implementation Recommendation & Conclusion
 
